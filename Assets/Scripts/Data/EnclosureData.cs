@@ -11,6 +11,7 @@ public class EnclosureData : ScriptableObject
 [Serializable]public struct Enclosure
 {
     public string enclosure_name;
+    public Sprite enclosure_image;
     public int hp;
     public float critical_rete;
     public float critical_magnification;
@@ -18,6 +19,6 @@ public class EnclosureData : ScriptableObject
     public float fire_element_magnification;
     public float water_element_magnification;
     public float wind_element_magnification;
-    public float module_cooltime_reduction;
+    public float enclosure_cooltime_reduction;
     public List<Vector2> positions; 
 }
