@@ -42,6 +42,7 @@ using UnityEngine;
     public void DroppedModule(Module module, Vector2 dropped_position)
     {
         List<Vector2> module_position = module.module_size;
+        // モジュールが回転しているときにmodule_positionを回転した後の形になるようにする
         bool can_place = true;
         for(int i = 0; i < module_position.Count; i++)
         {
