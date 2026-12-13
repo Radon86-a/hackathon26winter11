@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e7caef43f0ba54bb500e25f5252173, type: 3}
+  m_Name: EnemyData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemies:
+  - enemy_image: {fileID: 0}
+    enemy_name: "\u30B9\u30E9\u30A4\u30E0"
+    enemy_element: "\u7121"
+    enemy_hp: 50
+    enemy_attack: 10
+    enemy_attack_cooltime: 2
+    enemy_element_magnification: 1
+    critical_rate: 10
+    critical_magnification: 1.5
