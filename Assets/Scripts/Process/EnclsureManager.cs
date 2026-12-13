@@ -8,6 +8,8 @@ using UnityEngine;
     public event Action<Vector2> generate_enclosure_grid;
     public event Action delete_grid;
     public List<enclosure_grid> enclosure_grid_list;
+    public EnclosureData enclosureData;
+    public PlayerData playerData;
     public void GenerateEnclosure(List<Vector2> enclosure_position)
     {
         if(enclosure_position.Count == 0)
@@ -34,10 +36,18 @@ using UnityEngine;
     {
         delete_grid?.Invoke();
     }
-    public void ChangeEnclosure(List<Vector2> enclosure_size)
+    public void ChangeEnclosure(int enclosure_id)
     {
         DeleteAllEnclosureGrid();
-        GenerateEnclosure(enclosure_size);
+        playerData.player_hp = enclosureData.Enclosures[enclosure_id].enclosure_hp;
+        playerData.player_critical_rate = enclosureData.Enclosures[enclosure_id].enclosure_critical_rate;
+        playerData.player_critical_magnification = enclosureData.Enclosures[enclosure_id].enclosure_critical_magnification;
+        playerData.player_element = enclosureData.Enclosures[enclosure_id].enclosure_element;
+        playerData.player_water_element_magnification = enclosureData.Enclosures[enclosure_id].enclosure_water_element_magnification;
+        playerData.player_fire_element_magnification = enclosureData.Enclosures[enclosure_id].enclosure_fire_element_magnification;
+        playerData.player_wind_element_magnification = enclosureData.Enclosures[enclosure_id].enclosure_wind_element_magnification;
+        playerData.player_module_cooltime_reduction = enclosureData.Enclosures[enclosure_id].enclosure_cooltime_reduction;
+        GenerateEnclosure(enclosureData.Enclosures[enclosure_id].positions);
     }
     public void DroppedModule(Module module, Vector2 dropped_position)
     {

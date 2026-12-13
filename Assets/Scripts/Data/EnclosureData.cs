@@ -12,13 +12,13 @@ public class EnclosureData : ScriptableObject
 {
     public string enclosure_name;
     public Sprite enclosure_image;
-    public int hp;
-    public float critical_rete;
-    public float critical_magnification;
-    public string element;
-    public float fire_element_magnification;
-    public float water_element_magnification;
-    public float wind_element_magnification;
+    public int enclosure_hp;
+    public float enclosure_critical_rate;
+    public float enclosure_critical_magnification;
+    public string enclosure_element;
+    public float enclosure_fire_element_magnification;
+    public float enclosure_water_element_magnification;
+    public float enclosure_wind_element_magnification;
     public float enclosure_cooltime_reduction;
     public List<Vector2> positions; 
 }

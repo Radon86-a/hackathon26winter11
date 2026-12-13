@@ -12,6 +12,8 @@ public class Attack
         }
     }
 
-    public void AttackToPlayer()
-    {}
+    public void AttackToPlayer(int enemy_attack)
+    {
+        int attack_power = enemy_attack;
+    }
 }
