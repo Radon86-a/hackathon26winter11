@@ -12,4 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e437325cee5620444bdf5766a89c7cbd, type: 3}
   m_Name: ModuleData
   m_EditorClassIdentifier: Assembly-CSharp::ModuleData
-  AttackModules: []
+  Modules:
+  - moduleType: 0
+    module_name: 
+    module_image: {fileID: 0}
+    positions: []
+    module_tia: 0
+    attack_power: 0
+    cooltime: 0
+    element: 
+    defense_power: 0
+    heal_amount: 0
+    support_amount: 0
+    support_positions: []
+    vote_element: 
+    element_vote_amount: 0
+    description: 

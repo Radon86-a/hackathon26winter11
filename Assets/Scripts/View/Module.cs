@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public int module_id;
+    public int module_type;
     public List<Vector2> module_size;
     public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
     public Transform dragLayer;
