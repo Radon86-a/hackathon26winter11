@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -7343449532434127763, guid: f0ce885336d56ff43ae7d5e44d888b1a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -89,3 +89,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnclosureGrid
   position_this_grid: {x: 0, y: 0}
+  enclosureManager:
+    enclosure_grid_list: []
+    enclosureData: {fileID: 0}
+    playerData: {fileID: 0}
