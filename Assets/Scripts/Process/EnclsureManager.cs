@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using NUnit.Framework.Constraints;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [Serializable]public class EnclosureManager
 {
@@ -29,10 +27,11 @@ using UnityEngine.UIElements;
             enclosure_grid_list = new List<enclosure_grid>();
             for(int i = 0; i < enclosure_position.Count; i++)
             {
-                generate_enclosure_grid?.Invoke(enclosure_position[i]);
                 enclosure_grid new_enclosure_grid = new enclosure_grid();
                 new_enclosure_grid.position = enclosure_position[i];
+                new_enclosure_grid.occupy_module_id = new List<int>();
                 enclosure_grid_list.Add(new_enclosure_grid);
+                generate_enclosure_grid?.Invoke(enclosure_position[i]);
             }
         }
         Debug.Log("筐体が正常に生成されました");
@@ -56,30 +55,93 @@ using UnityEngine.UIElements;
     }
     public void DroppedModule(Module module, Vector2 dropped_position)
     {
-        List<Vector2> module_position = module.module_size;
+        List<Vector2> module_position = new List<Vector2>(module.module_size);
         // モジュールが回転しているときにmodule_positionを回転した後の形になるようにする
+        for(int i = 0; i < module_position.Count; i++)
+        {
+            module_position[i] += dropped_position;
+        }
         bool can_place = true;
         for(int i = 0; i < module_position.Count; i++)
         {
+            bool is_this_cell_ok = false;
             for(int j = 0; j < enclosure_grid_list.Count; j++)
             {
-                bool is_ok = false;
-                if(module_position[i] == enclosure_grid_list[j].position && enclosure_grid_list[j].occupy_module == null)
+                if (module_position[i] == enclosure_grid_list[j].position)
+            {
+                // 空いているか、あるいは「移動中の自分自身」が占めているマスならOK
+                bool is_empty = enclosure_grid_list[j].occupy_module_id.Count == 0;
+                bool is_self = module.is_putting &&
+                               enclosure_grid_list[j].occupy_module_id.Count == 1 &&
+                               enclosure_grid_list[j].occupy_module_id.Contains(module.module_id);
+
+                if (is_empty || is_self)
                 {
-                    is_ok = true;
+                    is_this_cell_ok = true;
                 }
-                if(!is_ok)
+                else
                 {
-                    can_place = false;
+                    Debug.Log("すでにほかのモジュールが存在しています");
                 }
+                break;
+            }
             } 
+            if (!is_this_cell_ok)
+            {
+                can_place = false;
+                break;
+            }
+        }
+        if(can_place)
+        {
+            if(module.is_putting)
+            {
+                RemoveModule(module, module.puting_position, module.module_size, module.lotation);
+            }
+            AddModule(module, dropped_position, module.module_size, module.lotation);
         }
         module.ModulePlased(can_place, dropped_position);
+    }
+    public void AddModule(Module module, Vector2 puting_position, List<Vector2> size, int lotation)
+    {
+        //モジュールの回転を加味した位置に修正するコードを書く
+        for(int i = 0; i < size.Count; i++)
+        {
+            Vector2 add_position = puting_position + size[i];
+            for(int j = 0; j < enclosure_grid_list.Count; j++)
+            {
+                if(enclosure_grid_list[j].position == add_position)
+                {
+                    enclosure_grid_list[j].occupy_module_id.Add(module.module_id);
+                }
+            }
+        }
+    }
+    public void RemoveModule(Module module, Vector2 puting_position, List<Vector2> size, int lotation)
+    {
+        //モジュールの回転を加味した位置に修正するコードを書く
+        for(int i = 0; i < size.Count; i++)
+        {
+            Vector2 delete_position = puting_position + size[i];
+            for(int j = 0; j < enclosure_grid_list.Count; j++)
+            {
+                if(enclosure_grid_list[j].position == delete_position)
+                {
+                    if(enclosure_grid_list[j].occupy_module_id.Contains(module.module_id))
+                    {
+                        enclosure_grid_list[j].occupy_module_id.Remove(module.module_id);
+                    }else
+                    {
+                        Debug.Log("元の位置の情報がありません");
+                    }
+                }
+            }
+        }
     }
 }
 
 [Serializable]public struct enclosure_grid
 {
     public Vector2 position;
-    public List<string> occupy_module;
+    public List<int> occupy_module_id;
 }
