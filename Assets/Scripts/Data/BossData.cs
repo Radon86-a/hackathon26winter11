@@ -1,0 +1,21 @@
+using UnityEngine;
+using System;
+
+[CreateAssetMenu(fileName = "BossData", menuName = "Scriptable Objects/BossData")]
+public class BossData : ScriptableObject
+{
+    public Boss[] bosses;
+}
+
+[Serializable]public struct Boss
+{
+    public Sprite enemy_image;
+    public string enemy_name;
+    public string enemy_element;
+    public int enemy_hp;
+    public int enemy_attack;
+    public float enemy_attack_cooltime;
+    public float enemy_element_magnification;
+    public float critical_rate;
+    public float critical_magnification;
+}
