@@ -7,14 +7,19 @@ public class EnclosureGrid : MonoBehaviour
 {
     public Vector2 position_this_grid;
     public EnclosureManager enclosureManager;
-    void Start()
+    public void Initialize(EnclosureManager Manager, Vector2 position)
     {
-        enclosureManager = new EnclosureManager();
+        enclosureManager = Manager;
         enclosureManager.delete_grid += DeleteThisGrid;
+        position_this_grid = position;
     }
 
     void DeleteThisGrid()
     {
+        if(enclosureManager != null)
+        {
+            enclosureManager.delete_grid -= DeleteThisGrid;
+        }
         Destroy(this.gameObject);
     }
 
