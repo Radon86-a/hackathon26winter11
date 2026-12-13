@@ -16,8 +16,8 @@ MonoBehaviour:
   - moduleType: 0
     module_name: "\u6728\u88FD\u6B6F\u8ECA"
     module_image: {fileID: 2994393187870307744, guid: fbe214e8e88252f438a86c909e4ce987, type: 3}
-    positions:
-    - {x: 0, y: 0}
+    module_positions: []
+    module_model_id: 0
     module_tia: 0
     attack_power: 10
     cooltime: 1
@@ -32,8 +32,8 @@ MonoBehaviour:
   - moduleType: 0
     module_name: "\u92FC\u9244\u88FD\u6B6F\u8ECA"
     module_image: {fileID: -2245427763286739293, guid: 08a67a9c1618cb94b987c569e02fc9dc, type: 3}
-    positions:
-    - {x: 0, y: 0}
+    module_positions: []
+    module_model_id: 0
     module_tia: 1
     attack_power: 20
     cooltime: 1.5
@@ -48,8 +48,8 @@ MonoBehaviour:
   - moduleType: 0
     module_name: "\u9EC4\u91D1\u88FD\u6B6F\u8ECA"
     module_image: {fileID: -5154966816868797924, guid: 3cf2993b0106fcb488bf2ab80f3dabaa, type: 3}
-    positions:
-    - {x: 0, y: 0}
+    module_positions: []
+    module_model_id: 0
     module_tia: 2
     attack_power: 40
     cooltime: 2
