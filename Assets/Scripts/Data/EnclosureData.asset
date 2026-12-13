@@ -12,4 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364cde8d2b379044987b722d07253257, type: 3}
   m_Name: EnclosureData
   m_EditorClassIdentifier: Assembly-CSharp::EnclosureData
-  Enclosures: []
+  Enclosures:
+  - enclosure_name: "\u521D\u671F\u7B50\u4F53"
+    enclosure_image: {fileID: 0}
+    hp: 100
+    critical_rete: 0
+    critical_magnification: 0
+    element: "\u7121\u5C5E\u6027"
+    fire_element_magnification: 0
+    water_element_magnification: 0
+    wind_element_magnification: 0
+    enclosure_cooltime_reduction: 0
+    positions:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 0, y: 1}
+    - {x: -1, y: 1}
+    - {x: -1, y: 0}
+    - {x: -1, y: -1}
+    - {x: 0, y: -1}
+    - {x: 1, y: -1}
+    - {x: 2, y: 1}
+    - {x: 2, y: 0}
+    - {x: 2, y: -1}

@@ -9,7 +9,7 @@ public class EnclosureGridManager : MonoBehaviour
         EnclosureGrid enclosureGrid = mono_grid.GetComponent<EnclosureGrid>();
         if(enclosureGrid != null)
         {
-            enclosureGrid.position = position;
+            enclosureGrid.position_this_grid = position;
         }
     }
 }
