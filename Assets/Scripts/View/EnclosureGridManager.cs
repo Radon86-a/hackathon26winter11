@@ -8,7 +8,7 @@ public class EnclosureGridManager : MonoBehaviour
     public void Initialize(EnclosureManager Manager)
     {
         enclosureManager = Manager;
-        enclosureManager.generate_encloosure_grid += GenerateEnclosureGrid;
+        enclosureManager.generate_enclosure_grid += GenerateEnclosureGrid;
     }
     public void GenerateEnclosureGrid(Vector2 position)
     {
@@ -33,7 +33,7 @@ public class EnclosureGridManager : MonoBehaviour
     {
         if (enclosureManager != null)
         {
-            enclosureManager.generate_encloosure_grid -= GenerateEnclosureGrid;
+            enclosureManager.generate_enclosure_grid -= GenerateEnclosureGrid;
         }
     }
 }

@@ -3,7 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class EnclosureGrid : MonoBehaviour
+public class EnclosureGrid : MonoBehaviour, IDropHandler
 {
     public Vector2 position_this_grid;
     public EnclosureManager enclosureManager;
@@ -29,10 +29,9 @@ public class EnclosureGrid : MonoBehaviour
         if (eventData.pointerDrag == null) return;
 
         Module module = eventData.pointerDrag.GetComponent<Module>();
-        int module_id = module.module_id;
         if (module != null)
         {
-            enclosureManager.DroppedModule(module_id, position_this_grid);
+            enclosureManager.DroppedModule(module, position_this_grid);
         }
     }
 }
