@@ -1,45 +1,37 @@
 using System;
 using System.Collections.Generic;
-using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
+
+public enum ModuleType
+{
+    Attack,
+    Heal,
+    Defense,
+    Support
+}
 
 [CreateAssetMenu(fileName = "ModuleData", menuName = "Scriptable Objects/ModuleData")]
 public class ModuleData : ScriptableObject
 {
-    public AttackModule[] AttackModules;
+    public MonoModule[] Modules;
 }
 
-[Serializable]public struct AttackModule
+[Serializable]public struct MonoModule
 {
+    public ModuleType moduleType; 
     public string module_name;
     public Sprite module_image;
-    public int attack;
-    public float attack_cooltime;
+    public List<Vector2> positions; 
+    public int module_tia;
+    public int attack_power;
+    public float cooltime;
     public string element;
-    public List<Vector2> positions; 
-}
-[Serializable]public struct HealModule
-{
-    public string module_name;
-    public Sprite module_image;
-    public int heal;
-    public float heal_cooltime;
-    public List<Vector2> positions; 
-}
-[Serializable]public struct DefenseModule
-{
-    public string module_name;
-    public Sprite module_image;
-    public int defence;
-    public float defence_cooltime;
-    public List<Vector2> positions; 
-}
-[Serializable]public struct SupportModule
-{
-    public string module_name;
-    public Sprite module_image;
-    public string element;
-    public int element_amount;
-    public List<Vector2> positions; 
+    public int defense_power; 
+    public int heal_amount;
+    public float support_amount;
     public List<Vector2> support_positions; 
+    public string vote_element;
+    public int element_vote_amount;
+    [TextArea]
+    public string description;
 }

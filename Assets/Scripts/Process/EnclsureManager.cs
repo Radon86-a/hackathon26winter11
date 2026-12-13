@@ -116,6 +116,7 @@ using UnityEngine;
                 }
             }
         }
+        //playerData.player_modules.Add();
     }
     public void RemoveModule(Module module, Vector2 puting_position, List<Vector2> size, int lotation)
     {
@@ -137,6 +138,7 @@ using UnityEngine;
                 }
             }
         }
+        //playerData.player_modules.Remove();
     }
 }
 
