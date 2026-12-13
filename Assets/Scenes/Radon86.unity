@@ -319,9 +319,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3335774986a766149bc85a91899e8e66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
+  moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
   enclosureManager:
     enclosure_grid_list: []
+    enclosureData: {fileID: 0}
+    playerData: {fileID: 0}
   enclosureGridManager: {fileID: 1558184906}
 --- !u!4 &304917986
 Transform:
@@ -350,6 +354,7 @@ GameObject:
   - component: {fileID: 493753717}
   - component: {fileID: 493753716}
   - component: {fileID: 493753718}
+  - component: {fileID: 493753719}
   m_Layer: 5
   m_Name: Module1-1
   m_TagString: Untagged
@@ -430,6 +435,20 @@ MonoBehaviour:
   module_size:
   - {x: 0, y: 0}
   lotation: 0
+  dragLayer: {fileID: 2012010724}
+  is_success_to_put_grid: 0
+--- !u!225 &493753719
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493753714}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &910860310
 GameObject:
   m_ObjectHideFlags: 0
@@ -442,6 +461,7 @@ GameObject:
   - component: {fileID: 910860314}
   - component: {fileID: 910860313}
   - component: {fileID: 910860312}
+  - component: {fileID: 910860315}
   m_Layer: 5
   m_Name: Module1-1 (1)
   m_TagString: Untagged
@@ -484,6 +504,8 @@ MonoBehaviour:
   module_size:
   - {x: 0, y: 0}
   lotation: 0
+  dragLayer: {fileID: 2012010724}
+  is_success_to_put_grid: 0
 --- !u!114 &910860313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,7 +544,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 910860310}
   m_CullTransparentMesh: 1
---- !u!1 &1522297894
+--- !u!225 &910860315
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910860310}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!1 &1405931926
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -530,24 +564,24 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1522297895}
-  - component: {fileID: 1522297898}
-  - component: {fileID: 1522297897}
-  - component: {fileID: 1522297896}
+  - component: {fileID: 1405931927}
+  - component: {fileID: 1405931929}
+  - component: {fileID: 1405931928}
+  - component: {fileID: 1405931930}
   m_Layer: 5
-  m_Name: EnclosureGrid (1)
+  m_Name: TemporaryStorageArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &1522297895
+--- !u!224 &1405931927
 RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1522297894}
+  m_GameObject: {fileID: 1405931926}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -557,31 +591,16 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -291, y: -105}
-  m_SizeDelta: {x: 30, y: 30}
+  m_AnchoredPosition: {x: -196, y: -39}
+  m_SizeDelta: {x: 274.1707, y: 193.2181}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1522297896
+--- !u!114 &1405931928
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1522297894}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fcf00025dc9cd0f4fbf0a95eee749bf9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnclosureGrid
-  position_this_grid: {x: 0, y: 0}
-  enclosureManager:
-    enclosure_grid_list: []
---- !u!114 &1522297897
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1522297894}
+  m_GameObject: {fileID: 1405931926}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
@@ -605,14 +624,26 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!222 &1522297898
+--- !u!222 &1405931929
 CanvasRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1522297894}
+  m_GameObject: {fileID: 1405931926}
   m_CullTransparentMesh: 1
+--- !u!114 &1405931930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405931926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64d393d5755939e4783c85624cceb31b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TemporaryStorageArea
 --- !u!1 &1558184905
 GameObject:
   m_ObjectHideFlags: 0
@@ -645,6 +676,8 @@ MonoBehaviour:
   EnclosureGrid: {fileID: 2288654509740245690, guid: 67f14179d19c2c8458cbe7723ceaf134, type: 3}
   enclosureManager:
     enclosure_grid_list: []
+    enclosureData: {fileID: 0}
+    playerData: {fileID: 0}
   canvas: {fileID: 2012010724}
 --- !u!4 &1558184907
 Transform:
@@ -756,7 +789,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1522297895}
+  - {fileID: 1405931927}
   - {fileID: 493753715}
   - {fileID: 910860311}
   m_Father: {fileID: 0}

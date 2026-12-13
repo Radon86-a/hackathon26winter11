@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using NUnit.Framework.Constraints;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [Serializable]public class EnclosureManager
 {
@@ -25,9 +26,13 @@ using UnityEngine;
         }
         else
         {
+            enclosure_grid_list = new List<enclosure_grid>();
             for(int i = 0; i < enclosure_position.Count; i++)
             {
                 generate_enclosure_grid?.Invoke(enclosure_position[i]);
+                enclosure_grid new_enclosure_grid = new enclosure_grid();
+                new_enclosure_grid.position = enclosure_position[i];
+                enclosure_grid_list.Add(new_enclosure_grid);
             }
         }
         Debug.Log("筐体が正常に生成されました");
@@ -59,7 +64,7 @@ using UnityEngine;
             for(int j = 0; j < enclosure_grid_list.Count; j++)
             {
                 bool is_ok = false;
-                if(module_position[i] == enclosure_grid_list[j].potition && enclosure_grid_list[j].occupy_module == null)
+                if(module_position[i] == enclosure_grid_list[j].position && enclosure_grid_list[j].occupy_module == null)
                 {
                     is_ok = true;
                 }
@@ -75,6 +80,6 @@ using UnityEngine;
 
 [Serializable]public struct enclosure_grid
 {
-    public Vector2 potition;
+    public Vector2 position;
     public List<string> occupy_module;
 }
