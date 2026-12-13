@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnclosureGridManager : MonoBehaviour
 {
-    public GameObject EnclosureGrid;
+    public GameObject enclosure_grid;
     public EnclosureManager enclosureManager;
     [SerializeField] private Transform canvas;
     public void Initialize(EnclosureManager Manager)
@@ -15,7 +15,7 @@ public class EnclosureGridManager : MonoBehaviour
         Vector3 generate_position = new Vector3();
         generate_position.x += position.x * 30 + 200;
         generate_position.y += position.y * 30;
-        GameObject mono_grid = Instantiate(EnclosureGrid, canvas);
+        GameObject mono_grid = Instantiate(enclosure_grid, canvas);
         RectTransform rectTransform = mono_grid.GetComponent<RectTransform>();
         if (rectTransform != null)
         {

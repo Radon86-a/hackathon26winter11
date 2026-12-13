@@ -21,7 +21,8 @@ public class ModuleData : ScriptableObject
     public ModuleType moduleType; 
     public string module_name;
     public Sprite module_image;
-    public List<Vector2> positions; 
+    public List<Vector2> module_positions;
+    public int module_model_id; 
     public int module_tia;
     public int attack_power;
     public float cooltime;

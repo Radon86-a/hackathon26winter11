@@ -22,7 +22,8 @@ public class ItemDataEditor : PropertyDrawer
             // 各プロパティを取得
             var typeProp = property.FindPropertyRelative(nameof(MonoModule.moduleType));
             var nameProp = property.FindPropertyRelative(nameof(MonoModule.module_name));
-            var positionProp = property.FindPropertyRelative(nameof(MonoModule.positions));
+            var positionProp = property.FindPropertyRelative(nameof(MonoModule.module_positions));
+            var modelProp = property.FindPropertyRelative(nameof(MonoModule.module_model_id));
             var imageProp = property.FindPropertyRelative(nameof(MonoModule.module_image));
             var tiaProp = property.FindPropertyRelative(nameof(MonoModule.module_tia));
             var atkProp = property.FindPropertyRelative(nameof(MonoModule.attack_power));
@@ -53,6 +54,9 @@ public class ItemDataEditor : PropertyDrawer
             float posListHeight = EditorGUI.GetPropertyHeight(positionProp, true);
             EditorGUI.PropertyField(new Rect(position.x, y, position.width, posListHeight), positionProp, new GUIContent("モジュールの大きさ"), true);
             y += posListHeight + spacing;
+
+            EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), modelProp, new GUIContent("モジュールの型"));
+            y += lineHeight + spacing;
 
             EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), imageProp, new GUIContent("モジュールの画像"));
             y += lineHeight + spacing;
@@ -128,12 +132,13 @@ public class ItemDataEditor : PropertyDrawer
         if (property.isExpanded)
         {
             var typeProp = property.FindPropertyRelative(nameof(MonoModule.moduleType));
-            var positionProp = property.FindPropertyRelative(nameof(MonoModule.positions));
+            var positionProp = property.FindPropertyRelative(nameof(MonoModule.module_positions));
+            var modelProp = property.FindPropertyRelative(nameof(MonoModule.module_model_id));
             var supportPositionProp = property.FindPropertyRelative(nameof(MonoModule.support_positions));
             var descProp = property.FindPropertyRelative(nameof(MonoModule.description));
 
-            // 共通項目（種類、モジュール名、画像、ティア の4行分）
-            height += (lineHeight + spacing) * 4;
+            // 共通項目（種類、モジュール名、型、画像、ティア の5行分）
+            height += (lineHeight + spacing) * 5;
 
             // 共通リスト（モジュールの大きさ）の高さ
             height += EditorGUI.GetPropertyHeight(positionProp, true) + spacing;
