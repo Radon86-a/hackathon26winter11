@@ -9,6 +9,8 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
     public Transform dragLayer;
     public bool is_success_to_put_grid;
+    public bool is_putting;
+    public Vector2 puting_position;
     private RectTransform rectTransform;
     private Vector3 original_position;
     private CanvasGroup _canvasGroup;
@@ -23,12 +25,17 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         {
             dragLayer = _canvas.transform;
         }
+        is_putting = false;
     }
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         original_position = rectTransform.position;
         is_success_to_put_grid = false;
+        if(is_putting)
+        {
+            
+        }
         if (dragLayer != null)
         {
             transform.SetParent(dragLayer, true);
@@ -41,7 +48,9 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         is_success_to_put_grid = is_success;
         if(is_success)
         {
-            rectTransform.position = new Vector2(position.x * 30f + 200f, position.y * 30f);
+            rectTransform.anchoredPosition = new Vector2(position.x * 30f + 200f, position.y * 30f);
+            is_putting = true;
+            puting_position = position;
         }
     }
     public void OnDrag(PointerEventData eventData)
