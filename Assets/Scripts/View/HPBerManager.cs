@@ -1,16 +1,19 @@
+using Unity.Properties;
 using UnityEngine;
 
 public class HPBerManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public GameObject hp_ber;
+    [SerializeField] private Transform canvas;
+    public void GenerateHPBer(Vector2 position)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        GameObject mono_hp_ber = Instantiate(hp_ber, canvas);
+        RectTransform rectTransform = hp_ber.GetComponent<RectTransform>();
+        if (rectTransform != null)
+        {
+            hp_ber.transform.SetAsLastSibling();
+            rectTransform.anchoredPosition = position;
+            rectTransform.localScale = Vector3.one;
+        }
     }
 }

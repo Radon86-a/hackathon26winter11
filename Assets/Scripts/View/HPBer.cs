@@ -1,16 +1,13 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HPBer : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Slider hpSlider;
+    public void UpdateHPBer(int currentHP, int maxHP)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (hpSlider == null) return;
+        hpSlider.maxValue = Mathf.Max(1f, maxHP);
+        hpSlider.value = Mathf.Clamp(currentHP, 0f, maxHP);
     }
 }
