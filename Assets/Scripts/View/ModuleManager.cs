@@ -38,4 +38,8 @@ public class ModuleManager : MonoBehaviour
             module_original_id ++;
         }
     }
+    public void DeleteModule()
+    {
+        delete_module?.Invoke();
+    }
 }

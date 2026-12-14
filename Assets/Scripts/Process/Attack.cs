@@ -30,9 +30,21 @@ using System.Dynamic;
         attacked_to_enemy?.Invoke(attackPackage);
     }
 
-    public void AttackToPlayer(int enemy_attack)
+    public void AttackToPlayer(int enemy_attack, ElementType enemy_element,
+    float critical_rate, float critical_magnification, float element_magnification)
     {
+        AttackPackage attackPackage = new AttackPackage();
         int attack_power = enemy_attack;
+        float rnd = (float)random.NextDouble() * 10;
+        if(rnd < critical_rate)
+        {
+            float attack_power_f = attack_power * critical_magnification;
+            attack_power = (int)attack_power_f;
+        }
+        attackPackage.damage = attack_power;
+        attackPackage.element = enemy_element;
+        attackPackage.element_magnification = element_magnification;
+        attacked_to_player?.Invoke(attackPackage);
     }
 }
 
