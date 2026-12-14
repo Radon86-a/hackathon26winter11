@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
+using System.Collections.Generic;
 
 public class EnemyManager : MonoBehaviour
 {
@@ -9,13 +10,26 @@ public class EnemyManager : MonoBehaviour
     public GameObject enemy_object;
     public EnemyData enemyData;
     public Attack attack;
+    public int hate_enemy;
     [SerializeField] private Transform canvas;
     public void Initialize(Attack get_attack)
     {
         attack = get_attack;
         delete_all_enemy?.Invoke();
     }
-    public void GenetateEnemy(Vector2 position, int enemy_id, int enemy_number)
+    public void EnemyOnClicked(int enemy_number)
+    {
+        hate_enemy = enemy_number;
+    }
+    public void GenerateEnemy(List<int> enemy_ids)
+    {
+        for(int i = 0; i < enemy_ids.Count; i++)
+        {
+            Vector2 position = new Vector2();//ここの位置はいい感じに調整する
+            GenerateMonoEnemy(position, enemy_ids[i], i);
+        }
+    }
+    public void GenerateMonoEnemy(Vector2 position, int enemy_id, int enemy_number)
     {
         GameObject mono_enemy = Instantiate(enemy_object, canvas);
         RectTransform rectTransform = mono_enemy.GetComponent<RectTransform>();

@@ -43,7 +43,59 @@ public class Enemy : MonoBehaviour
     }
     public void DamagedThisEnemy(AttackPackage attackPackage)
     {
-
         //この敵がダメージを受けたときの演出やHPの処理などをここに書く
+        int damage = attackPackage.damage;
+        switch(enemy_element)
+        {
+            case ElementType.Fire:
+                if(attackPackage.element == ElementType.Water)
+                {
+                    float damage_f = damage * attackPackage.element_magnification;
+                    damage = (int)damage_f;
+                }
+                else if(attackPackage.element == ElementType.Wind)
+                {
+                    float damage_f = damage / 2;
+                    damage = (int)damage_f;
+                }
+                else{}
+            break;
+            case ElementType.Water:
+            if(attackPackage.element == ElementType.Wind)
+                {
+                    float damage_f = damage * attackPackage.element_magnification;
+                    damage = (int)damage_f;
+                }
+                else if(attackPackage.element == ElementType.Fire)
+                {
+                    float damage_f = damage / 2;
+                    damage = (int)damage_f;
+                }
+                else{}
+            break;
+            case ElementType.Wind:
+            if(attackPackage.element == ElementType.Fire)
+                {
+                    float damage_f = damage * attackPackage.element_magnification;
+                    damage = (int)damage_f;
+                }
+                else if(attackPackage.element == ElementType.Water)
+                {
+                    float damage_f = damage / 2;
+                    damage = (int)damage_f;
+                }
+                else{}
+            break;
+            case ElementType.Null:
+            break;
+            default:
+            Debug.Log("この敵は未知の属性です");
+            break;
+        }
+        enemy_hp -= damage;
+    }
+    public void OnClicked()
+    {
+        enemyManager.EnemyOnClicked(enemy_number);
     }
 }
