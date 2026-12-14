@@ -7,6 +7,7 @@ public class Enemy : MonoBehaviour
     public int enemy_hp;
     public int enemy_attack;
     public ElementType enemy_element;
+    public float enemy_element_magnification;
     public float enemy_attack_cooltime;
     public float timer;
     public float enemy_critical_rate;
