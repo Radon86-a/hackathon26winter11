@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
     public EnclosureGridManager enclosureGridManager;
     public TemporaryStorageArea temporaryStorageArea;
     public ModuleManager moduleManager;
+    public EnemyManager enemyManager;
+    public Attack attack;
     public bool is_battling;
     void Awake()
     {
@@ -18,9 +20,11 @@ public class GameManager : MonoBehaviour
         enclosureManager.playerData = playerData;
         enclosureManager.enclosureData = enclosureData;
         enclosureManager.playerManager = playerManager;
+        attack = new Attack();
+        enemyManager.Initialize(attack);
+        playerManager.Initialize(attack);
         enclosureGridManager.Initialize(enclosureManager);
         temporaryStorageArea.Initialize(enclosureManager);
-        playerManager.Initialize();
         moduleManager.Initialize();
     }
     void Start()

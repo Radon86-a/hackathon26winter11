@@ -1,12 +1,15 @@
 using System;
+using System.Dynamic;
 
-public class Attack
+[Serializable]public class Attack
 {
+    public event Action<AttackPackage> attacked_to_enemy;
+    public event Action<AttackPackage> attacked_to_player;
     private Random random = new Random();
     public void AttackToEnemy
     (int module_attack, int enclosure_correction, int element_vote_correction,
-    string enclodure_element, string attack_element,
-    float critical_rate, float critical_magnification)
+    ElementType enclodure_element, ElementType attack_element,
+    float critical_rate, float critical_magnification, float element_magnification, int attack_enemy_number)
     {
         int attack_power = (module_attack + enclosure_correction) * element_vote_correction;
         if(enclodure_element == attack_element)
@@ -19,11 +22,24 @@ public class Attack
             float attack_power_f = attack_power * critical_magnification;
             attack_power = (int)attack_power_f;
         }
-
+        AttackPackage attackPackage = new AttackPackage();
+        attackPackage.damage = attack_power;
+        attackPackage.element = attack_element;
+        attackPackage.element_magnification = element_magnification;
+        attackPackage.attacked_enemy_number = attack_enemy_number;
+        attacked_to_enemy?.Invoke(attackPackage);
     }
 
     public void AttackToPlayer(int enemy_attack)
     {
         int attack_power = enemy_attack;
     }
+}
+
+[Serializable]public struct AttackPackage
+{
+    public int damage;
+    public ElementType element;
+    public float element_magnification;
+    public int attacked_enemy_number;
 }

@@ -8,6 +8,8 @@ public class PlayerManager : MonoBehaviour
     public PlayerData playerData;
     public List<PlayerModule> playerModules;
     public bool is_battling;
+    public Attack attack;
+    public int attacking_enemy_number;
     void Update()
     {
         if(is_battling)
@@ -22,15 +24,59 @@ public class PlayerManager : MonoBehaviour
                     switch(module.module_type)
                     {
                         case ModuleType.Attack:
-                        Attack attack = new Attack();
-                        attack.AttackToEnemy
+                        switch(module.module_element)
+                        {
+                            case ElementType.Fire:
+                            attack.AttackToEnemy
                         (module.module_effect_amount,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
                         module.element_vote,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
                         module.module_element,
                         playerData.player_critical_rate,
-                        playerData.player_critical_magnification);
+                        playerData.player_critical_magnification,
+                        playerData.player_fire_element_magnification,
+                        attacking_enemy_number);
+                            break;
+                            case ElementType.Water:
+                            attack.AttackToEnemy
+                        (module.module_effect_amount,
+                        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
+                        module.element_vote,
+                        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
+                        module.module_element,
+                        playerData.player_critical_rate,
+                        playerData.player_critical_magnification,
+                        playerData.player_water_element_magnification,
+                        attacking_enemy_number);
+                            break;
+                            case ElementType.Wind:
+                            attack.AttackToEnemy
+                        (module.module_effect_amount,
+                        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
+                        module.element_vote,
+                        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
+                        module.module_element,
+                        playerData.player_critical_rate,
+                        playerData.player_critical_magnification,
+                        playerData.player_wind_element_magnification,
+                        attacking_enemy_number);
+                            break;
+                            case ElementType.Null:
+                            attack.AttackToEnemy
+                        (module.module_effect_amount,
+                        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
+                        module.element_vote,
+                        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
+                        module.module_element,
+                        playerData.player_critical_rate,
+                        playerData.player_critical_magnification,
+                        1f,
+                        attacking_enemy_number);
+                            break;
+                            default:
+                            break;
+                        }
                         break;
 
                         case ModuleType.Heal:
@@ -54,6 +100,13 @@ public class PlayerManager : MonoBehaviour
             }
         }
     }
+    public void Initialize(Attack get_attack)
+    {
+        attack = get_attack;
+        playerData.player_modules = new List<PlayerModule>();
+        playerModules = new List<PlayerModule>(playerData.player_modules);
+        attack.attacked_to_player += PlayerDamaged;
+    }
     public void StartBattle()
     {
         is_battling = true;
@@ -68,10 +121,14 @@ public class PlayerManager : MonoBehaviour
     {
         is_battling = false;
     }
-    public void Initialize()
+    public void PlayerDamaged(AttackPackage attackPackage)
     {
-        playerData.player_modules = new List<PlayerModule>();
-        playerModules = new List<PlayerModule>(playerData.player_modules);
+        //プレイヤーがダメージを受けたときの処理を書く
+    }
+    public void PlayerKilled()
+    {
+        //プレイヤーがやられたときの処理を書く
+        attack.attacked_to_player -= PlayerDamaged;
     }
     public void CalculationData()
     {

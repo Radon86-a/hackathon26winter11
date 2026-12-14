@@ -11,7 +11,7 @@ public class BossData : ScriptableObject
 {
     public Sprite enemy_image;
     public string enemy_name;
-    public string enemy_element;
+    public ElementType enemy_element;
     public int enemy_hp;
     public int enemy_attack;
     public float enemy_attack_cooltime;

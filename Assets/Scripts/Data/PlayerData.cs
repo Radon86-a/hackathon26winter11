@@ -9,7 +9,7 @@ public class PlayerData : ScriptableObject
     public int player_hp;
     public float player_critical_rate;
     public float player_critical_magnification;
-    public string player_element;
+    public ElementType player_element;
     public float player_water_element_magnification;
     public float player_fire_element_magnification;
     public float player_wind_element_magnification;
@@ -28,7 +28,7 @@ public class PlayerData : ScriptableObject
     public float module_support_amount;
     public float module_cooltime;
     public float time;
-    public string module_element;
+    public ElementType module_element;
     public int water_element_vote;//入った票の数をここに入れる
     public int fire_element_vote;
     public int wind_element_vote;

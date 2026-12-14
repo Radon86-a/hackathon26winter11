@@ -9,6 +9,13 @@ public enum ModuleType
     Defense,
     Support
 }
+public enum ElementType
+{
+    Null,
+    Fire,
+    Water,
+    Wind
+}
 
 [CreateAssetMenu(fileName = "ModuleData", menuName = "Scriptable Objects/ModuleData")]
 public class ModuleData : ScriptableObject
@@ -26,7 +33,7 @@ public class ModuleData : ScriptableObject
     public int module_tia;
     public int attack_power;
     public float cooltime;
-    public string element;
+    public ElementType element;
     public int defense_power; 
     public int heal_amount;
     public float support_amount;

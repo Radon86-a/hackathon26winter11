@@ -16,7 +16,7 @@ public class EnclosureData : ScriptableObject
     public int enclosure_attack;
     public float enclosure_critical_rate;
     public float enclosure_critical_magnification;
-    public string enclosure_element;
+    public ElementType enclosure_element;
     public float enclosure_fire_element_magnification;
     public float enclosure_water_element_magnification;
     public float enclosure_wind_element_magnification;
