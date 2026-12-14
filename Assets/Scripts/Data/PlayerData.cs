@@ -32,4 +32,5 @@ public class PlayerData : ScriptableObject
     public int water_element_vote;//入った票の数をここに入れる
     public int fire_element_vote;
     public int wind_element_vote;
+    public int element_vote;//属性投票システムの結果を入れる
 }

@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerManager : MonoBehaviour
 {
     public ModuleData moduleData;
+    public EnclosureData enclosureData;
     public PlayerData playerData;
     public List<PlayerModule> playerModules;
     public bool is_battling;
@@ -18,8 +19,34 @@ public class PlayerManager : MonoBehaviour
                 playerModules[i] = module;
                 if(module.time <= 0)
                 {
+                    switch(module.module_type)
+                    {
+                        case "Attack":
+                        Attack attack = new Attack();
+                        attack.AttackToEnemy
+                        (module.module_effect_amount,
+                        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
+                        module.element_vote,
+                        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
+                        module.module_element);
+                        break;
+
+                        case "Heal":
+                        //ここに回復の処理を書く
+                        break;
+
+                        case "Defence":
+                        //ここにバリアの処理を書く
+                        break;
+
+                        case "Support":
+                        break;
+
+                        default:
+                        Debug.Log("未知のmodule_typeです");
+                        break;
+                    }
                     module.time = module.module_cooltime;
-                    //攻撃のコードをここに書く
                     playerModules[i] = module;
                 }
             }
@@ -82,6 +109,7 @@ public class PlayerManager : MonoBehaviour
             break;
         }
         playerData.player_modules.Add(new_player_module);
+        CalculationData();
     }
 
     public void DeleteModule(int module_original_id, int module_id, string module_type)
