@@ -49,6 +49,7 @@ public class Enemy : MonoBehaviour
         enemyManager.delete_all_enemy -= KilledEnemy;
         attack.attacked_to_enemy -= DamagedThisEnemy;
         //敵がやられたときの演出などをここで入れる
+        hp_ber_class.DeleteThisHpBer();
         Destroy(this.gameObject);
     }
     public void DamagedThisEnemy(AttackPackage attackPackage)
