@@ -21,7 +21,7 @@ public class PlayerManager : MonoBehaviour
                 {
                     switch(module.module_type)
                     {
-                        case "Attack":
+                        case ModuleType.Attack:
                         Attack attack = new Attack();
                         attack.AttackToEnemy
                         (module.module_effect_amount,
@@ -33,15 +33,15 @@ public class PlayerManager : MonoBehaviour
                         playerData.player_critical_magnification);
                         break;
 
-                        case "Heal":
+                        case ModuleType.Heal:
                         //ここに回復の処理を書く
                         break;
 
-                        case "Defence":
+                        case ModuleType.Defense:
                         //ここにバリアの処理を書く
                         break;
 
-                        case "Support":
+                        case ModuleType.Support:
                         break;
 
                         default:
@@ -78,7 +78,7 @@ public class PlayerManager : MonoBehaviour
         playerModules = new List<PlayerModule>(playerData.player_modules);
         //モジュール同士の相互作用を計算するコードをここに書く
     }
-    public void AddModule(int module_original_id, int module_id, string module_type)
+    public void AddModule(int module_original_id, int module_id, ModuleType module_type)
     {
         PlayerModule new_player_module = new PlayerModule();
         new_player_module.module_original_id = module_original_id;
@@ -86,23 +86,23 @@ public class PlayerManager : MonoBehaviour
         new_player_module.module_type = module_type;
         switch(new_player_module.module_type)
         {
-            case "Attack":
+            case ModuleType.Attack:
             new_player_module.module_effect_amount = moduleData.Modules[module_id].attack_power;
             new_player_module.module_cooltime = moduleData.Modules[module_id].cooltime;
             new_player_module.module_element = moduleData.Modules[module_id].element;
             break;
 
-            case "Heal":
+            case ModuleType.Heal:
             new_player_module.module_effect_amount = moduleData.Modules[module_id].heal_amount;
             new_player_module.module_cooltime = moduleData.Modules[module_id].cooltime;
             break;
 
-            case "Defence":
+            case ModuleType.Defense:
             new_player_module.module_effect_amount = moduleData.Modules[module_id].defense_power;
             new_player_module.module_cooltime = moduleData.Modules[module_id].cooltime;
             break;
 
-            case "Support":
+            case ModuleType.Support:
             new_player_module.module_support_amount = moduleData.Modules[module_id].support_amount;
             break;
 
@@ -114,6 +114,16 @@ public class PlayerManager : MonoBehaviour
         CalculationData();
     }
 
-    public void DeleteModule(int module_original_id, int module_id, string module_type)
-    {}
+    public void DeleteModule(int delete_module_original_id)
+    {
+        for(int i = 0; i < playerData.player_modules.Count; i++)
+        {
+            if(playerData.player_modules[i].module_original_id == delete_module_original_id)
+            {
+                playerData.player_modules.RemoveAt(i);
+                playerModules = new List<PlayerModule>(playerData.player_modules);
+                CalculationData();
+            }
+        }
+    }
 }
