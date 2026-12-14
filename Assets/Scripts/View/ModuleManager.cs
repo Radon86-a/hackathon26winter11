@@ -8,6 +8,11 @@ public class ModuleManager : MonoBehaviour
     public GameObject[] modules;
     public event Action delete_module;
     [SerializeField] private Transform canvas;
+    private int module_original_id;
+    public void Initialize()
+    {
+        module_original_id = 0;
+    }
     public void GenerateModule(int module_id)
     {
         GameObject mono_module = Instantiate(modules[moduleData.Modules[module_id].module_model_id], canvas);
@@ -29,6 +34,8 @@ public class ModuleManager : MonoBehaviour
             module.dragLayer = canvas;
             module.module_id = module_id;
             module.module_type = moduleData.Modules[module_id].moduleType;
+            module.this_module_original_id = module_original_id;//各モジュールにいい感じの固有のidを振り分けるようにする
+            module_original_id ++;
         }
     }
 }

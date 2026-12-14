@@ -330,6 +330,7 @@ MonoBehaviour:
     playerManager: {fileID: 0}
   enclosureGridManager: {fileID: 1558184906}
   temporaryStorageArea: {fileID: 1405931930}
+  moduleManager: {fileID: 583303379}
   is_battling: 0
 --- !u!4 &304917986
 Transform:
@@ -808,7 +809,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Module
   module_id: 0
-  module_type: 
+  module_type: 0
   module_size:
   - {x: 0, y: 0}
   lotation: 0

@@ -140,7 +140,7 @@ using UnityEngine.UIElements;
                 }
             }
         }
-        playerManager.DeleteModule(module.this_module_original_id, module.module_id, module.module_type);
+        playerManager.DeleteModule(module.this_module_original_id);
     }
 }
 

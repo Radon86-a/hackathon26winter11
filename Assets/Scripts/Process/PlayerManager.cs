@@ -114,6 +114,16 @@ public class PlayerManager : MonoBehaviour
         CalculationData();
     }
 
-    public void DeleteModule(int module_original_id, int module_id, ModuleType module_type)
-    {}
+    public void DeleteModule(int delete_module_original_id)
+    {
+        for(int i = 0; i < playerData.player_modules.Count; i++)
+        {
+            if(playerData.player_modules[i].module_original_id == delete_module_original_id)
+            {
+                playerData.player_modules.RemoveAt(i);
+                playerModules = new List<PlayerModule>(playerData.player_modules);
+                CalculationData();
+            }
+        }
+    }
 }
