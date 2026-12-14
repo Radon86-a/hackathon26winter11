@@ -11,6 +11,7 @@ public class EnemyManager : MonoBehaviour
     public EnemyData enemyData;
     public Attack attack;
     public int hate_enemy;
+    public HPBerManager hPBerManager;
     [SerializeField] private Transform canvas;
     public void Initialize(Attack get_attack)
     {
@@ -49,14 +50,14 @@ public class EnemyManager : MonoBehaviour
         {
             enemy.enemy_id = enemy_id;
             enemy.enemy_number = enemy_number;
-            enemy.enemy_hp = enemyData.enemies[enemy_id].enemy_hp;
+            enemy.enemy_max_hp = enemyData.enemies[enemy_id].enemy_hp;
             enemy.enemy_attack = enemyData.enemies[enemy_id].enemy_attack;
             enemy.enemy_element = enemyData.enemies[enemy_id].enemy_element;
             enemy.enemy_element_magnification = enemyData.enemies[enemy_id].enemy_element_magnification;
             enemy.enemy_attack_cooltime = enemyData.enemies[enemy_id].enemy_attack_cooltime;
             enemy.enemy_critical_rate = enemyData.enemies[enemy_id].enemy_critical_rate;
             enemy.enemy_critical_magnification = enemyData.enemies[enemy_id].enemy_critical_magnification;
-            enemy.Initialize(this, attack);
+            enemy.Initialize(this, attack, hPBerManager);
         }
     }
 }

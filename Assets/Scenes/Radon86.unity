@@ -319,9 +319,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbe36c5094f97fd4d8a196887a6566d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
-  enemy_object: {fileID: 0}
+  enemy_object: {fileID: 160081776760711182, guid: d8b4910edbbba2e478e117e000c51632, type: 3}
   enemyData: {fileID: 11400000, guid: c4a617adab75b304490b46f6296d751f, type: 2}
   hate_enemy: 0
+  hPBerManager: {fileID: 620843861}
   canvas: {fileID: 2012010724}
 --- !u!4 &192355604
 Transform:
@@ -368,14 +369,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
-  playerManager: {fileID: 0}
+  playerManager: {fileID: 1109443101}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
   moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
   enclosureManager:
     enclosure_grid_list: []
     enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
     playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
-    playerManager: {fileID: 0}
+    playerManager: {fileID: 1109443101}
   enclosureGridManager: {fileID: 1558184906}
   temporaryStorageArea: {fileID: 1405931930}
   moduleManager: {fileID: 583303379}
@@ -979,9 +980,12 @@ MonoBehaviour:
   moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
+  hPBerManager: {fileID: 620843861}
   playerModules: []
   is_battling: 0
   attacking_enemy_number: 0
+  hp_ber: {fileID: 0}
+  hp_ber_class: {fileID: 0}
 --- !u!1 &1405931926
 GameObject:
   m_ObjectHideFlags: 0

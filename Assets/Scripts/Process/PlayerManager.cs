@@ -15,11 +15,13 @@ public class PlayerManager : MonoBehaviour
     public HPBer hp_ber_class;
     void Awake()
     {
-        Vector2 position = new Vector2();
-        position.x = transform.position.x;
-        position.y = transform.position.y;
-        hp_ber = hPBerManager.GenerateHPBer(position);
+        Vector2 generate_position = new Vector2();
+        RectTransform rectTransform = GetComponent<RectTransform>();
+        generate_position.x = rectTransform.anchoredPosition.x;
+        generate_position.y = rectTransform.anchoredPosition.y- 60f;
+        hp_ber = hPBerManager.GenerateHPBer(generate_position);
         hp_ber_class = hp_ber.GetComponent<HPBer>();
+        hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
     }
     void Update()
     {
