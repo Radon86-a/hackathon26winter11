@@ -28,7 +28,9 @@ public class PlayerManager : MonoBehaviour
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
                         module.element_vote,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
-                        module.module_element);
+                        module.module_element,
+                        playerData.player_critical_rate,
+                        playerData.player_critical_magnification);
                         break;
 
                         case "Heal":
