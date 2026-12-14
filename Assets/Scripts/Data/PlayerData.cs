@@ -22,7 +22,7 @@ public class PlayerData : ScriptableObject
 {
     public int module_id;
     public int module_original_id;
-    public string module_type;//0:攻撃,1:回復,2:防御,3:補助
+    public ModuleType module_type;
     public bool is_mono_attack;
     public int module_effect_amount;
     public float module_support_amount;

@@ -27,6 +27,8 @@ public class ModuleManager : MonoBehaviour
         if(module != null)
         {
             module.dragLayer = canvas;
+            module.module_id = module_id;
+            module.module_type = moduleData.Modules[module_id].moduleType;
         }
     }
 }

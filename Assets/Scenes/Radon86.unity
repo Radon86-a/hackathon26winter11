@@ -320,14 +320,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
+  playerManager: {fileID: 1046787627}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
   moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
   enclosureManager:
     enclosure_grid_list: []
     enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
     playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
+    playerManager: {fileID: 0}
   enclosureGridManager: {fileID: 1558184906}
   temporaryStorageArea: {fileID: 1405931930}
+  is_battling: 0
 --- !u!4 &304917986
 Transform:
   m_ObjectHideFlags: 0
@@ -805,10 +808,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Module
   module_id: 0
-  module_type: 0
+  module_type: 
   module_size:
   - {x: 0, y: 0}
   lotation: 0
+  this_module_original_id: 0
   dragLayer: {fileID: 2012010724}
   is_success_to_put_grid: 0
   is_putting: 0
@@ -863,6 +867,55 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!1 &1046787626
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1046787628}
+  - component: {fileID: 1046787627}
+  m_Layer: 0
+  m_Name: PlayerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1046787627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1046787626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b3a32d1be1d1064fa3a24249caad977, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
+  enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
+  playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
+  playerModules: []
+  is_battling: 0
+--- !u!4 &1046787628
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1046787626}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 421.90155, y: 195.65926, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1109443097
 GameObject:
   m_ObjectHideFlags: 0
@@ -1030,6 +1083,7 @@ MonoBehaviour:
     enclosure_grid_list: []
     enclosureData: {fileID: 0}
     playerData: {fileID: 0}
+    playerManager: {fileID: 0}
 --- !u!1 &1558184905
 GameObject:
   m_ObjectHideFlags: 0
@@ -1064,6 +1118,7 @@ MonoBehaviour:
     enclosure_grid_list: []
     enclosureData: {fileID: 0}
     playerData: {fileID: 0}
+    playerManager: {fileID: 0}
   canvas: {fileID: 2012010724}
 --- !u!4 &1558184907
 Transform:
@@ -1197,3 +1252,4 @@ SceneRoots:
   - {fileID: 304917986}
   - {fileID: 1558184907}
   - {fileID: 583303380}
+  - {fileID: 1046787628}

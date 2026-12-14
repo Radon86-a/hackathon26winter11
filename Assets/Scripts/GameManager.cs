@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
         enclosureManager = new EnclosureManager();
         enclosureManager.playerData = playerData;
         enclosureManager.enclosureData = enclosureData;
+        enclosureManager.playerManager = playerManager;
         enclosureGridManager.Initialize(enclosureManager);
         temporaryStorageArea.Initialize(enclosureManager);
         playerManager.Initialize();
