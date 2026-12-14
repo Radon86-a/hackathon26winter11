@@ -45,7 +45,7 @@ using UnityEngine.UIElements;
     public void ChangeEnclosure(int enclosure_id)
     {
         DeleteAllEnclosureGrid();
-        playerData.player_hp = enclosureData.Enclosures[enclosure_id].enclosure_hp;
+        playerData.player_max_hp = enclosureData.Enclosures[enclosure_id].enclosure_hp;
         playerData.player_critical_rate = enclosureData.Enclosures[enclosure_id].enclosure_critical_rate;
         playerData.player_critical_magnification = enclosureData.Enclosures[enclosure_id].enclosure_critical_magnification;
         playerData.player_element = enclosureData.Enclosures[enclosure_id].enclosure_element;
