@@ -1,9 +1,54 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
     public ModuleData moduleData;
     public PlayerData playerData;
+    public List<PlayerModule> playerModules;
+    public bool is_battling;
+    void Update()
+    {
+        if(is_battling)
+        {
+            for(int i = 0; i < playerModules.Count; i++)
+            {
+                PlayerModule module = playerModules[i];
+                module.time -= Time.deltaTime;
+                playerModules[i] = module;
+                if(module.time <= 0)
+                {
+                    module.time = module.module_cooltime;
+                    //攻撃のコードをここに書く
+                    playerModules[i] = module;
+                }
+            }
+        }
+    }
+    public void StartBattle()
+    {
+        is_battling = true;
+        for(int i = 0; i < playerModules.Count; i++)
+        {
+            PlayerModule module = playerModules[i];
+            module.time = module.module_cooltime;
+            playerModules[i] = module;
+        }
+    }
+    public void EndBattle()
+    {
+        is_battling = false;
+    }
+    public void Initialize()
+    {
+        playerData.player_modules = new List<PlayerModule>();
+        playerModules = new List<PlayerModule>(playerData.player_modules);
+    }
+    public void CalculationData()
+    {
+        playerModules = new List<PlayerModule>(playerData.player_modules);
+        //モジュール同士の相互作用を計算するコードをここに書く
+    }
     public void AddModule(int module_original_id, int module_id, string module_type)
     {
         PlayerModule new_player_module = new PlayerModule();
