@@ -324,9 +324,10 @@ MonoBehaviour:
   moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
   enclosureManager:
     enclosure_grid_list: []
-    enclosureData: {fileID: 0}
-    playerData: {fileID: 0}
+    enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
+    playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   enclosureGridManager: {fileID: 1558184906}
+  temporaryStorageArea: {fileID: 1405931930}
 --- !u!4 &304917986
 Transform:
   m_ObjectHideFlags: 0
@@ -1025,6 +1026,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64d393d5755939e4783c85624cceb31b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporaryStorageArea
+  enclosureManager:
+    enclosure_grid_list: []
+    enclosureData: {fileID: 0}
+    playerData: {fileID: 0}
 --- !u!1 &1558184905
 GameObject:
   m_ObjectHideFlags: 0

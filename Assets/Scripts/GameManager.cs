@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     public ModuleData moduleData;
     public EnclosureManager enclosureManager;
     public EnclosureGridManager enclosureGridManager;
+    public TemporaryStorageArea temporaryStorageArea;
     void Awake()
     {
         Debug.Log("ゲームを初期化します");
@@ -14,6 +15,7 @@ public class GameManager : MonoBehaviour
         enclosureManager.playerData = playerData;
         enclosureManager.enclosureData = enclosureData;
         enclosureGridManager.Initialize(enclosureManager);
+        temporaryStorageArea.Initialize(enclosureManager);
     }
     void Start()
     {

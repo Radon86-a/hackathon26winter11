@@ -3,6 +3,11 @@ using UnityEngine.EventSystems;
 
 public class TemporaryStorageArea : MonoBehaviour, IDropHandler
 {
+    public EnclosureManager enclosureManager;
+    public void Initialize(EnclosureManager Manager)
+    {
+        enclosureManager = Manager;
+    }
     public void OnDrop(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
@@ -12,6 +17,10 @@ public class TemporaryStorageArea : MonoBehaviour, IDropHandler
         if (module != null)
         {
             module.is_success_to_put_grid = true;
+            if(module.is_putting)
+            {
+                enclosureManager.RemoveModule(module, module.puting_position, module.module_size, module.lotation);
+            }
         }
     }
 }
