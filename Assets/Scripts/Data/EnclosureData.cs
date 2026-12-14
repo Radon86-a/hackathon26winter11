@@ -13,6 +13,7 @@ public class EnclosureData : ScriptableObject
     public string enclosure_name;
     public Sprite enclosure_image;
     public int enclosure_hp;
+    public int enclosure_attack;
     public float enclosure_critical_rate;
     public float enclosure_critical_magnification;
     public string enclosure_element;

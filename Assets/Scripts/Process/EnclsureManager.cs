@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [Serializable]public class EnclosureManager
 {
@@ -9,6 +10,7 @@ using UnityEngine;
     public List<enclosure_grid> enclosure_grid_list;
     public EnclosureData enclosureData;
     public PlayerData playerData;
+    public PlayerManager playerManager;
     public void GenerateEnclosure(List<Vector2> enclosure_position)
     {
         if(enclosure_position.Count == 0)
@@ -116,7 +118,7 @@ using UnityEngine;
                 }
             }
         }
-        //playerData.player_modules.Add();
+        playerManager.AddModule(module.this_module_original_id, module.module_id, module.module_type);
     }
     public void RemoveModule(Module module, Vector2 puting_position, List<Vector2> size, int lotation)
     {
@@ -138,7 +140,7 @@ using UnityEngine;
                 }
             }
         }
-        //playerData.player_modules.Remove();
+        playerManager.DeleteModule(module.this_module_original_id, module.module_id, module.module_type);
     }
 }
 

@@ -21,12 +21,16 @@ public class PlayerData : ScriptableObject
 [Serializable]public struct PlayerModule
 {
     public int module_id;
-    public string module_type;//0:単体攻撃,1:複数攻撃,2:回復,3:防御,4:補助
-    public int module_effect;
+    public int module_original_id;
+    public string module_type;//0:攻撃,1:回復,2:防御,3:補助
+    public bool is_mono_attack;
+    public int module_effect_amount;
+    public float module_support_amount;
     public float module_cooltime;
     public float time;
     public string module_element;
-    public int water_element_vote;
+    public int water_element_vote;//入った票の数をここに入れる
     public int fire_element_vote;
     public int wind_element_vote;
+    public int element_vote;//属性投票システムの結果を入れる
 }

@@ -5,9 +5,10 @@ using UnityEngine.EventSystems;
 public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public int module_id;
-    public int module_type;
+    public string module_type;
     public List<Vector2> module_size;
     public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
+    public int this_module_original_id;
     public Transform dragLayer;
     public bool is_success_to_put_grid;
     public bool is_putting;
