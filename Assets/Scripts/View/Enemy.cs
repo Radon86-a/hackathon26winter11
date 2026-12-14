@@ -12,6 +12,8 @@ public class Enemy : MonoBehaviour
     public float timer;
     public float enemy_critical_rate;
     public float enemy_critical_magnification;
+    public EnemyManager enemyManager;
+    public Attack attack;
     void Update()
     {
         timer -= Time.deltaTime;
@@ -25,14 +27,23 @@ public class Enemy : MonoBehaviour
             KilledEnemy();
         }
     }
+    public void Initialize(EnemyManager Manager, Attack get_attack)
+    {
+        enemyManager = Manager;
+        enemyManager.delete_all_enemy += KilledEnemy;
+        attack = get_attack;
+        attack.attacked_to_enemy += DamagedThisEnemy;
+    }
     void KilledEnemy()
     {
+        enemyManager.delete_all_enemy -= KilledEnemy;
+        attack.attacked_to_enemy -= DamagedThisEnemy;
         //敵がやられたときの演出などをここで入れる
         Destroy(this.gameObject);
     }
-    public void DamagedThisEnemy(int damage)
+    public void DamagedThisEnemy(AttackPackage attackPackage)
     {
+
         //この敵がダメージを受けたときの演出やHPの処理などをここに書く
-        enemy_hp -= damage;
     }
 }

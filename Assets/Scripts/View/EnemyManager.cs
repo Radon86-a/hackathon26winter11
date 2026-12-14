@@ -1,13 +1,21 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class EnemyManager : MonoBehaviour
 {
+    public event Action delete_all_enemy;
     public GameObject enemy_object;
     public EnemyData enemyData;
+    public Attack attack;
     [SerializeField] private Transform canvas;
-    public void GenetateEnemy(Vector2 position, int enemy_id)
+    public void Initialize(Attack get_attack)
+    {
+        attack = get_attack;
+        delete_all_enemy?.Invoke();
+    }
+    public void GenetateEnemy(Vector2 position, int enemy_id, int enemy_number)
     {
         GameObject mono_enemy = Instantiate(enemy_object, canvas);
         RectTransform rectTransform = mono_enemy.GetComponent<RectTransform>();
@@ -26,6 +34,7 @@ public class EnemyManager : MonoBehaviour
         if(enemy != null)
         {
             enemy.enemy_id = enemy_id;
+            enemy.enemy_number = enemy_number;
             enemy.enemy_hp = enemyData.enemies[enemy_id].enemy_hp;
             enemy.enemy_attack = enemyData.enemies[enemy_id].enemy_attack;
             enemy.enemy_element = enemyData.enemies[enemy_id].enemy_element;
@@ -33,6 +42,7 @@ public class EnemyManager : MonoBehaviour
             enemy.enemy_attack_cooltime = enemyData.enemies[enemy_id].enemy_attack_cooltime;
             enemy.enemy_critical_rate = enemyData.enemies[enemy_id].enemy_critical_rate;
             enemy.enemy_critical_magnification = enemyData.enemies[enemy_id].enemy_critical_magnification;
+            enemy.Initialize(this, attack);
         }
     }
 }
