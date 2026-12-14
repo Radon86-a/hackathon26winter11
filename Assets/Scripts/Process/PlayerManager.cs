@@ -6,10 +6,23 @@ public class PlayerManager : MonoBehaviour
     public ModuleData moduleData;
     public EnclosureData enclosureData;
     public PlayerData playerData;
+    public HPBerManager hPBerManager;
     public List<PlayerModule> playerModules;
     public bool is_battling;
     public Attack attack;
     public int attacking_enemy_number;
+    public GameObject hp_ber;
+    public HPBer hp_ber_class;
+    void Awake()
+    {
+        Vector2 generate_position = new Vector2();
+        RectTransform rectTransform = GetComponent<RectTransform>();
+        generate_position.x = rectTransform.anchoredPosition.x;
+        generate_position.y = rectTransform.anchoredPosition.y- 60f;
+        hp_ber = hPBerManager.GenerateHPBer(generate_position);
+        hp_ber_class = hp_ber.GetComponent<HPBer>();
+        hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
+    }
     void Update()
     {
         if(is_battling)
@@ -124,6 +137,7 @@ public class PlayerManager : MonoBehaviour
     public void PlayerDamaged(AttackPackage attackPackage)
     {
         //プレイヤーがダメージを受けたときの処理を書く
+        hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
     }
     public void PlayerKilled()
     {

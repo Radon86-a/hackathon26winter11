@@ -6,7 +6,8 @@ using UnityEngine;
 public class PlayerData : ScriptableObject
 {
     public string player_name;
-    public int player_hp;
+    public int player_max_hp;
+    public int player_current_hp;
     public float player_critical_rate;
     public float player_critical_magnification;
     public ElementType player_element;
