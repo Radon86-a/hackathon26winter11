@@ -30,17 +30,13 @@ public class Enemy : MonoBehaviour
             KilledEnemy();
         }
     }
-    public void Initialize(EnemyManager Manager, Attack get_attack, HPBerManager hPBerManager)
+    public void Initialize(EnemyManager Manager, Attack get_attack, HPBerManager hPBerManager, Vector2 position)
     {
         enemyManager = Manager;
         enemyManager.delete_all_enemy += KilledEnemy;
         attack = get_attack;
         attack.attacked_to_enemy += DamagedThisEnemy;
-        Vector2 generate_position = new Vector2();
-        RectTransform rectTransform = GetComponent<RectTransform>();
-        generate_position.x = rectTransform.anchoredPosition.x;
-        generate_position.y = rectTransform.anchoredPosition.y- 60f;
-        hp_ber = hPBerManager.GenerateHPBer(generate_position);
+        hp_ber = hPBerManager.GenerateHPBer(position);
         hp_ber_class = hp_ber.GetComponent<HPBer>();
         hp_ber_class.UpdateHPBer(enemy_current_hp, enemy_max_hp);
     }

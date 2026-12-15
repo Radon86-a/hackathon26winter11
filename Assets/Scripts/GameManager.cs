@@ -33,6 +33,7 @@ public class GameManager : MonoBehaviour
         playerData.player_enclosure_id = 0;
         enclosureManager.ChangeEnclosure(0);
         moduleManager.GenerateRandomModule(true);
+        enemyManager.GenerateEnemy();
     }
     public void StartBattle()
     {

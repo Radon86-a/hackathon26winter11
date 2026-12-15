@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbe36c5094f97fd4d8a196887a6566d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
-  enemy_object: {fileID: 0}
+  enemy_object: {fileID: 160081776760711182, guid: d8b4910edbbba2e478e117e000c51632, type: 3}
   enemyData: {fileID: 11400000, guid: c4a617adab75b304490b46f6296d751f, type: 2}
   hate_enemy: 0
   hPBerManager: {fileID: 280753371}
@@ -660,7 +660,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -213, y: 103}
+  m_AnchoredPosition: {x: -200, y: 100}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &950152033
