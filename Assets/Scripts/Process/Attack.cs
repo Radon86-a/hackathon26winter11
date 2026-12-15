@@ -26,7 +26,6 @@ using System.Dynamic;
         attackPackage.damage = attack_power;
         attackPackage.element = attack_element;
         attackPackage.element_magnification = element_magnification;
-        attackPackage.attacked_enemy_number = attack_enemy_number;
         attacked_to_enemy?.Invoke(attackPackage);
     }
 
@@ -53,5 +52,4 @@ using System.Dynamic;
     public int damage;
     public ElementType element;
     public float element_magnification;
-    public int attacked_enemy_number;
 }

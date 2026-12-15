@@ -42,7 +42,7 @@ public class EnemyManager : MonoBehaviour
             }
             if(!enemies_number.Contains(hate_enemy))
             {
-                int rnd = random.Next(enemies_number.Count);
+                int rnd = random.Next(enemies_number.Count -1);
                 hate_enemy = enemies_number[rnd];
             }
         }
