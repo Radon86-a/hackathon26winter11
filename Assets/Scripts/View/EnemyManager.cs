@@ -38,6 +38,7 @@ public class EnemyManager : MonoBehaviour
                 //敵が全滅したことによる戦闘終了処理
                 is_battling = false;
                 gameManager.EndBattle();
+                return;
             }
             if(!enemies_number.Contains(hate_enemy))
             {

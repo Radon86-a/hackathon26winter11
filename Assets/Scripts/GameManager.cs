@@ -49,5 +49,6 @@ public class GameManager : MonoBehaviour
         end_battle?.Invoke();
         //戦闘が終わったときの処理を書く(例：次の敵を抽選する、モジュールを抽選する)
         moduleManager.GenerateRandomModule(false);
+        enemyManager.GenerateEnemy();
     }
 }
