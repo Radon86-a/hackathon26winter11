@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
         moduleManager.Initialize();
         start_battle += playerManager.StartBattle;
         end_battle += playerManager.EndBattle;
+        start_battle += moduleManager.StartBattle;
+        end_battle += moduleManager.EndBattle;
     }
     void Start()
     {

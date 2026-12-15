@@ -17,6 +17,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     private Vector3 original_position;
     private CanvasGroup _canvasGroup;
     private Canvas _canvas;
+    public  ModuleManager moduleManager;
     private void Awake()
     {
         _canvasGroup = GetComponent<CanvasGroup>();
@@ -31,6 +32,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if(moduleManager.is_battle)return;
         if (eventData.button != PointerEventData.InputButton.Left) return;
         original_position = rectTransform.position;
         is_success_to_put_grid = false;
@@ -57,6 +59,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void OnDrag(PointerEventData eventData)
     {
+        if(moduleManager.is_battle)return;
         if (eventData.button != PointerEventData.InputButton.Left) return;
         // 左クリック（またはタッチ）でのドラッグ中だけ呼ばれる
         if (eventData.button == PointerEventData.InputButton.Left)
@@ -67,6 +70,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        if(moduleManager.is_battle)return;
         if (eventData.button != PointerEventData.InputButton.Left) return;
         _canvasGroup.blocksRaycasts = true;
         if(!is_success_to_put_grid)
