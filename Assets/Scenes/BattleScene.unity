@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   enemy_object: {fileID: 160081776760711182, guid: d8b4910edbbba2e478e117e000c51632, type: 3}
+  boss_object: {fileID: 1092524459107957770, guid: 3ede0f3293c2a3946a3320350ea39bc1, type: 3}
   enemyData: {fileID: 11400000, guid: c4a617adab75b304490b46f6296d751f, type: 2}
   bossData: {fileID: 11400000, guid: 3037a833125dc164b83830e485b12be1, type: 2}
   gameManager: {fileID: 270539786}

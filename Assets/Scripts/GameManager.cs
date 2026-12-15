@@ -74,7 +74,7 @@ public class GameManager : MonoBehaviour
         stage_num ++;
         if(stage_num % 10 == 0)
         {
-            //ボスの生成コードをここに書く
+            enemyManager.GenerateBoss(next_boss_id, stage_num);
         }
         else
         {

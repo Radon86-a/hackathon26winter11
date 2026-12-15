@@ -4,10 +4,10 @@ using System;
 [CreateAssetMenu(fileName = "BossData", menuName = "Scriptable Objects/BossData")]
 public class BossData : ScriptableObject
 {
-    public Boss[] bosses;
+    public MonoBoss[] bosses;
 }
 
-[Serializable]public struct Boss
+[Serializable]public struct MonoBoss
 {
     public Sprite enemy_image;
     public string enemy_name;

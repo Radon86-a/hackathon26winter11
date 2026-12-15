@@ -3,7 +3,6 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public int enemy_id;
-    public bool is_boss;
     public int enemy_number;
     public int enemy_max_hp;
     public int enemy_current_hp;

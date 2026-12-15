@@ -320,10 +320,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   enemy_object: {fileID: 160081776760711182, guid: d8b4910edbbba2e478e117e000c51632, type: 3}
+  boss_object: {fileID: 0}
   enemyData: {fileID: 11400000, guid: c4a617adab75b304490b46f6296d751f, type: 2}
+  bossData: {fileID: 0}
+  gameManager: {fileID: 0}
   hate_enemy: 0
+  boss_id: 0
   hPBerManager: {fileID: 620843861}
   canvas: {fileID: 2012010724}
+  enemies_number: 
 --- !u!4 &192355604
 Transform:
   m_ObjectHideFlags: 0
@@ -381,7 +386,11 @@ MonoBehaviour:
   temporaryStorageArea: {fileID: 1405931930}
   moduleManager: {fileID: 583303379}
   enemyManager: {fileID: 192355603}
-  is_battling: 0
+  battle_start_button: {fileID: 0}
+  stage_number_text: {fileID: 0}
+  result: {fileID: 0}
+  stage_num: 0
+  next_boss_id: 0
 --- !u!4 &304917986
 Transform:
   m_ObjectHideFlags: 0
@@ -578,6 +587,12 @@ MonoBehaviour:
   - {fileID: 3036622320088902715, guid: ec994eacaae05674881e89c3b592e33c, type: 3}
   - {fileID: 0}
   canvas: {fileID: 2012010724}
+  enclosureManager:
+    enclosure_grid_list: []
+    enclosureData: {fileID: 0}
+    playerData: {fileID: 0}
+    playerManager: {fileID: 0}
+  is_battle: 0
 --- !u!4 &583303380
 Transform:
   m_ObjectHideFlags: 0
@@ -839,6 +854,7 @@ MonoBehaviour:
   is_success_to_put_grid: 0
   is_putting: 0
   puting_position: {x: 0, y: 0}
+  moduleManager: {fileID: 0}
 --- !u!114 &910860313
 MonoBehaviour:
   m_ObjectHideFlags: 0
