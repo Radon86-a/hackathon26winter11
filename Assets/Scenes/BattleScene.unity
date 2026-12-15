@@ -659,6 +659,11 @@ MonoBehaviour:
   modules:
   - {fileID: 3036622320088902715, guid: ec994eacaae05674881e89c3b592e33c, type: 3}
   canvas: {fileID: 1871190476}
+  enclosureManager:
+    enclosure_grid_list: []
+    enclosureData: {fileID: 0}
+    playerData: {fileID: 0}
+    playerManager: {fileID: 0}
   is_battle: 0
 --- !u!4 &603795205
 Transform:
@@ -829,7 +834,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &845118158
 RectTransform:
   m_ObjectHideFlags: 0

@@ -37,10 +37,6 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         if (eventData.button != PointerEventData.InputButton.Left) return;
         original_position = rectTransform.position;
         is_success_to_put_grid = false;
-        if(is_putting)
-        {
-            
-        }
         if (dragLayer != null)
         {
             transform.SetParent(dragLayer, true);
@@ -79,12 +75,21 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             rectTransform.position = original_position;
         }
     }
-    public void DeleteThisModule()
+    public void DeleteThisModule(bool is_all)
     {
-        if(!is_putting)
+        if(is_all)
         {
             moduleManager.delete_module -= DeleteThisModule;
             Destroy(this.gameObject);
         }
+        else
+        {
+            if(!is_putting)
+            {
+                moduleManager.delete_module -= DeleteThisModule;
+                Destroy(this.gameObject);
+            }
+        }
+        
     }
 }

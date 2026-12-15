@@ -38,14 +38,16 @@ public class GameManager : MonoBehaviour
         playerManager.Initialize(attack);
         enclosureGridManager.Initialize(enclosureManager);
         temporaryStorageArea.Initialize(enclosureManager);
-        moduleManager.Initialize();
+        moduleManager.Initialize(enclosureManager);
         start_battle += playerManager.StartBattle;
         end_battle += playerManager.EndBattle;
         start_battle += moduleManager.StartBattle;
         end_battle += moduleManager.EndBattle;
+        enclosureManager.Initialize();
         stage_num = 1; 
         stage_number_text.text = stage_num.ToString();
         result.SetActive(false);
+        moduleManager.DeleteAllModule();
 
         Debug.Log("初期筐体を生成させます");
         playerData.player_enclosure_id = 0;
@@ -80,5 +82,6 @@ public class GameManager : MonoBehaviour
     {
         end_battle?.Invoke();
         result.SetActive(true);
+        result.transform.SetAsLastSibling();
     }
 }

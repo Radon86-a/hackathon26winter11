@@ -11,6 +11,10 @@ using UnityEngine.UIElements;
     public EnclosureData enclosureData;
     public PlayerData playerData;
     public PlayerManager playerManager;
+    public void Initialize()
+    {
+        enclosure_grid_list = new List<enclosure_grid>();
+    }
     public void GenerateEnclosure(List<Vector2> enclosure_position)
     {
         if(enclosure_position.Count == 0)
