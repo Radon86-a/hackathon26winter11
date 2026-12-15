@@ -11,9 +11,18 @@ public class ModuleManager : MonoBehaviour
     [SerializeField] private Transform canvas;
     private int module_original_id;
     private System.Random random = new System.Random();
+    public bool is_battle;
     public void Initialize()
     {
         module_original_id = 0;
+    }
+    public void StartBattle()
+    {
+        is_battle = true;
+    } 
+    public void EndBattle()
+    {
+        is_battle = false;
     }
     public void GenerateRandomModule(bool is_first)
     {
@@ -58,6 +67,7 @@ public class ModuleManager : MonoBehaviour
             }
             if(module != null)
             {
+                module.moduleManager = this;
                 module.dragLayer = canvas;
                 module.module_id = module_id;
                 module.module_type = moduleData.Modules[module_id].moduleType;
