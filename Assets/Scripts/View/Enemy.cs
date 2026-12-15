@@ -36,7 +36,7 @@ public class Enemy : MonoBehaviour
         }
         }
     }
-    public void Initialize(EnemyManager Manager, GameManager Manager2, Attack get_attack, HPBerManager hPBerManager, Vector2 position)
+    public void Initialize(EnemyManager Manager, GameManager Manager2, Attack get_attack, HPBerManager hPBerManager)
     {
         enemyManager = Manager;
         gameManager = Manager2;
@@ -44,7 +44,11 @@ public class Enemy : MonoBehaviour
         gameManager.start_battle += StartBattle;
         attack = get_attack;
         attack.attacked_to_enemy += DamagedThisEnemy;
-        hp_ber = hPBerManager.GenerateHPBer(position);
+        Vector2 generate_position = new Vector2();
+        RectTransform rectTransform = GetComponent<RectTransform>();
+        generate_position.x = rectTransform.position.x;
+        generate_position.y = rectTransform.position.y- 60f;
+        hp_ber = hPBerManager.GenerateHPBer(generate_position);
         hp_ber_class = hp_ber.GetComponent<HPBer>();
         hp_ber_class.UpdateHPBer(enemy_current_hp, enemy_max_hp);
         is_battling = false;
