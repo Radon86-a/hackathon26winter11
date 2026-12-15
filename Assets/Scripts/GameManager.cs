@@ -96,4 +96,9 @@ public class GameManager : MonoBehaviour
         result.SetActive(true);
         result.transform.SetAsLastSibling();
     }
+    public void RestartButtonClicked()
+    {
+        enclosureManager.DeleteAllEnclosureGrid();
+        InitializeGame();
+    }
 }
