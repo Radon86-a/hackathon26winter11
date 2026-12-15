@@ -113,8 +113,7 @@ public class EnemyManager : MonoBehaviour
             enemy.enemy_attack_cooltime = enemyData.enemies[enemy_id].enemy_attack_cooltime;
             enemy.enemy_critical_rate = enemyData.enemies[enemy_id].enemy_critical_rate;
             enemy.enemy_critical_magnification = enemyData.enemies[enemy_id].enemy_critical_magnification;
-            position.y -= 60f;
-            enemy.Initialize(this, gameManager, attack, hPBerManager, position);
+            enemy.Initialize(this, gameManager, attack, hPBerManager);
         }
     }
 }

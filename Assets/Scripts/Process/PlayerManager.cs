@@ -107,8 +107,8 @@ public class PlayerManager : MonoBehaviour
     {
         Vector2 generate_position = new Vector2();
         RectTransform rectTransform = GetComponent<RectTransform>();
-        generate_position.x = rectTransform.anchoredPosition.x;
-        generate_position.y = rectTransform.anchoredPosition.y- 60f;
+        generate_position.x = rectTransform.position.x;
+        generate_position.y = rectTransform.position.y- 80f;
         hp_ber = hPBerManager.GenerateHPBer(generate_position);
         hp_ber_class = hp_ber.GetComponent<HPBer>();
         ChangeEnclosure(0);
