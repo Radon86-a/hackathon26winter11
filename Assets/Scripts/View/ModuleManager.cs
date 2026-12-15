@@ -19,6 +19,7 @@ public class ModuleManager : MonoBehaviour
     public void StartBattle()
     {
         is_battle = true;
+        delete_module?.Invoke();
     } 
     public void EndBattle()
     {
@@ -72,13 +73,14 @@ public class ModuleManager : MonoBehaviour
                 module.module_id = module_id;
                 module.module_type = moduleData.Modules[module_id].moduleType;
                 module.this_module_original_id = module_original_id;//各モジュールにいい感じの固有のidを振り分けるようにする
+                delete_module += module.DeleteThisModule;
                 module_original_id ++;
             }
         }
         
     }
-    public void DeleteModule()
+    public void DeleteAllModule()
     {
-        delete_module?.Invoke();
+        
     }
 }

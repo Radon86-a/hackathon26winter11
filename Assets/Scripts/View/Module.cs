@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -76,6 +77,14 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         if(!is_success_to_put_grid)
         {
             rectTransform.position = original_position;
+        }
+    }
+    public void DeleteThisModule()
+    {
+        if(!is_putting)
+        {
+            moduleManager.delete_module -= DeleteThisModule;
+            Destroy(this.gameObject);
         }
     }
 }
