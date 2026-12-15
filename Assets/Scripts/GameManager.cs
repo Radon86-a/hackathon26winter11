@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public EnemyManager enemyManager;
     public Attack attack;
     public event Action start_battle;
+    public event Action end_battle;
     void Awake()
     {
         Debug.Log("ゲームを初期化します");
@@ -28,6 +29,7 @@ public class GameManager : MonoBehaviour
         temporaryStorageArea.Initialize(enclosureManager);
         moduleManager.Initialize();
         start_battle += playerManager.StartBattle;
+        end_battle += playerManager.EndBattle;
     }
     void Start()
     {
@@ -44,7 +46,7 @@ public class GameManager : MonoBehaviour
     }
     public void EndBattle()
     {
-        playerManager.EndBattle();
+        end_battle?.Invoke();
         //戦闘が終わったときの処理を書く(例：次の敵を抽選する、モジュールを抽選する)
         moduleManager.GenerateRandomModule(false);
     }

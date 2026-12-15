@@ -15,11 +15,36 @@ public class EnemyManager : MonoBehaviour
     public int hate_enemy;
     public HPBerManager hPBerManager;
     [SerializeField] private Transform canvas;
+    private bool is_battling;
     private System.Random random = new System.Random();
+    public List<int> enemies_number;
     public void Initialize(Attack get_attack)
     {
         attack = get_attack;
         delete_all_enemy?.Invoke();
+        gameManager.start_battle += StartBattle;
+        is_battling = false;
+    }
+    public void StartBattle()
+    {
+        is_battling = true;
+    }
+    void Update()
+    {
+        if(is_battling)
+        {
+            if(enemies_number.Count == 0)
+            {
+                //敵が全滅したことによる戦闘終了処理
+                is_battling = false;
+                gameManager.EndBattle();
+            }
+            if(!enemies_number.Contains(hate_enemy))
+            {
+                int rnd = random.Next(enemies_number.Count);
+                hate_enemy = enemies_number[rnd];
+            }
+        }
     }
     public void EnemyOnClicked(int enemy_number)
     {
@@ -27,12 +52,15 @@ public class EnemyManager : MonoBehaviour
     }
     public void GenerateEnemy()
     {
+        delete_all_enemy?.Invoke();
+        enemies_number = new List<int>();
         int rnd = random.Next(1, 4);//いったん1~3体を一様ランダムに生成するようにする
         Debug.Log(rnd + "体の敵を生成します");
         for(int i = 0; i < rnd; i++)
         {
             int random_enemy_id = random.Next(enemyData.enemies.Count());
             Vector2 position = new Vector2();//ここの位置はいい感じに調整する
+            enemies_number.Add(i);
             switch(rnd)
             {
             case 1:

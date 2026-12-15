@@ -59,6 +59,7 @@ public class Enemy : MonoBehaviour
         attack.attacked_to_enemy -= DamagedThisEnemy;
         //敵がやられたときの演出などをここで入れる
         hp_ber_class.DeleteThisHpBer();
+        enemyManager.enemies_number.Remove(enemy_number);
         Destroy(this.gameObject);
     }
     public void DamagedThisEnemy(AttackPackage attackPackage)
@@ -112,8 +113,11 @@ public class Enemy : MonoBehaviour
             Debug.Log("この敵は未知の属性です");
             break;
         }
-        enemy_current_hp -= damage;
-        hp_ber_class.UpdateHPBer(enemy_current_hp, enemy_max_hp);
+        if(attackPackage.attacked_enemy_number == enemy_number)
+        {
+            enemy_current_hp -= damage;
+            hp_ber_class.UpdateHPBer(enemy_current_hp, enemy_max_hp);
+        }
     }
     public void OnClicked()
     {

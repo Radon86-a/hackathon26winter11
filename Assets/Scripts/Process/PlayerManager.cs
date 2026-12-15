@@ -33,7 +33,7 @@ public class PlayerManager : MonoBehaviour
                             attack.AttackToEnemy
                         (module.module_effect_amount,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
-                        module.element_vote,
+                        1, //仮に１にするが本番の実装ではmodule.element_vote,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
                         module.module_element,
                         playerData.player_critical_rate,
@@ -45,7 +45,7 @@ public class PlayerManager : MonoBehaviour
                             attack.AttackToEnemy
                         (module.module_effect_amount,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
-                        module.element_vote,
+                        1, //仮に１にするが本番の実装ではmodule.element_vote,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
                         module.module_element,
                         playerData.player_critical_rate,
@@ -57,7 +57,7 @@ public class PlayerManager : MonoBehaviour
                             attack.AttackToEnemy
                         (module.module_effect_amount,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
-                        module.element_vote,
+                        1, //仮に１にするが本番の実装ではmodule.element_vote,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
                         module.module_element,
                         playerData.player_critical_rate,
@@ -69,7 +69,7 @@ public class PlayerManager : MonoBehaviour
                             attack.AttackToEnemy
                         (module.module_effect_amount,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
-                        module.element_vote,
+                        1, //仮に１にするが本番の実装ではmodule.element_vote,
                         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element,
                         module.module_element,
                         playerData.player_critical_rate,
