@@ -16,11 +16,17 @@ public class GameManager : MonoBehaviour
     public EnemyManager enemyManager;
     public GameObject battle_start_button;
     public TextMeshProUGUI stage_number_text;
+    public GameObject result;
     public Attack attack;
     public event Action start_battle;
     public event Action end_battle;
     public int stage_num;
     void Awake()
+    {
+        InitializeGame();
+        playerManager.player_killed += EndGame;
+    }
+    public void InitializeGame()
     {
         Debug.Log("ゲームを初期化します");
         enclosureManager = new EnclosureManager();
@@ -32,16 +38,17 @@ public class GameManager : MonoBehaviour
         playerManager.Initialize(attack);
         enclosureGridManager.Initialize(enclosureManager);
         temporaryStorageArea.Initialize(enclosureManager);
-        moduleManager.Initialize();
+        moduleManager.Initialize(enclosureManager);
         start_battle += playerManager.StartBattle;
         end_battle += playerManager.EndBattle;
         start_battle += moduleManager.StartBattle;
         end_battle += moduleManager.EndBattle;
+        enclosureManager.Initialize();
         stage_num = 1; 
         stage_number_text.text = stage_num.ToString();
-    }
-    void Start()
-    {
+        result.SetActive(false);
+        moduleManager.DeleteAllModule();
+
         Debug.Log("初期筐体を生成させます");
         playerData.player_enclosure_id = 0;
         enclosureManager.ChangeEnclosure(0);
@@ -70,5 +77,11 @@ public class GameManager : MonoBehaviour
         moduleManager.GenerateRandomModule(false);
         enemyManager.GenerateEnemy(stage_num);
         battle_start_button.SetActive(true);
+    }
+    public void EndGame()
+    {
+        end_battle?.Invoke();
+        result.SetActive(true);
+        result.transform.SetAsLastSibling();
     }
 }

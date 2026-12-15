@@ -7,19 +7,21 @@ public class ModuleManager : MonoBehaviour
 {
     public ModuleData moduleData;
     public GameObject[] modules;
-    public event Action delete_module;
+    public event Action<bool> delete_module;
     [SerializeField] private Transform canvas;
+    public EnclosureManager enclosureManager;
     private int module_original_id;
     private System.Random random = new System.Random();
     public bool is_battle;
-    public void Initialize()
+    public void Initialize(EnclosureManager Manager)
     {
+        enclosureManager = Manager;
         module_original_id = 0;
     }
     public void StartBattle()
     {
         is_battle = true;
-        delete_module?.Invoke();
+        delete_module?.Invoke(false);
     } 
     public void EndBattle()
     {
@@ -81,6 +83,6 @@ public class ModuleManager : MonoBehaviour
     }
     public void DeleteAllModule()
     {
-        
+        delete_module?.Invoke(true);
     }
 }
