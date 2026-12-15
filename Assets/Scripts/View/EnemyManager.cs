@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 public class EnemyManager : MonoBehaviour
 {
@@ -10,9 +11,11 @@ public class EnemyManager : MonoBehaviour
     public GameObject enemy_object;
     public EnemyData enemyData;
     public Attack attack;
+    public GameManager gameManager;
     public int hate_enemy;
     public HPBerManager hPBerManager;
     [SerializeField] private Transform canvas;
+    private System.Random random = new System.Random();
     public void Initialize(Attack get_attack)
     {
         attack = get_attack;
@@ -22,12 +25,35 @@ public class EnemyManager : MonoBehaviour
     {
         hate_enemy = enemy_number;
     }
-    public void GenerateEnemy(List<int> enemy_ids)
+    public void GenerateEnemy()
     {
-        for(int i = 0; i < enemy_ids.Count; i++)
+        int rnd = random.Next(1, 4);//いったん1~3体を一様ランダムに生成するようにする
+        Debug.Log(rnd + "体の敵を生成します");
+        for(int i = 0; i < rnd; i++)
         {
+            int random_enemy_id = random.Next(enemyData.enemies.Count());
             Vector2 position = new Vector2();//ここの位置はいい感じに調整する
-            GenerateMonoEnemy(position, enemy_ids[i], i);
+            switch(rnd)
+            {
+            case 1:
+            position.x = 200;
+            position.y = 100;
+            GenerateMonoEnemy(position, random_enemy_id, i);
+            break;
+            case 2:
+            position.x = 150 + 100 * i;
+            position.y = 100;
+            GenerateMonoEnemy(position, random_enemy_id, i);
+            break;
+            case 3:
+            position.x = 100 + 100 * i;
+            position.y = 100;
+            GenerateMonoEnemy(position, random_enemy_id, i);
+            break;
+            default:
+            Debug.Log("異常な数の敵を生成しようとしています");
+            break;
+            }
         }
     }
     public void GenerateMonoEnemy(Vector2 position, int enemy_id, int enemy_number)
@@ -51,13 +77,15 @@ public class EnemyManager : MonoBehaviour
             enemy.enemy_id = enemy_id;
             enemy.enemy_number = enemy_number;
             enemy.enemy_max_hp = enemyData.enemies[enemy_id].enemy_hp;
+            enemy.enemy_current_hp = enemy.enemy_max_hp;
             enemy.enemy_attack = enemyData.enemies[enemy_id].enemy_attack;
             enemy.enemy_element = enemyData.enemies[enemy_id].enemy_element;
             enemy.enemy_element_magnification = enemyData.enemies[enemy_id].enemy_element_magnification;
             enemy.enemy_attack_cooltime = enemyData.enemies[enemy_id].enemy_attack_cooltime;
             enemy.enemy_critical_rate = enemyData.enemies[enemy_id].enemy_critical_rate;
             enemy.enemy_critical_magnification = enemyData.enemies[enemy_id].enemy_critical_magnification;
-            enemy.Initialize(this, attack, hPBerManager);
+            position.y -= 60f;
+            enemy.Initialize(this, gameManager, attack, hPBerManager, position);
         }
     }
 }

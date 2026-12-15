@@ -14,35 +14,44 @@ public class Enemy : MonoBehaviour
     public float enemy_critical_rate;
     public float enemy_critical_magnification;
     public EnemyManager enemyManager;
+    public GameManager gameManager;
     public Attack attack;
     public GameObject hp_ber;
     public HPBer hp_ber_class;
+    public bool is_battling;
     void Update()
     {
-        timer -= Time.deltaTime;
+        if(is_battling)
+        {
+            timer -= Time.deltaTime;
         if(timer <= 0)
         {
-            //攻撃のコードをここに書く
+            attack.AttackToPlayer(enemy_attack, enemy_element,
+            enemy_critical_rate, enemy_critical_magnification, enemy_element_magnification);
             timer = enemy_attack_cooltime;
         }
         if(enemy_current_hp <= 0)
         {
             KilledEnemy();
         }
+        }
     }
-    public void Initialize(EnemyManager Manager, Attack get_attack, HPBerManager hPBerManager)
+    public void Initialize(EnemyManager Manager, GameManager Manager2, Attack get_attack, HPBerManager hPBerManager, Vector2 position)
     {
         enemyManager = Manager;
+        gameManager = Manager2;
         enemyManager.delete_all_enemy += KilledEnemy;
+        gameManager.start_battle += StartBattle;
         attack = get_attack;
         attack.attacked_to_enemy += DamagedThisEnemy;
-        Vector2 generate_position = new Vector2();
-        RectTransform rectTransform = GetComponent<RectTransform>();
-        generate_position.x = rectTransform.anchoredPosition.x;
-        generate_position.y = rectTransform.anchoredPosition.y- 60f;
-        hp_ber = hPBerManager.GenerateHPBer(generate_position);
+        hp_ber = hPBerManager.GenerateHPBer(position);
         hp_ber_class = hp_ber.GetComponent<HPBer>();
         hp_ber_class.UpdateHPBer(enemy_current_hp, enemy_max_hp);
+        is_battling = false;
+    }
+    public void StartBattle()
+    {
+        is_battling = true;
     }
     void KilledEnemy()
     {
