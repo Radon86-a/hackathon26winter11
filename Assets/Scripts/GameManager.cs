@@ -16,11 +16,16 @@ public class GameManager : MonoBehaviour
     public EnemyManager enemyManager;
     public GameObject battle_start_button;
     public TextMeshProUGUI stage_number_text;
+    public GameObject result;
     public Attack attack;
     public event Action start_battle;
     public event Action end_battle;
     public int stage_num;
     void Awake()
+    {
+        InitializeGame();
+    }
+    void InitializeGame()
     {
         Debug.Log("ゲームを初期化します");
         enclosureManager = new EnclosureManager();
@@ -39,9 +44,8 @@ public class GameManager : MonoBehaviour
         end_battle += moduleManager.EndBattle;
         stage_num = 1; 
         stage_number_text.text = stage_num.ToString();
-    }
-    void Start()
-    {
+        result.SetActive(false);
+
         Debug.Log("初期筐体を生成させます");
         playerData.player_enclosure_id = 0;
         enclosureManager.ChangeEnclosure(0);
