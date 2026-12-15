@@ -137,6 +137,55 @@ public class PlayerManager : MonoBehaviour
     public void PlayerDamaged(AttackPackage attackPackage)
     {
         //プレイヤーがダメージを受けたときの処理を書く
+        int damage = attackPackage.damage;
+        switch(playerData.player_element)
+        {
+            case ElementType.Fire:
+                if(attackPackage.element == ElementType.Water)
+                {
+                    float damage_f = damage * attackPackage.element_magnification;
+                    damage = (int)damage_f;
+                }
+                else if(attackPackage.element == ElementType.Wind)
+                {
+                    float damage_f = damage / 2;
+                    damage = (int)damage_f;
+                }
+                else{}
+            break;
+            case ElementType.Water:
+            if(attackPackage.element == ElementType.Wind)
+                {
+                    float damage_f = damage * attackPackage.element_magnification;
+                    damage = (int)damage_f;
+                }
+                else if(attackPackage.element == ElementType.Fire)
+                {
+                    float damage_f = damage / 2;
+                    damage = (int)damage_f;
+                }
+                else{}
+            break;
+            case ElementType.Wind:
+            if(attackPackage.element == ElementType.Fire)
+                {
+                    float damage_f = damage * attackPackage.element_magnification;
+                    damage = (int)damage_f;
+                }
+                else if(attackPackage.element == ElementType.Water)
+                {
+                    float damage_f = damage / 2;
+                    damage = (int)damage_f;
+                }
+                else{}
+            break;
+            case ElementType.Null:
+            break;
+            default:
+            Debug.Log("プレイヤーは未知の属性です");
+            break;
+        }
+        playerData.player_current_hp -= damage;
         hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
     }
     public void PlayerKilled()
