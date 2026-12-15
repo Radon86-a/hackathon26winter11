@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public TemporaryStorageArea temporaryStorageArea;
     public ModuleManager moduleManager;
     public EnemyManager enemyManager;
+    public GameObject battle_start_button;
     public Attack attack;
     public event Action start_battle;
     public event Action end_battle;
@@ -40,6 +41,7 @@ public class GameManager : MonoBehaviour
         enclosureManager.ChangeEnclosure(0);
         moduleManager.GenerateRandomModule(true);
         enemyManager.GenerateEnemy();
+        battle_start_button.SetActive(true);
     }
     public void StartBattle()
     {
@@ -49,6 +51,7 @@ public class GameManager : MonoBehaviour
         }else
         {
             start_battle?.Invoke();
+            battle_start_button.SetActive(false);
             //戦闘が始まった瞬間の処理を書く(例：選ばれなかったモジュールを消す)
         }
     }
@@ -58,5 +61,6 @@ public class GameManager : MonoBehaviour
         //戦闘が終わったときの処理を書く(例：次の敵を抽選する、モジュールを抽選する)
         moduleManager.GenerateRandomModule(false);
         enemyManager.GenerateEnemy();
+        battle_start_button.SetActive(true);
     }
 }
