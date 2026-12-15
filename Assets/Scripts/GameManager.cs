@@ -1,5 +1,7 @@
 using System;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -13,9 +15,11 @@ public class GameManager : MonoBehaviour
     public ModuleManager moduleManager;
     public EnemyManager enemyManager;
     public GameObject battle_start_button;
+    public TextMeshProUGUI stage_number_text;
     public Attack attack;
     public event Action start_battle;
     public event Action end_battle;
+    public int stage_num;
     void Awake()
     {
         Debug.Log("ゲームを初期化します");
@@ -33,6 +37,8 @@ public class GameManager : MonoBehaviour
         end_battle += playerManager.EndBattle;
         start_battle += moduleManager.StartBattle;
         end_battle += moduleManager.EndBattle;
+        stage_num = 1; 
+        stage_number_text.text = stage_num.ToString();
     }
     void Start()
     {
@@ -40,7 +46,7 @@ public class GameManager : MonoBehaviour
         playerData.player_enclosure_id = 0;
         enclosureManager.ChangeEnclosure(0);
         moduleManager.GenerateRandomModule(true);
-        enemyManager.GenerateEnemy();
+        enemyManager.GenerateEnemy(stage_num);
         battle_start_button.SetActive(true);
     }
     public void StartBattle()
@@ -57,10 +63,12 @@ public class GameManager : MonoBehaviour
     }
     public void EndBattle()
     {
+        stage_num ++;
+        stage_number_text.text = stage_num.ToString();
         end_battle?.Invoke();
         //戦闘が終わったときの処理を書く(例：次の敵を抽選する、モジュールを抽選する)
         moduleManager.GenerateRandomModule(false);
-        enemyManager.GenerateEnemy();
+        enemyManager.GenerateEnemy(stage_num);
         battle_start_button.SetActive(true);
     }
 }

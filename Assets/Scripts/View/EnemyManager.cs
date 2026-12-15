@@ -51,7 +51,7 @@ public class EnemyManager : MonoBehaviour
     {
         hate_enemy = enemy_number;
     }
-    public void GenerateEnemy()
+    public void GenerateEnemy(int stage_num)
     {
         delete_all_enemy?.Invoke();
         enemies_number = new List<int>();
@@ -67,17 +67,17 @@ public class EnemyManager : MonoBehaviour
             case 1:
             position.x = 200;
             position.y = 100;
-            GenerateMonoEnemy(position, random_enemy_id, i);
+            GenerateMonoEnemy(position, random_enemy_id, i, stage_num);
             break;
             case 2:
             position.x = 150 + 100 * i;
             position.y = 100;
-            GenerateMonoEnemy(position, random_enemy_id, i);
+            GenerateMonoEnemy(position, random_enemy_id, i, stage_num);
             break;
             case 3:
             position.x = 100 + 100 * i;
             position.y = 100;
-            GenerateMonoEnemy(position, random_enemy_id, i);
+            GenerateMonoEnemy(position, random_enemy_id, i, stage_num);
             break;
             default:
             Debug.Log("異常な数の敵を生成しようとしています");
@@ -85,7 +85,7 @@ public class EnemyManager : MonoBehaviour
             }
         }
     }
-    public void GenerateMonoEnemy(Vector2 position, int enemy_id, int enemy_number)
+    public void GenerateMonoEnemy(Vector2 position, int enemy_id, int enemy_number, int stage_num)
     {
         GameObject mono_enemy = Instantiate(enemy_object, canvas);
         RectTransform rectTransform = mono_enemy.GetComponent<RectTransform>();
@@ -105,9 +105,11 @@ public class EnemyManager : MonoBehaviour
         {
             enemy.enemy_id = enemy_id;
             enemy.enemy_number = enemy_number;
-            enemy.enemy_max_hp = enemyData.enemies[enemy_id].enemy_hp;
+            float enemy_max_hp_f = enemyData.enemies[enemy_id].enemy_hp * (1 + 0.8f * (stage_num -1));
+            enemy.enemy_max_hp = (int)enemy_max_hp_f;
             enemy.enemy_current_hp = enemy.enemy_max_hp;
-            enemy.enemy_attack = enemyData.enemies[enemy_id].enemy_attack;
+            float enemy_attack_f = enemyData.enemies[enemy_id].enemy_attack * (1 + 0.8f * (stage_num -1));
+            enemy.enemy_attack = (int)enemy_attack_f;
             enemy.enemy_element = enemyData.enemies[enemy_id].enemy_element;
             enemy.enemy_element_magnification = enemyData.enemies[enemy_id].enemy_element_magnification;
             enemy.enemy_attack_cooltime = enemyData.enemies[enemy_id].enemy_attack_cooltime;
