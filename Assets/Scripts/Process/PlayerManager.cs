@@ -83,7 +83,11 @@ public class PlayerManager : MonoBehaviour
                         break;
 
                         case ModuleType.Heal:
-                        //ここに回復の処理を書く
+                        playerData.player_current_hp += module.module_effect_amount;
+                        if(playerData.player_current_hp > playerData.player_max_hp)
+                        {
+                            playerData.player_current_hp = playerData.player_max_hp;
+                        }
                         break;
 
                         case ModuleType.Defense:
