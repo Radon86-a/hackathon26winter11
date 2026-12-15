@@ -11,6 +11,7 @@ public class EnemyManager : MonoBehaviour
     public GameObject enemy_object;
     public EnemyData enemyData;
     public Attack attack;
+    public GameManager gameManager;
     public int hate_enemy;
     public HPBerManager hPBerManager;
     [SerializeField] private Transform canvas;
@@ -84,7 +85,7 @@ public class EnemyManager : MonoBehaviour
             enemy.enemy_critical_rate = enemyData.enemies[enemy_id].enemy_critical_rate;
             enemy.enemy_critical_magnification = enemyData.enemies[enemy_id].enemy_critical_magnification;
             position.y -= 60f;
-            enemy.Initialize(this, attack, hPBerManager, position);
+            enemy.Initialize(this, gameManager, attack, hPBerManager, position);
         }
     }
 }

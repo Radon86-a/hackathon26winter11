@@ -150,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   enemy_object: {fileID: 160081776760711182, guid: d8b4910edbbba2e478e117e000c51632, type: 3}
   enemyData: {fileID: 11400000, guid: c4a617adab75b304490b46f6296d751f, type: 2}
+  gameManager: {fileID: 270539786}
   hate_enemy: 0
   hPBerManager: {fileID: 280753371}
   canvas: {fileID: 1871190476}
@@ -289,7 +290,6 @@ MonoBehaviour:
   temporaryStorageArea: {fileID: 912884299}
   moduleManager: {fileID: 603795204}
   enemyManager: {fileID: 7434385}
-  is_battling: 0
 --- !u!4 &270539787
 Transform:
   m_ObjectHideFlags: 0

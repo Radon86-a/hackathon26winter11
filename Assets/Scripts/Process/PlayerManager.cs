@@ -24,6 +24,7 @@ public class PlayerManager : MonoBehaviour
         ChangeEnclosure(0);
         playerData.player_current_hp = playerData.player_max_hp;
         hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
+        is_battling = false;
     }
     void Update()
     {
