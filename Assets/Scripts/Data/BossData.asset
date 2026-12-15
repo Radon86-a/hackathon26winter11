@@ -15,10 +15,10 @@ MonoBehaviour:
   bosses:
   - enemy_image: {fileID: 0}
     enemy_name: "\u30B9\u30E9\u30A4\u30E0\u30AD\u30F3\u30B0"
-    enemy_element: "\u7121"
+    enemy_element: 0
     enemy_hp: 300
     enemy_attack: 20
     enemy_attack_cooltime: 2
     enemy_element_magnification: 1
-    critical_rate: 15
-    critical_magnification: 1.5
+    enemy_critical_rate: 15
+    enemy_critical_magnification: 1.5
