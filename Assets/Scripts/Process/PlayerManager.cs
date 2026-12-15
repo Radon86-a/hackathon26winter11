@@ -21,6 +21,8 @@ public class PlayerManager : MonoBehaviour
         generate_position.y = rectTransform.anchoredPosition.y- 60f;
         hp_ber = hPBerManager.GenerateHPBer(generate_position);
         hp_ber_class = hp_ber.GetComponent<HPBer>();
+        ChangeEnclosure(0);
+        playerData.player_current_hp = playerData.player_max_hp;
         hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
     }
     void Update()
@@ -196,5 +198,22 @@ public class PlayerManager : MonoBehaviour
                 CalculationData();
             }
         }
+    }
+    public void ChangeEnclosure(int enclosure_id)
+    {
+        playerData.player_enclosure_id = enclosure_id;
+        playerData.player_max_hp = enclosureData.Enclosures[enclosure_id].enclosure_hp;
+        if(playerData.player_current_hp > playerData.player_max_hp)
+        {
+            playerData.player_current_hp = playerData.player_max_hp;
+        }
+        playerData.player_critical_rate = enclosureData.Enclosures[enclosure_id].enclosure_critical_rate;
+        playerData.player_critical_magnification = enclosureData.Enclosures[enclosure_id].enclosure_critical_magnification;
+        playerData.player_element = enclosureData.Enclosures[enclosure_id].enclosure_element;
+        playerData.player_water_element_magnification = enclosureData.Enclosures[enclosure_id].enclosure_water_element_magnification;
+        playerData.player_fire_element_magnification = enclosureData.Enclosures[enclosure_id].enclosure_fire_element_magnification;
+        playerData.player_wind_element_magnification = enclosureData.Enclosures[enclosure_id].enclosure_wind_element_magnification;
+        playerData.player_module_cooltime_reduction = enclosureData.Enclosures[enclosure_id].enclosure_cooltime_reduction;
+        hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
     }
 }
