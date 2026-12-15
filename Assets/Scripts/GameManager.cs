@@ -32,13 +32,17 @@ public class GameManager : MonoBehaviour
         Debug.Log("初期筐体を生成させます");
         playerData.player_enclosure_id = 0;
         enclosureManager.ChangeEnclosure(0);
+        moduleManager.GenerateRandomModule(true);
     }
-    public void StartGame()
+    public void StartBattle()
     {
         playerManager.StartBattle();
+        //戦闘が始まったときの処理を書く(例：選ばれなかったモジュールを消す)
     }
     public void EndBattle()
     {
         playerManager.EndBattle();
+        //戦闘が終わったときの処理を書く(例：次の敵を抽選する、モジュールを抽選する)
+        moduleManager.GenerateRandomModule(false);
     }
 }

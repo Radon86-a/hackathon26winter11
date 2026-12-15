@@ -150,6 +150,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   enemy_object: {fileID: 0}
   enemyData: {fileID: 11400000, guid: c4a617adab75b304490b46f6296d751f, type: 2}
+  hate_enemy: 0
+  hPBerManager: {fileID: 280753371}
   canvas: {fileID: 1871190476}
 --- !u!4 &7434386
 Transform:
@@ -303,6 +305,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &280753370
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 280753372}
+  - component: {fileID: 280753371}
+  m_Layer: 0
+  m_Name: HPBerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &280753371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 280753370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5b222e6543f0ac4c8c1734e76e4d81b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HPBerManager
+  hp_ber: {fileID: 7908047419363597691, guid: 4d2d823ee17a71d46a9a56897f48f4c2, type: 3}
+  canvas: {fileID: 1871190476}
+--- !u!4 &280753372
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 280753370}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 444.6999, y: 291.33167, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &603795203
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,7 +381,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModuleManager
   moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
-  modules: []
+  modules:
+  - {fileID: 3036622320088902715, guid: ec994eacaae05674881e89c3b592e33c, type: 3}
   canvas: {fileID: 1871190476}
 --- !u!4 &603795205
 Transform:
@@ -534,9 +583,12 @@ MonoBehaviour:
   moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
+  hPBerManager: {fileID: 280753371}
   playerModules: []
   is_battling: 0
   attacking_enemy_number: 0
+  hp_ber: {fileID: 0}
+  hp_ber_class: {fileID: 0}
 --- !u!1 &1368227446
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,3 +847,4 @@ SceneRoots:
   - {fileID: 1368227448}
   - {fileID: 603795205}
   - {fileID: 7434386}
+  - {fileID: 280753372}
