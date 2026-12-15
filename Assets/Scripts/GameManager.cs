@@ -41,8 +41,14 @@ public class GameManager : MonoBehaviour
     }
     public void StartBattle()
     {
-        start_battle?.Invoke();
-        //戦闘が始まったときの処理を書く(例：選ばれなかったモジュールを消す)
+        if(playerData.player_modules.Count == 0)
+        {
+            Debug.Log("モジュールがセットされていません");
+        }else
+        {
+            start_battle?.Invoke();
+            //戦闘が始まった瞬間の処理を書く(例：選ばれなかったモジュールを消す)
+        }
     }
     public void EndBattle()
     {
