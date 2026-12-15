@@ -20,8 +20,8 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 0
-    attack_power: 10
-    cooltime: 1
+    attack_power: 8
+    cooltime: 0.5
     element: 0
     defense_power: 0
     heal_amount: 0

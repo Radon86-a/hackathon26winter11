@@ -56,6 +56,7 @@ public class Enemy : MonoBehaviour
     public void StartBattle()
     {
         is_battling = true;
+        timer = enemy_attack_cooltime;
     }
     void KilledEnemy()
     {
