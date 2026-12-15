@@ -13,19 +13,6 @@ public class PlayerManager : MonoBehaviour
     public int attacking_enemy_number;
     public GameObject hp_ber;
     public HPBer hp_ber_class;
-    void Awake()
-    {
-        Vector2 generate_position = new Vector2();
-        RectTransform rectTransform = GetComponent<RectTransform>();
-        generate_position.x = rectTransform.anchoredPosition.x;
-        generate_position.y = rectTransform.anchoredPosition.y- 60f;
-        hp_ber = hPBerManager.GenerateHPBer(generate_position);
-        hp_ber_class = hp_ber.GetComponent<HPBer>();
-        ChangeEnclosure(0);
-        playerData.player_current_hp = playerData.player_max_hp;
-        hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
-        is_battling = false;
-    }
     void Update()
     {
         if(is_battling)
@@ -118,6 +105,16 @@ public class PlayerManager : MonoBehaviour
     }
     public void Initialize(Attack get_attack)
     {
+        Vector2 generate_position = new Vector2();
+        RectTransform rectTransform = GetComponent<RectTransform>();
+        generate_position.x = rectTransform.anchoredPosition.x;
+        generate_position.y = rectTransform.anchoredPosition.y- 60f;
+        hp_ber = hPBerManager.GenerateHPBer(generate_position);
+        hp_ber_class = hp_ber.GetComponent<HPBer>();
+        ChangeEnclosure(0);
+        playerData.player_current_hp = playerData.player_max_hp;
+        hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
+        is_battling = false;
         attack = get_attack;
         playerData.player_modules = new List<PlayerModule>();
         playerModules = new List<PlayerModule>(playerData.player_modules);
