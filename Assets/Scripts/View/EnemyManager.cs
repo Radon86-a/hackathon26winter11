@@ -10,9 +10,11 @@ public class EnemyManager : MonoBehaviour
     public event Action delete_all_enemy;
     public GameObject enemy_object;
     public EnemyData enemyData;
+    public BossData bossData;
     public Attack attack;
     public GameManager gameManager;
     public int hate_enemy;
+    public int boss_id;
     public HPBerManager hPBerManager;
     [SerializeField] private Transform canvas;
     private bool is_battling;
@@ -103,18 +105,61 @@ public class EnemyManager : MonoBehaviour
         }
         if(enemy != null)
         {
+            enemy.is_boss = false;
             enemy.enemy_id = enemy_id;
             enemy.enemy_number = enemy_number;
-            float enemy_max_hp_f = enemyData.enemies[enemy_id].enemy_hp * (1 + 0.8f * (stage_num -1));
+            float enemy_max_hp_f = enemyData.enemies[enemy_id].enemy_hp * (1 + 0.5f * (stage_num -1));
             enemy.enemy_max_hp = (int)enemy_max_hp_f;
             enemy.enemy_current_hp = enemy.enemy_max_hp;
-            float enemy_attack_f = enemyData.enemies[enemy_id].enemy_attack * (1 + 0.8f * (stage_num -1));
+            float enemy_attack_f = enemyData.enemies[enemy_id].enemy_attack * (1 + 0.5f * (stage_num -1));
             enemy.enemy_attack = (int)enemy_attack_f;
             enemy.enemy_element = enemyData.enemies[enemy_id].enemy_element;
             enemy.enemy_element_magnification = enemyData.enemies[enemy_id].enemy_element_magnification;
             enemy.enemy_attack_cooltime = enemyData.enemies[enemy_id].enemy_attack_cooltime;
             enemy.enemy_critical_rate = enemyData.enemies[enemy_id].enemy_critical_rate;
             enemy.enemy_critical_magnification = enemyData.enemies[enemy_id].enemy_critical_magnification;
+            enemy.Initialize(this, gameManager, attack, hPBerManager);
+        }
+    }
+    public int LotteryBoss()
+    {
+        boss_id = random.Next(bossData.bosses.Count());
+        return boss_id;
+    }
+    public void GenerateBoss(int boss_id, int stage_num)
+    {
+        GameObject mono_enemy = Instantiate(enemy_object, canvas);
+        RectTransform rectTransform = mono_enemy.GetComponent<RectTransform>();
+        Image image = mono_enemy.GetComponent<Image>();
+        Enemy enemy = mono_enemy.GetComponent<Enemy>();
+        if (rectTransform != null)
+        {
+            mono_enemy.transform.SetAsLastSibling();
+            Vector2 position = new Vector2();
+            position.x = 200;
+            position.y = 100;
+            rectTransform.anchoredPosition = position;
+            rectTransform.localScale = Vector3.one;
+        }
+        if(image != null)
+        {
+            image.sprite = bossData.bosses[boss_id].enemy_image;
+        }
+        if(enemy != null)
+        {
+            enemy.is_boss = true;
+            enemy.enemy_id = boss_id;
+            enemy.enemy_number = 1;
+            float enemy_max_hp_f = bossData.bosses[boss_id].enemy_hp * (1 + 0.5f * (stage_num -1));
+            enemy.enemy_max_hp = (int)enemy_max_hp_f;
+            enemy.enemy_current_hp = enemy.enemy_max_hp;
+            float enemy_attack_f = bossData.bosses[boss_id].enemy_attack * (1 + 0.5f * (stage_num -1));
+            enemy.enemy_attack = (int)enemy_attack_f;
+            enemy.enemy_element = bossData.bosses[boss_id].enemy_element;
+            enemy.enemy_element_magnification = bossData.bosses[boss_id].enemy_element_magnification;
+            enemy.enemy_attack_cooltime = bossData.bosses[boss_id].enemy_attack_cooltime;
+            enemy.enemy_critical_rate = bossData.bosses[boss_id].enemy_critical_rate;
+            enemy.enemy_critical_magnification = bossData.bosses[boss_id].enemy_critical_magnification;
             enemy.Initialize(this, gameManager, attack, hPBerManager);
         }
     }

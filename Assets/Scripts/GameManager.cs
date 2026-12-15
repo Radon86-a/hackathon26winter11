@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour
     public event Action start_battle;
     public event Action end_battle;
     public int stage_num;
+    public int next_boss_id;
     void Awake()
     {
         InitializeGame();
@@ -71,11 +72,22 @@ public class GameManager : MonoBehaviour
     public void EndBattle()
     {
         stage_num ++;
+        if(stage_num % 10 == 0)
+        {
+            //ボスの生成コードをここに書く
+        }
+        else
+        {
+            if(stage_num % 10 == 1)
+            {
+                next_boss_id = enemyManager.LotteryBoss();
+            }
+            enemyManager.GenerateEnemy(stage_num);
+        }
         stage_number_text.text = stage_num.ToString();
         end_battle?.Invoke();
         //戦闘が終わったときの処理を書く(例：次の敵を抽選する、モジュールを抽選する)
         moduleManager.GenerateRandomModule(false);
-        enemyManager.GenerateEnemy(stage_num);
         battle_start_button.SetActive(true);
     }
     public void EndGame()

@@ -16,6 +16,6 @@ public class BossData : ScriptableObject
     public int enemy_attack;
     public float enemy_attack_cooltime;
     public float enemy_element_magnification;
-    public float critical_rate;
-    public float critical_magnification;
+    public float enemy_critical_rate;
+    public float enemy_critical_magnification;
 }
