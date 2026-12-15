@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ public class PlayerManager : MonoBehaviour
     public int attacking_enemy_number;
     public GameObject hp_ber;
     public HPBer hp_ber_class;
+    public event Action player_killed;
     void Update()
     {
         if(is_battling)
@@ -106,6 +108,10 @@ public class PlayerManager : MonoBehaviour
                 }
             }
         }
+        if(playerData.player_current_hp <= 0)
+        {
+            PlayerKilled();
+        }
     }
     public void Initialize(Attack get_attack)
     {
@@ -196,6 +202,7 @@ public class PlayerManager : MonoBehaviour
     {
         //プレイヤーがやられたときの処理を書く
         attack.attacked_to_player -= PlayerDamaged;
+        player_killed?.Invoke();
     }
     public void CalculationData()
     {

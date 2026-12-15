@@ -24,8 +24,9 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         InitializeGame();
+        playerManager.player_killed += EndGame;
     }
-    void InitializeGame()
+    public void InitializeGame()
     {
         Debug.Log("ゲームを初期化します");
         enclosureManager = new EnclosureManager();
@@ -74,5 +75,10 @@ public class GameManager : MonoBehaviour
         moduleManager.GenerateRandomModule(false);
         enemyManager.GenerateEnemy(stage_num);
         battle_start_button.SetActive(true);
+    }
+    public void EndGame()
+    {
+        end_battle?.Invoke();
+        result.SetActive(true);
     }
 }
