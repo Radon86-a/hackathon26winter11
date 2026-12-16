@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
         playerManager.Initialize(attack);
         enclosureGridManager.Initialize(enclosureManager);
         temporaryStorageArea.Initialize(enclosureManager);
-        moduleManager.Initialize(enclosureManager);
+        moduleManager.Initialize(enclosureManager, attack);
         start_battle += playerManager.StartBattle;
         end_battle += playerManager.EndBattle;
         start_battle += moduleManager.StartBattle;

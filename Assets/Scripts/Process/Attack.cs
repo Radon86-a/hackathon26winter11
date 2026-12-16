@@ -9,7 +9,7 @@ using System.Dynamic;
     public void AttackToEnemy
     (int module_attack, int enclosure_correction, int element_vote_correction,
     ElementType enclodure_element, ElementType attack_element,
-    float critical_rate, float critical_magnification, float element_magnification, int attack_enemy_number)
+    float critical_rate, float critical_magnification, float element_magnification)
     {
         int attack_power = (module_attack + enclosure_correction) * element_vote_correction;
         if(enclodure_element == attack_element)

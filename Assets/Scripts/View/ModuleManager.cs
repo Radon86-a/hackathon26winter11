@@ -6,6 +6,8 @@ using UnityEngine.UI;
 public class ModuleManager : MonoBehaviour
 {
     public ModuleData moduleData;
+    public EnclosureData enclosureData;
+    public PlayerData playerData;
     public GameObject[] modules;
     public event Action<bool> delete_module;
     [SerializeField] private Transform canvas;
@@ -13,9 +15,11 @@ public class ModuleManager : MonoBehaviour
     private int module_original_id;
     private System.Random random = new System.Random();
     public bool is_battle;
-    public void Initialize(EnclosureManager Manager)
+    public Attack attack;
+    public void Initialize(EnclosureManager Manager, Attack attackManager)
     {
         enclosureManager = Manager;
+        attack = attackManager;
         module_original_id = 0;
     }
     public void StartBattle()
@@ -80,6 +84,24 @@ public class ModuleManager : MonoBehaviour
             }
         }
         
+    }
+    public void AttackFromModule(int module_effect_amount, ElementType module_element)
+    {
+        attack.AttackToEnemy(module_effect_amount,
+        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
+        1, //仮に１にするが本番の実装ではmodule.element_vote,
+        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
+        playerData.player_critical_rate,
+        playerData.player_critical_magnification,
+        playerData.player_fire_element_magnification);
+    }
+    public void HealFromModule(int module_effect_amount)
+    {
+        playerData.player_current_hp += module_effect_amount;
+        if(playerData.player_current_hp > playerData.player_max_hp)
+        {
+            playerData.player_current_hp = playerData.player_max_hp;
+        }
     }
     public void DeleteAllModule()
     {
