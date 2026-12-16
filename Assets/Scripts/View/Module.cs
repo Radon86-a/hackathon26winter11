@@ -83,6 +83,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     public void StartBattle()
     {
         is_battling = true;
+        module.time = module.module_cooltime;
     }
     public void EndBattle()
     {
