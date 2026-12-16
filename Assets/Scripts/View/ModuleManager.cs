@@ -31,7 +31,7 @@ public class ModuleManager : MonoBehaviour
     {
         if(is_first)
         {
-            int rnd_module_id = 0;//ここはモジュールの準備ができ次第、random.Next(moduleData.Modules.Count)にする
+            int rnd_module_id = random.Next(moduleData.Modules.Count());
             GenerateModule(rnd_module_id);
         }
         else
@@ -39,7 +39,7 @@ public class ModuleManager : MonoBehaviour
             int rnd = random.Next(0, 3);//いったん1~3個をランダムに生成するようにする
             for(int i = 0; i <= rnd; i++)
             {
-                int rnd_module_id = random.Next(1);//ここはモジュールの準備ができ次第、moduleData.Modules.Count にする
+                int rnd_module_id = random.Next(moduleData.Modules.Count());
                 GenerateModule(rnd_module_id);
             }
         }

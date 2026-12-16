@@ -64,20 +64,3 @@ MonoBehaviour:
     vote_element: 
     element_vote_amount: 0
     description: "\u9EC4\u91D1\u3067\u3067\u304D\u305F\u6B6F\u8ECA\u3002\n\u307B\u304B\u306E\u6B6F\u8ECA\u306B\u6BD4\u3079\u3066\u4E00\u6483\u304C\u91CD\u3044"
-  - moduleType: 2
-    module_name: 
-    module_image: {fileID: 0}
-    module_positions:
-    - {x: 0, y: 0}
-    module_model_id: 0
-    module_tia: 0
-    attack_power: 40
-    cooltime: 2
-    element: 0
-    defense_power: 0
-    heal_amount: 0
-    support_amount: 0
-    support_positions: []
-    vote_element: 
-    element_vote_amount: 0
-    description: 
