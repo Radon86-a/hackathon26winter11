@@ -113,6 +113,7 @@ public class ModuleManager : MonoBehaviour
                 Debug.Log("未知のmodule_typeです");
                 break;
                 }
+                module.module = new_module;
                 module_original_id ++;
             }
         }

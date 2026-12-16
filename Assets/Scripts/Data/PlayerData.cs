@@ -16,5 +16,4 @@ public class PlayerData : ScriptableObject
     public float player_wind_element_magnification;
     public float player_module_cooltime_reduction;
     public int player_enclosure_id;
-    public List<PlayerModule> player_modules;
 }
