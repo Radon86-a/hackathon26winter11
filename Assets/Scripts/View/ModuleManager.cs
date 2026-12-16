@@ -6,22 +6,29 @@ using UnityEngine.UI;
 public class ModuleManager : MonoBehaviour
 {
     public ModuleData moduleData;
+    public GameManager gameManager;
+    public EnclosureData enclosureData;
+    public PlayerData playerData;
     public GameObject[] modules;
-    public event Action<bool> delete_module;
+    public event Action<bool, GameManager> delete_module;
     [SerializeField] private Transform canvas;
     public EnclosureManager enclosureManager;
     private int module_original_id;
     private System.Random random = new System.Random();
     public bool is_battle;
-    public void Initialize(EnclosureManager Manager)
+    public Attack attack;
+    public int setting_modules;
+    public void Initialize(EnclosureManager Manager, Attack attackManager)
     {
         enclosureManager = Manager;
+        attack = attackManager;
         module_original_id = 0;
+        setting_modules = 0;
     }
     public void StartBattle()
     {
         is_battle = true;
-        delete_module?.Invoke(false);
+        delete_module?.Invoke(false, gameManager);
     } 
     public void EndBattle()
     {
@@ -31,7 +38,7 @@ public class ModuleManager : MonoBehaviour
     {
         if(is_first)
         {
-            int rnd_module_id = 0;//ここはモジュールの準備ができ次第、random.Next(moduleData.Modules.Count)にする
+            int rnd_module_id = random.Next(moduleData.Modules.Count());
             GenerateModule(rnd_module_id);
         }
         else
@@ -39,7 +46,7 @@ public class ModuleManager : MonoBehaviour
             int rnd = random.Next(0, 3);//いったん1~3個をランダムに生成するようにする
             for(int i = 0; i <= rnd; i++)
             {
-                int rnd_module_id = random.Next(1);//ここはモジュールの準備ができ次第、moduleData.Modules.Count にする
+                int rnd_module_id = random.Next(moduleData.Modules.Count());
                 GenerateModule(rnd_module_id);
             }
         }
@@ -72,17 +79,66 @@ public class ModuleManager : MonoBehaviour
             {
                 module.moduleManager = this;
                 module.dragLayer = canvas;
-                module.module_id = module_id;
-                module.module_type = moduleData.Modules[module_id].moduleType;
-                module.this_module_original_id = module_original_id;//各モジュールにいい感じの固有のidを振り分けるようにする
+                module.this_module_original_id = module_original_id;
                 delete_module += module.DeleteThisModule;
+                gameManager.start_battle += module.StartBattle;
+                gameManager.end_battle += module.EndBattle;
+                PlayerModule new_module = new PlayerModule();
+                new_module.module_original_id = module_original_id;
+                new_module.module_id = module_id;
+                new_module.module_type = moduleData.Modules[module_id].moduleType;
+                switch(new_module.module_type)
+                {
+                case ModuleType.Attack:
+                new_module.module_effect_amount = moduleData.Modules[module_id].attack_power;
+                new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
+                new_module.module_element = moduleData.Modules[module_id].element;
+                break;
+
+                case ModuleType.Heal:
+                new_module.module_effect_amount = moduleData.Modules[module_id].heal_amount;
+                new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
+                break;
+
+                case ModuleType.Defense:
+                new_module.module_effect_amount = moduleData.Modules[module_id].defense_power;
+                new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
+                break;
+
+                case ModuleType.Support:
+                new_module.module_support_amount = moduleData.Modules[module_id].support_amount;
+                break;
+
+                default:
+                Debug.Log("未知のmodule_typeです");
+                break;
+                }
+                module.module = new_module;
                 module_original_id ++;
             }
         }
         
     }
+    public void AttackFromModule(int module_effect_amount, ElementType module_element)
+    {
+        attack.AttackToEnemy(module_effect_amount,
+        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
+        1, //仮に１にするが本番の実装ではmodule.element_vote,
+        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
+        playerData.player_critical_rate,
+        playerData.player_critical_magnification,
+        playerData.player_fire_element_magnification);
+    }
+    public void HealFromModule(int module_effect_amount)
+    {
+        playerData.player_current_hp += module_effect_amount;
+        if(playerData.player_current_hp > playerData.player_max_hp)
+        {
+            playerData.player_current_hp = playerData.player_max_hp;
+        }
+    }
     public void DeleteAllModule()
     {
-        delete_module?.Invoke(true);
+        delete_module?.Invoke(true, gameManager);
     }
 }

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: EnemyData
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemies:
-  - enemy_image: {fileID: 0}
+  - enemy_image: {fileID: 21300000, guid: 6033fc63c4d804e48a30f142395763af, type: 3}
     enemy_name: "\u30B9\u30E9\u30A4\u30E0"
-    enemy_element: "\u7121"
+    enemy_element: 0
     enemy_hp: 50
     enemy_attack: 10
     enemy_attack_cooltime: 2
     enemy_element_magnification: 1
-    critical_rate: 10
-    critical_magnification: 1.5
+    enemy_critical_rate: 0
+    enemy_critical_magnification: 0

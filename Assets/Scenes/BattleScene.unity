@@ -660,6 +660,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModuleManager
   moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
+  gameManager: {fileID: 270539786}
+  enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
+  playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   modules:
   - {fileID: 3036622320088902715, guid: ec994eacaae05674881e89c3b592e33c, type: 3}
   canvas: {fileID: 1871190476}
@@ -669,6 +672,7 @@ MonoBehaviour:
     playerData: {fileID: 0}
     playerManager: {fileID: 0}
   is_battle: 0
+  setting_modules: 0
 --- !u!4 &603795205
 Transform:
   m_ObjectHideFlags: 0
@@ -991,6 +995,7 @@ MonoBehaviour:
     enclosureData: {fileID: 0}
     playerData: {fileID: 0}
     playerManager: {fileID: 0}
+  moduleManager: {fileID: 603795204}
 --- !u!1 &950152031
 GameObject:
   m_ObjectHideFlags: 0
@@ -1079,13 +1084,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b3a32d1be1d1064fa3a24249caad977, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
-  moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   hPBerManager: {fileID: 280753371}
-  playerModules: []
-  is_battling: 0
-  attacking_enemy_number: 0
   hp_ber: {fileID: 0}
   hp_ber_class: {fileID: 0}
 --- !u!1 &1233512610

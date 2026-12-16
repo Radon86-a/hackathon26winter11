@@ -1,16 +1,16 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
+using System;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    public int module_id;
-    public ModuleType module_type;
     public List<Vector2> module_size;
     public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
     public int this_module_original_id;
     public Transform dragLayer;
+    private Image shadow_image;
     public bool is_success_to_put_grid;
     public bool is_putting;
     public Vector2 puting_position;
@@ -19,17 +19,75 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     private CanvasGroup _canvasGroup;
     private Canvas _canvas;
     public  ModuleManager moduleManager;
+    public PlayerModule module;
+    public bool is_battling;
     private void Awake()
     {
         _canvasGroup = GetComponent<CanvasGroup>();
         _canvas = GetComponentInParent<Canvas>();
         rectTransform = GetComponent<RectTransform>();
+        Transform childTransform = transform.Find("Shadow");
+
+        if (childTransform != null)
+        {
+            shadow_image = childTransform.GetComponent<Image>();
+        }
+        else
+        {
+            Debug.LogError("子オブジェクトの影が見つかりませんでした");
+        }
         lotation = 0;
         if (dragLayer == null && _canvas != null)
         {
             dragLayer = _canvas.transform;
         }
         is_putting = false;
+        shadow_image.fillAmount = 0f;
+    }
+    void Update()
+    {
+        if(is_battling)
+        {
+            module.time -= Time.deltaTime;
+            if (shadow_image != null)
+            {
+                shadow_image.fillAmount = module.time/ module.module_cooltime;
+            }
+            if(module.time <= 0)
+            {
+                switch(module.module_type)
+                {
+                    case ModuleType.Attack:
+                    moduleManager.AttackFromModule(module.module_effect_amount, module.module_element);
+                    break;
+
+                    case ModuleType.Heal:
+                    moduleManager.HealFromModule(module.module_effect_amount);
+                    break;
+
+                    case ModuleType.Defense:
+                    //ここにバリアの処理を書く
+                    break;
+
+                    case ModuleType.Support:
+                    break;
+
+                    default:
+                    Debug.Log("未知のmodule_typeです");
+                    break;
+                }
+                module.time = module.module_cooltime;
+            }
+        }
+    }
+    public void StartBattle()
+    {
+        is_battling = true;
+    }
+    public void EndBattle()
+    {
+        is_battling = false;
+        shadow_image.fillAmount = 0f;
     }
     public void OnBeginDrag(PointerEventData eventData)
     {
@@ -52,6 +110,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             rectTransform.anchoredPosition = new Vector2(position.x * 30f + 200f, position.y * 30f- 50f);
             is_putting = true;
             puting_position = position;
+            moduleManager.setting_modules ++;
         }
     }
     public void OnDrag(PointerEventData eventData)
@@ -75,11 +134,13 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             rectTransform.position = original_position;
         }
     }
-    public void DeleteThisModule(bool is_all)
+    public void DeleteThisModule(bool is_all, GameManager gameManager)
     {
         if(is_all)
         {
             moduleManager.delete_module -= DeleteThisModule;
+            gameManager.start_battle -= StartBattle;
+            gameManager.end_battle -= EndBattle;
             Destroy(this.gameObject);
         }
         else
@@ -87,9 +148,28 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             if(!is_putting)
             {
                 moduleManager.delete_module -= DeleteThisModule;
+                gameManager.start_battle -= StartBattle;
+                gameManager.end_battle -= EndBattle;
                 Destroy(this.gameObject);
             }
         }
         
     }
+}
+
+[Serializable]public struct PlayerModule
+{
+    public int module_id;
+    public int module_original_id;
+    public ModuleType module_type;
+    public bool is_mono_attack;
+    public int module_effect_amount;
+    public float module_support_amount;
+    public float module_cooltime;
+    public float time;
+    public ElementType module_element;
+    public int water_element_vote;//入った票の数をここに入れる
+    public int fire_element_vote;
+    public int wind_element_vote;
+    public int element_vote;//属性投票システムの結果を入れる
 }
