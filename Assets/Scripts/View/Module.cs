@@ -10,7 +10,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
     public int this_module_original_id;
     public Transform dragLayer;
-    [SerializeField] private Image shadowImage;
+    private Image shadow_image;
     public bool is_success_to_put_grid;
     public bool is_putting;
     public Vector2 puting_position;
@@ -26,21 +26,32 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         _canvasGroup = GetComponent<CanvasGroup>();
         _canvas = GetComponentInParent<Canvas>();
         rectTransform = GetComponent<RectTransform>();
+        Transform childTransform = transform.Find("Shadow");
+
+        if (childTransform != null)
+        {
+            shadow_image = childTransform.GetComponent<Image>();
+        }
+        else
+        {
+            Debug.LogError("子オブジェクトの影が見つかりませんでした");
+        }
         lotation = 0;
         if (dragLayer == null && _canvas != null)
         {
             dragLayer = _canvas.transform;
         }
         is_putting = false;
+        shadow_image.fillAmount = 0f;
     }
     void Update()
     {
         if(is_battling)
         {
             module.time -= Time.deltaTime;
-            if (shadowImage != null)
+            if (shadow_image != null)
             {
-                shadowImage.fillAmount = module.time/ module.module_cooltime;
+                shadow_image.fillAmount = module.time/ module.module_cooltime;
             }
             if(module.time <= 0)
             {
@@ -69,6 +80,15 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             }
         }
     }
+    public void StartBattle()
+    {
+        is_battling = true;
+    }
+    public void EndBattle()
+    {
+        is_battling = false;
+        shadow_image.fillAmount = 0f;
+    }
     public void OnBeginDrag(PointerEventData eventData)
     {
         if(moduleManager.is_battle)return;
@@ -90,6 +110,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             rectTransform.anchoredPosition = new Vector2(position.x * 30f + 200f, position.y * 30f- 50f);
             is_putting = true;
             puting_position = position;
+            moduleManager.setting_modules ++;
         }
     }
     public void OnDrag(PointerEventData eventData)
@@ -113,11 +134,13 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             rectTransform.position = original_position;
         }
     }
-    public void DeleteThisModule(bool is_all)
+    public void DeleteThisModule(bool is_all, GameManager gameManager)
     {
         if(is_all)
         {
             moduleManager.delete_module -= DeleteThisModule;
+            gameManager.start_battle -= StartBattle;
+            gameManager.end_battle -= EndBattle;
             Destroy(this.gameObject);
         }
         else
@@ -125,6 +148,8 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             if(!is_putting)
             {
                 moduleManager.delete_module -= DeleteThisModule;
+                gameManager.start_battle -= StartBattle;
+                gameManager.end_battle -= EndBattle;
                 Destroy(this.gameObject);
             }
         }

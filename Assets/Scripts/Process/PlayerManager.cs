@@ -4,14 +4,10 @@ using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
-    public ModuleData moduleData;
     public EnclosureData enclosureData;
     public PlayerData playerData;
     public HPBerManager hPBerManager;
-    public List<PlayerModule> playerModules;
-    public bool is_battling;
     public Attack attack;
-    public int attacking_enemy_number;
     public GameObject hp_ber;
     public HPBer hp_ber_class;
     public event Action player_killed;
@@ -33,25 +29,8 @@ public class PlayerManager : MonoBehaviour
         ChangeEnclosure(0);
         playerData.player_current_hp = playerData.player_max_hp;
         hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
-        is_battling = false;
         attack = get_attack;
-        playerData.player_modules = new List<PlayerModule>();
-        playerModules = new List<PlayerModule>(playerData.player_modules);
         attack.attacked_to_player += PlayerDamaged;
-    }
-    public void StartBattle()
-    {
-        is_battling = true;
-        for(int i = 0; i < playerModules.Count; i++)
-        {
-            PlayerModule module = playerModules[i];
-            module.time = module.module_cooltime;
-            playerModules[i] = module;
-        }
-    }
-    public void EndBattle()
-    {
-        is_battling = false;
     }
     public void PlayerDamaged(AttackPackage attackPackage)
     {

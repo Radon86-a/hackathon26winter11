@@ -40,8 +40,6 @@ public class GameManager : MonoBehaviour
         enclosureGridManager.Initialize(enclosureManager);
         temporaryStorageArea.Initialize(enclosureManager);
         moduleManager.Initialize(enclosureManager, attack);
-        start_battle += playerManager.StartBattle;
-        end_battle += playerManager.EndBattle;
         start_battle += moduleManager.StartBattle;
         end_battle += moduleManager.EndBattle;
         enclosureManager.Initialize();
@@ -59,7 +57,7 @@ public class GameManager : MonoBehaviour
     }
     public void StartBattle()
     {
-        if(playerData.player_modules.Count == 0)
+        if(moduleManager.setting_modules == 0)
         {
             Debug.Log("モジュールがセットされていません");
         }else

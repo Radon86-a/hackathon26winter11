@@ -6,26 +6,29 @@ using UnityEngine.UI;
 public class ModuleManager : MonoBehaviour
 {
     public ModuleData moduleData;
+    public GameManager gameManager;
     public EnclosureData enclosureData;
     public PlayerData playerData;
     public GameObject[] modules;
-    public event Action<bool> delete_module;
+    public event Action<bool, GameManager> delete_module;
     [SerializeField] private Transform canvas;
     public EnclosureManager enclosureManager;
     private int module_original_id;
     private System.Random random = new System.Random();
     public bool is_battle;
     public Attack attack;
+    public int setting_modules;
     public void Initialize(EnclosureManager Manager, Attack attackManager)
     {
         enclosureManager = Manager;
         attack = attackManager;
         module_original_id = 0;
+        setting_modules = 0;
     }
     public void StartBattle()
     {
         is_battle = true;
-        delete_module?.Invoke(false);
+        delete_module?.Invoke(false, gameManager);
     } 
     public void EndBattle()
     {
@@ -78,6 +81,8 @@ public class ModuleManager : MonoBehaviour
                 module.dragLayer = canvas;
                 module.this_module_original_id = module_original_id;
                 delete_module += module.DeleteThisModule;
+                gameManager.start_battle += module.StartBattle;
+                gameManager.end_battle += module.EndBattle;
                 PlayerModule new_module = new PlayerModule();
                 new_module.module_original_id = module_original_id;
                 new_module.module_id = module_id;
@@ -133,6 +138,6 @@ public class ModuleManager : MonoBehaviour
     }
     public void DeleteAllModule()
     {
-        delete_module?.Invoke(true);
+        delete_module?.Invoke(true, gameManager);
     }
 }
