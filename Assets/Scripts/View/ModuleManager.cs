@@ -76,10 +76,38 @@ public class ModuleManager : MonoBehaviour
             {
                 module.moduleManager = this;
                 module.dragLayer = canvas;
-                module.module_id = module_id;
-                module.module_type = moduleData.Modules[module_id].moduleType;
-                module.this_module_original_id = module_original_id;//各モジュールにいい感じの固有のidを振り分けるようにする
+                module.this_module_original_id = module_original_id;
                 delete_module += module.DeleteThisModule;
+                PlayerModule new_module = new PlayerModule();
+                new_module.module_original_id = module_original_id;
+                new_module.module_id = module_id;
+                new_module.module_type = moduleData.Modules[module_id].moduleType;
+                switch(new_module.module_type)
+                {
+                case ModuleType.Attack:
+                new_module.module_effect_amount = moduleData.Modules[module_id].attack_power;
+                new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
+                new_module.module_element = moduleData.Modules[module_id].element;
+                break;
+
+                case ModuleType.Heal:
+                new_module.module_effect_amount = moduleData.Modules[module_id].heal_amount;
+                new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
+                break;
+
+                case ModuleType.Defense:
+                new_module.module_effect_amount = moduleData.Modules[module_id].defense_power;
+                new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
+                break;
+
+                case ModuleType.Support:
+                new_module.module_support_amount = moduleData.Modules[module_id].support_amount;
+                break;
+
+                default:
+                Debug.Log("未知のmodule_typeです");
+                break;
+                }
                 module_original_id ++;
             }
         }

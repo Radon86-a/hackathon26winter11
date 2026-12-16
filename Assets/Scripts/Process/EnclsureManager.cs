@@ -79,7 +79,7 @@ using UnityEngine.UIElements;
                 bool is_empty = enclosure_grid_list[j].occupy_module_id.Count == 0;
                 bool is_self = module.is_putting &&
                                enclosure_grid_list[j].occupy_module_id.Count == 1 &&
-                               enclosure_grid_list[j].occupy_module_id.Contains(module.module_id);
+                               enclosure_grid_list[j].occupy_module_id.Contains(module.this_module_original_id);
 
                 if (is_empty || is_self)
                 {
@@ -89,13 +89,11 @@ using UnityEngine.UIElements;
                 {
                     Debug.Log("すでにほかのモジュールが存在しています");
                 }
-                break;
             }
             } 
             if (!is_this_cell_ok)
             {
                 can_place = false;
-                break;
             }
         }
         if(can_place)
@@ -118,11 +116,10 @@ using UnityEngine.UIElements;
             {
                 if(enclosure_grid_list[j].position == add_position)
                 {
-                    enclosure_grid_list[j].occupy_module_id.Add(module.module_id);
+                    enclosure_grid_list[j].occupy_module_id.Add(module.this_module_original_id);
                 }
             }
         }
-        playerManager.AddModule(module.this_module_original_id, module.module_id, module.module_type);
     }
     public void RemoveModule(Module module, Vector2 puting_position, List<Vector2> size, int lotation)
     {
@@ -134,9 +131,9 @@ using UnityEngine.UIElements;
             {
                 if(enclosure_grid_list[j].position == delete_position)
                 {
-                    if(enclosure_grid_list[j].occupy_module_id.Contains(module.module_id))
+                    if(enclosure_grid_list[j].occupy_module_id.Contains(module.this_module_original_id))
                     {
-                        enclosure_grid_list[j].occupy_module_id.Remove(module.module_id);
+                        enclosure_grid_list[j].occupy_module_id.Remove(module.this_module_original_id);
                     }else
                     {
                         Debug.Log("元の位置の情報がありません");
@@ -144,7 +141,6 @@ using UnityEngine.UIElements;
                 }
             }
         }
-        playerManager.DeleteModule(module.this_module_original_id);
     }
 }
 
