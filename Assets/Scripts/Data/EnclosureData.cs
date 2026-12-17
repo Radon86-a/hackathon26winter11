@@ -21,5 +21,5 @@ public class EnclosureData : ScriptableObject
     public float enclosure_water_element_magnification;
     public float enclosure_wind_element_magnification;
     public float enclosure_cooltime_reduction;
-    public List<Vector2> positions; 
+    public List<Vector2Int> positions; 
 }

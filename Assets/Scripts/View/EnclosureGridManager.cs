@@ -10,7 +10,7 @@ public class EnclosureGridManager : MonoBehaviour
         enclosureManager = Manager;
         enclosureManager.generate_enclosure_grid += GenerateEnclosureGrid;
     }
-    public void GenerateEnclosureGrid(Vector2 position)
+    public void GenerateEnclosureGrid(Vector2Int position)
     {
         GameObject mono_grid = Instantiate(enclosure_grid, canvas);
         RectTransform rectTransform = mono_grid.GetComponent<RectTransform>();

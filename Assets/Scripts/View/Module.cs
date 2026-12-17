@@ -9,14 +9,14 @@ using System.Data.Common;
 
 public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    public List<Vector2> module_size;
+    public List<Vector2Int> module_size;
     public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
     public int this_module_original_id;
     public Transform dragLayer;
     private Image shadow_image;
     public bool is_success_to_put_grid;
     public bool is_putting;
-    public Vector2 puting_position;
+    public Vector2Int puting_position;
     private RectTransform rectTransform;
     private Vector3 original_position;
     private CanvasGroup _canvasGroup;
@@ -63,7 +63,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                 switch(module.module_type)
                 {
                     case ModuleType.Attack:
-                    moduleManager.AttackFromModule(module.module_effect_amount, module.module_element);
+                    moduleManager.AttackFromModule(module.module_effect_amount, module.module_element, module.element_vote);
                     break;
 
                     case ModuleType.Heal:
@@ -111,21 +111,17 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         }
         _canvasGroup.blocksRaycasts = false;
     }
-    public void ModulePlased(bool is_success, Vector2 position)
+    public void ModulePlased(bool is_success, Vector2Int position)
     {
         is_success_to_put_grid = is_success;
         if(is_success)
         {
             rectTransform.anchoredPosition = new Vector2(position.x * 40f + 200f, position.y * 40f- 50f);
+            if (!is_putting) { moduleManager.setting_modules++; }
             is_putting = true;
             puting_position = position;
-            moduleManager.setting_modules ++;
         }
         moduleManager.EffectModule();
-        if(module.module_type == ModuleType.ModuleSupport || module.module_type == ModuleType.PlayerSupport)
-        {
-            TrySetEffect();
-        }
     }
     public void OnDrag(PointerEventData eventData)
     {
@@ -155,6 +151,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             moduleManager.delete_module -= DeleteThisModule;
             gameManager.start_battle -= StartBattle;
             gameManager.end_battle -= EndBattle;
+            moduleManager.try_set_effect -= TrySetEffect;
             Destroy(this.gameObject);
         }
         else
@@ -164,6 +161,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                 moduleManager.delete_module -= DeleteThisModule;
                 gameManager.start_battle -= StartBattle;
                 gameManager.end_battle -= EndBattle;
+                moduleManager.try_set_effect -= TrySetEffect;
                 Destroy(this.gameObject);
             }
         }
@@ -175,6 +173,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         PlayerModule new_module = new PlayerModule();
         new_module.module_id = module.module_id;
         new_module.module_type = moduleData.Modules[module.module_id].moduleType;
+        new_module.element_vote = 1;
         switch(new_module.module_type)
         {
             case ModuleType.Attack:
@@ -209,16 +208,18 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void TrySetEffect()
     {
-        List<Vector2> effected_module_positions = new List<Vector2>(moduleData.Modules[module.module_id].support_positions);
+        if (!is_putting) return;
+        List<Vector2Int> effected_module_positions = new List<Vector2Int>(moduleData.Modules[module.module_id].support_positions);
         for(int i = 0; i < effected_module_positions.Count; i++)
         {
-            Vector2 position_in_enclosure = new Vector2(effected_module_positions[i].x, effected_module_positions[i].y);
-            effected_module_positions[i] = position_in_enclosure;
+            Vector2Int position_in_enclosure = new Vector2Int(effected_module_positions[i].x, effected_module_positions[i].y);
+            effected_module_positions[i] = position_in_enclosure + puting_position;
         }
         moduleManager.SetEffect(effected_module_positions, this_module_original_id, module.module_id);
     }
     public void SetEffect(int effected_module_unique_id, int module_unique_id, int module_id)
     {
+        Debug.Log("影響をセットします");
         if(effected_module_unique_id == this_module_original_id)
         {
             Vector2Int effect_module = new Vector2Int(module_unique_id, module_id);
@@ -232,6 +233,10 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void CalculateEffect()
     {
+        Debug.Log("影響を計算します");
+        module.fire_element_vote = 0;
+        module.water_element_vote = 0;
+        module.wind_element_vote = 0;
         for(int i = 0; i < effect_list.Count; i++)
         {
             if(moduleData.Modules[effect_list[i].y].moduleType == ModuleType.ModuleSupport)
@@ -244,6 +249,24 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                     case ModuleSupportObject.EffectAmount:
                     float effect_amount_f = module.module_effect_amount *moduleData.Modules[effect_list[i].y].support_amount;
                     module.module_effect_amount = (int)effect_amount_f;
+                    break;
+                    case ModuleSupportObject.AddElement:
+                    Debug.Log($"[AddElement] 自分のID={this_module_original_id} / 付与属性={moduleData.Modules[effect_list[i].y].vote_element} / 票数={moduleData.Modules[effect_list[i].y].element_vote_amount}");
+                    switch(moduleData.Modules[effect_list[i].y].vote_element)
+                        {
+                            case ElementType.Fire:
+                            module.fire_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
+                            break;
+                            case ElementType.Water:
+                            module.water_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
+                            break;
+                            case ElementType.Wind:
+                            module.wind_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
+                            break;
+                            default:
+                            Debug.Log("投票できない属性です");
+                            break;
+                        }
                     break;
                     default:
                     Debug.Log("未知のModuleSupportObjectです");
@@ -274,7 +297,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                     moduleManager.playerData.player_water_element_magnification = moduleManager.playerData.player_water_element_magnification *moduleData.Modules[effect_list[i].y].support_amount;
                     break;
                     case PlayerSupportObject.WindElementMagnification:
-                    moduleManager.playerData.player_wind_element_magnification = moduleManager.playerData.player_critical_magnification *moduleData.Modules[effect_list[i].y].support_amount;
+                    moduleManager.playerData.player_wind_element_magnification = moduleManager.playerData.player_wind_element_magnification *moduleData.Modules[effect_list[i].y].support_amount;
                     break;
                     default:
                     Debug.Log("未知のModuleSupportObjectです");
@@ -284,6 +307,53 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             {
                 return;
             }
+        }
+        //属性投票システムの計算
+        List<int> votes = new List<int> {module.fire_element_vote, module.water_element_vote, module.wind_element_vote};
+        int maxValue = votes.Max();
+        List<int> allMaxValues = votes.Where(x => x == maxValue).ToList();
+        switch(allMaxValues.Count)
+        {
+            case 1:
+            if(module.fire_element_vote == maxValue)
+            {
+                module.module_element = ElementType.Fire;
+                votes.Sort();
+                int nextmaxValue = votes[1];
+                module.element_vote = maxValue - nextmaxValue;
+            }else if(module.water_element_vote == maxValue)
+            {
+                module.module_element = ElementType.Water;
+                votes.Sort();
+                int nextmaxValue = votes[1];
+                module.element_vote = maxValue - nextmaxValue;
+            }
+            else
+            {
+                module.module_element = ElementType.Wind;
+                votes.Sort();
+                int nextmaxValue = votes[1];
+                module.element_vote = maxValue - nextmaxValue;
+            }
+            break;
+            case 2:
+            module.element_vote = maxValue * 2;
+            module.module_element = ElementType.Null;
+            break;
+            case 3:
+            if(maxValue == 0)
+            {
+                module.element_vote = 1;
+                module.module_element = ElementType.Null;
+            }else
+            {
+                module.element_vote = maxValue * 3;
+                module.module_element = ElementType.Null;
+            }
+            break;
+            default:
+            Debug.Log("異常な数の属性です");
+            break;
         }
     }
 }
