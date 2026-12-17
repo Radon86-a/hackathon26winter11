@@ -85,13 +85,9 @@ MonoBehaviour:
     support_amount: 0
     support_positions:
     - {x: 1, y: 0}
-    - {x: 1, y: 1}
+    - {x: -1, y: 0}
     - {x: 0, y: 1}
     - {x: 0, y: -1}
-    - {x: -1, y: -1}
-    - {x: -1, y: 0}
-    - {x: 1, y: -1}
-    - {x: -1, y: 1}
     vote_element: 1
     player_support_object: 3
     module_support_object: 2
@@ -112,13 +108,9 @@ MonoBehaviour:
     support_amount: 0
     support_positions:
     - {x: 1, y: 0}
-    - {x: 1, y: 1}
+    - {x: -1, y: 0}
     - {x: 0, y: 1}
     - {x: 0, y: -1}
-    - {x: -1, y: -1}
-    - {x: -1, y: 0}
-    - {x: 1, y: -1}
-    - {x: -1, y: 1}
     vote_element: 2
     player_support_object: 3
     module_support_object: 2
@@ -139,15 +131,34 @@ MonoBehaviour:
     support_amount: 0
     support_positions:
     - {x: 1, y: 0}
-    - {x: 1, y: 1}
+    - {x: -1, y: 0}
     - {x: 0, y: 1}
     - {x: 0, y: -1}
-    - {x: -1, y: -1}
-    - {x: -1, y: 0}
-    - {x: 1, y: -1}
-    - {x: -1, y: 1}
     vote_element: 3
     player_support_object: 3
     module_support_object: 2
     element_vote_amount: 1
     description: "\u98A8\u3092\u304A\u3053\u3059\u30B3\u30A2"
+  - moduleType: 1
+    module_name: "\u518D\u751F\u30AE\u30A2"
+    module_image: {fileID: 917775678433126923, guid: 3b020e7fb43b87d49b33a63c1030d837, type: 3}
+    module_positions:
+    - {x: 0, y: 0}
+    module_model_id: 0
+    module_tia: 0
+    attack_power: 40
+    cooltime: 0.4
+    element: 0
+    defense_power: 0
+    heal_amount: 5
+    support_amount: 0
+    support_positions:
+    - {x: 1, y: 0}
+    - {x: -1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: -1}
+    vote_element: 3
+    player_support_object: 3
+    module_support_object: 2
+    element_vote_amount: 1
+    description: "\u518D\u751F\u3092\u4FC3\u3059\u30AE\u30A2"
