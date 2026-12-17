@@ -141,7 +141,7 @@ MonoBehaviour:
     description: "\u98A8\u3092\u304A\u3053\u3059\u30B3\u30A2"
   - moduleType: 1
     module_name: "\u518D\u751F\u30AE\u30A2"
-    module_image: {fileID: -4067125164465819507, guid: 5e4477a331a1ae3408787479b6d845cd, type: 3}
+    module_image: {fileID: 917775678433126923, guid: 3b020e7fb43b87d49b33a63c1030d837, type: 3}
     module_positions:
     - {x: 0, y: 0}
     module_model_id: 0
