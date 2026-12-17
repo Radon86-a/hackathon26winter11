@@ -17,6 +17,7 @@ public class EnemyManager : MonoBehaviour
     public int hate_enemy;
     public int boss_id;
     public HPBerManager hPBerManager;
+    public DamageTextManager damageTextManager;
     [SerializeField] private Transform canvas;
     private bool is_battling;
     private System.Random random = new System.Random();
@@ -118,7 +119,7 @@ public class EnemyManager : MonoBehaviour
             enemy.enemy_attack_cooltime = enemyData.enemies[enemy_id].enemy_attack_cooltime;
             enemy.enemy_critical_rate = enemyData.enemies[enemy_id].enemy_critical_rate;
             enemy.enemy_critical_magnification = enemyData.enemies[enemy_id].enemy_critical_magnification;
-            enemy.Initialize(this, gameManager, attack, hPBerManager);
+            enemy.Initialize(this, gameManager, attack, hPBerManager, damageTextManager);
         }
     }
     public int LotteryBoss()
@@ -159,7 +160,7 @@ public class EnemyManager : MonoBehaviour
             boss_class.boss_attack_cooltime = bossData.bosses[boss_id].enemy_attack_cooltime;
             boss_class.boss_critical_rate = bossData.bosses[boss_id].enemy_critical_rate;
             boss_class.boss_critical_magnification = bossData.bosses[boss_id].enemy_critical_magnification;
-            boss_class.Initialize(this, gameManager, attack, hPBerManager);
+            boss_class.Initialize(this, gameManager, attack, hPBerManager, damageTextManager);
         }
     }
 }

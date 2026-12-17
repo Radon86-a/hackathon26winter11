@@ -11,7 +11,7 @@ public class HPBerManager : MonoBehaviour
         RectTransform rectTransform = mono_hp_ber.GetComponent<RectTransform>();
         if (rectTransform != null)
         {
-            hp_ber.transform.SetAsLastSibling();
+            mono_hp_ber.transform.SetAsLastSibling();
             rectTransform.position = position;
             rectTransform.localScale = Vector3.one;
         }
