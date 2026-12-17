@@ -167,7 +167,7 @@ public class ModuleManager : MonoBehaviour
     {
         reset_module_effect_list?.Invoke();
     }
-    public void SetEffect(List<Vector2> effected_module_positions, int module_unique_id, int module_id)
+    public void SetEffect(List<Vector2Int> effected_module_positions, int module_unique_id, int module_id)
     {
         for(int i = 0; i < effected_module_positions.Count; i++)
         {

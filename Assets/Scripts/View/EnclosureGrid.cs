@@ -5,9 +5,9 @@ using UnityEngine.EventSystems;
 
 public class EnclosureGrid : MonoBehaviour, IDropHandler
 {
-    public Vector2 position_this_grid;
+    public Vector2Int position_this_grid;
     public EnclosureManager enclosureManager;
-    public void Initialize(EnclosureManager Manager, Vector2 position)
+    public void Initialize(EnclosureManager Manager, Vector2Int position)
     {
         enclosureManager = Manager;
         enclosureManager.delete_grid += DeleteThisGrid;

@@ -63,9 +63,9 @@ using UnityEngine.UIElements;
         playerData.player_wind_element_magnification = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_wind_element_magnification;
         playerData.player_module_cooltime_reduction = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_cooltime_reduction;
     }
-    public void DroppedModule(Module module, Vector2 dropped_position)
+    public void DroppedModule(Module module, Vector2Int dropped_position)
     {
-        List<Vector2> module_position = new List<Vector2>(module.module_size);
+        List<Vector2Int> module_position = new List<Vector2Int>(module.module_size);
         // モジュールが回転しているときにmodule_positionを回転した後の形になるようにする
         for(int i = 0; i < module_position.Count; i++)
         {
@@ -81,7 +81,7 @@ using UnityEngine.UIElements;
             {
                 // 空いているか、あるいは「移動中の自分自身」が占めているマスならOK
                 bool is_empty = enclosure_grid_list[j].occupy_module_id.Count == 0;
-                Vector2 module_ids = new Vector2(module.this_module_original_id, module.module.module_id);
+                Vector2Int module_ids = new Vector2Int(module.this_module_original_id, module.module.module_id);
                 enclosure_grid_list[j].occupy_module_id.Add(module_ids);
                 bool is_self = module.is_putting &&
                                enclosure_grid_list[j].occupy_module_id.Count == 1 &&
@@ -112,33 +112,33 @@ using UnityEngine.UIElements;
         }
         module.ModulePlased(can_place, dropped_position);
     }
-    public void AddModule(Module module, Vector2 puting_position, List<Vector2> size, int lotation)
+    public void AddModule(Module module, Vector2Int puting_position, List<Vector2Int> size, int lotation)
     {
         //モジュールの回転を加味した位置に修正するコードを書く
         for(int i = 0; i < size.Count; i++)
         {
-            Vector2 add_position = puting_position + size[i];
+            Vector2Int add_position = puting_position + size[i];
             for(int j = 0; j < enclosure_grid_list.Count; j++)
             {
                 if(enclosure_grid_list[j].position == add_position)
                 {
-                    Vector2 module_ids = new Vector2(module.this_module_original_id, module.module.module_id);
+                    Vector2Int module_ids = new Vector2Int(module.this_module_original_id, module.module.module_id);
                     enclosure_grid_list[j].occupy_module_id.Add(module_ids);
                 }
             }
         }
     }
-    public void RemoveModule(Module module, Vector2 puting_position, List<Vector2> size, int lotation)
+    public void RemoveModule(Module module, Vector2Int puting_position, List<Vector2Int> size, int lotation)
     {
         //モジュールの回転を加味した位置に修正するコードを書く
         for(int i = 0; i < size.Count; i++)
         {
-            Vector2 delete_position = puting_position + size[i];
+            Vector2Int delete_position = puting_position + size[i];
             for(int j = 0; j < enclosure_grid_list.Count; j++)
             {
                 if(enclosure_grid_list[j].position == delete_position)
                 {
-                    Vector2 module_ids = new Vector2(module.this_module_original_id, module.module.module_id);
+                    Vector2Int module_ids = new Vector2Int(module.this_module_original_id, module.module.module_id);
                     enclosure_grid_list[j].occupy_module_id.Add(module_ids);
                     if(enclosure_grid_list[j].occupy_module_id.Contains(module_ids))
                     {

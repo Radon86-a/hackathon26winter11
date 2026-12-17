@@ -9,14 +9,14 @@ using System.Data.Common;
 
 public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
-    public List<Vector2> module_size;
+    public List<Vector2Int> module_size;
     public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
     public int this_module_original_id;
     public Transform dragLayer;
     private Image shadow_image;
     public bool is_success_to_put_grid;
     public bool is_putting;
-    public Vector2 puting_position;
+    public Vector2Int puting_position;
     private RectTransform rectTransform;
     private Vector3 original_position;
     private CanvasGroup _canvasGroup;
@@ -111,7 +111,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         }
         _canvasGroup.blocksRaycasts = false;
     }
-    public void ModulePlased(bool is_success, Vector2 position)
+    public void ModulePlased(bool is_success, Vector2Int position)
     {
         is_success_to_put_grid = is_success;
         if(is_success)
@@ -124,6 +124,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         moduleManager.EffectModule();
         if(module.module_type == ModuleType.ModuleSupport || module.module_type == ModuleType.PlayerSupport)
         {
+            Debug.Log("モジュールの影響を与えます");
             TrySetEffect();
         }
     }
@@ -209,10 +210,10 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void TrySetEffect()
     {
-        List<Vector2> effected_module_positions = new List<Vector2>(moduleData.Modules[module.module_id].support_positions);
+        List<Vector2Int> effected_module_positions = new List<Vector2Int>(moduleData.Modules[module.module_id].support_positions);
         for(int i = 0; i < effected_module_positions.Count; i++)
         {
-            Vector2 position_in_enclosure = new Vector2(effected_module_positions[i].x, effected_module_positions[i].y);
+            Vector2Int position_in_enclosure = new Vector2Int(effected_module_positions[i].x, effected_module_positions[i].y);
             effected_module_positions[i] = position_in_enclosure;
         }
         moduleManager.SetEffect(effected_module_positions, this_module_original_id, module.module_id);
@@ -232,6 +233,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void CalculateEffect()
     {
+        Debug.Log("影響を計算します");
         for(int i = 0; i < effect_list.Count; i++)
         {
             if(moduleData.Modules[effect_list[i].y].moduleType == ModuleType.ModuleSupport)
