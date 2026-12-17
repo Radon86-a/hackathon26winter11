@@ -27,7 +27,9 @@ MonoBehaviour:
     heal_amount: 0
     support_amount: 0
     support_positions: []
-    vote_element: 
+    vote_element: 0
+    player_support_object: 0
+    module_support_object: 0
     element_vote_amount: 0
     description: "\u6728\u3067\u3067\u304D\u305F\u6B6F\u8ECA\u3002\n\u307B\u304B\u306E\u6B6F\u8ECA\u306B\u6BD4\u3079\u3066\u8EFD\u3044"
   - moduleType: 0
@@ -44,7 +46,9 @@ MonoBehaviour:
     heal_amount: 0
     support_amount: 0
     support_positions: []
-    vote_element: 
+    vote_element: 0
+    player_support_object: 0
+    module_support_object: 0
     element_vote_amount: 0
     description: "\u92FC\u9244\u3067\u3067\u304D\u305F\u6B6F\u8ECA\u3002\n\u307B\u304B\u306E\u6B6F\u8ECA\u306B\u6BD4\u3079\u3066\u67D4\u8EDF"
   - moduleType: 0
@@ -61,6 +65,89 @@ MonoBehaviour:
     heal_amount: 0
     support_amount: 0
     support_positions: []
-    vote_element: 
+    vote_element: 0
+    player_support_object: 0
+    module_support_object: 0
     element_vote_amount: 0
     description: "\u9EC4\u91D1\u3067\u3067\u304D\u305F\u6B6F\u8ECA\u3002\n\u307B\u304B\u306E\u6B6F\u8ECA\u306B\u6BD4\u3079\u3066\u4E00\u6483\u304C\u91CD\u3044"
+  - moduleType: 3
+    module_name: "\u706B\u5C5E\u6027\u30B3\u30A2"
+    module_image: {fileID: -404831464305871985, guid: ad1f7d68c697d1343b0a07e26fda2266, type: 3}
+    module_positions:
+    - {x: 0, y: 0}
+    module_model_id: 0
+    module_tia: 1
+    attack_power: 40
+    cooltime: 2
+    element: 0
+    defense_power: 0
+    heal_amount: 0
+    support_amount: 0
+    support_positions:
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 0, y: 1}
+    - {x: 0, y: -1}
+    - {x: -1, y: -1}
+    - {x: -1, y: 0}
+    - {x: 1, y: -1}
+    - {x: -1, y: 1}
+    vote_element: 1
+    player_support_object: 3
+    module_support_object: 0
+    element_vote_amount: 1
+    description: "\u706B\u3092\u3068\u3082\u3059\u30B3\u30A2"
+  - moduleType: 3
+    module_name: "\u6C34\u5C5E\u6027\u30B3\u30A2"
+    module_image: {fileID: -6002084052350527711, guid: 632530a96c3144c48b5fd4eeca55d413, type: 3}
+    module_positions:
+    - {x: 0, y: 0}
+    module_model_id: 0
+    module_tia: 1
+    attack_power: 40
+    cooltime: 2
+    element: 0
+    defense_power: 0
+    heal_amount: 0
+    support_amount: 0
+    support_positions:
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 0, y: 1}
+    - {x: 0, y: -1}
+    - {x: -1, y: -1}
+    - {x: -1, y: 0}
+    - {x: 1, y: -1}
+    - {x: -1, y: 1}
+    vote_element: 2
+    player_support_object: 3
+    module_support_object: 0
+    element_vote_amount: 1
+    description: "\u6C34\u306E\u529B\u3092\u4E0E\u3048\u308B\u30B3\u30A2"
+  - moduleType: 3
+    module_name: "\u98A8\u5C5E\u6027\u30B3\u30A2"
+    module_image: {fileID: -8195393779740555718, guid: d49448c004d72a947b8bb588d5c38ea3, type: 3}
+    module_positions:
+    - {x: 0, y: 0}
+    module_model_id: 0
+    module_tia: 1
+    attack_power: 40
+    cooltime: 2
+    element: 0
+    defense_power: 0
+    heal_amount: 0
+    support_amount: 0
+    support_positions:
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 0, y: 1}
+    - {x: 0, y: -1}
+    - {x: -1, y: -1}
+    - {x: -1, y: 0}
+    - {x: 1, y: -1}
+    - {x: -1, y: 1}
+    vote_element: 3
+    player_support_object: 3
+    module_support_object: 0
+    element_vote_amount: 1
+    description: "\u98A8\u3092\u304A\u3053\u3059\u30B3\u30A2"
