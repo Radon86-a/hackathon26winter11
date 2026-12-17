@@ -19,14 +19,50 @@ public class UIManager : MonoBehaviour
         stage_number_text.text = stage_num.ToString();
         if (progress_ber == null) return;
         progress_ber.maxValue = Mathf.Max(1f, 10);
-        if(stage_num % 10 == 0)
+        
+        switch(stage_num % 10)
         {
-            progress_ber.value = Mathf.Clamp(10, 0f, 10);
-        }else
-        {
-            float amount = (stage_num % 10) * (1.07f - stage_num * 0.01f) + 0.15f;
-            progress_ber.value = Mathf.Clamp(amount , 0f, 10f);
-        };
+            case 0:
+            progress_ber.value = Mathf.Clamp(10 ,0f ,10f);
+            break;
+
+            case 1:
+            progress_ber.value = Mathf.Clamp(1.3f ,0f ,10f);
+            break;
+
+            case 2:
+            progress_ber.value = Mathf.Clamp(2.3f ,0f ,10f);
+            break;
+
+            case 3:
+            progress_ber.value = Mathf.Clamp(3.3f ,0f ,10f);
+            break;
+
+            case 4:
+            progress_ber.value = Mathf.Clamp(4.2f ,0f ,10f);
+            break;
+
+            case 5:
+            progress_ber.value = Mathf.Clamp(5.2f ,0f ,10f);
+            break;
+
+            case 6:
+            progress_ber.value = Mathf.Clamp(6.1f ,0f ,10f);
+            break;
+
+            case 7:
+            progress_ber.value = Mathf.Clamp(7.1f ,0f ,10f);
+            break;
+
+            case 8:
+            progress_ber.value = Mathf.Clamp(8 ,0f ,10f);
+            break;
+
+            case 9:
+            progress_ber.value = Mathf.Clamp(9 ,0f ,10f);
+            break;
+
+        }
     }
     public void ShowPlayerStatus(PlayerData playerData)
     {

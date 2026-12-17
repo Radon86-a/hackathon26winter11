@@ -59,6 +59,11 @@ public class ModuleManager : MonoBehaviour
             int rnd_module_id = attackIndices[rndIndex];
             GenerateModule(rnd_module_id);
         }
+        for(int i = 0; i <= 2; i++)
+            {
+                int rnd_module_id = random.Next(moduleData.Modules.Count());
+                GenerateModule(rnd_module_id);
+            }
         }
         else
         {
