@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +12,8 @@ public class ModuleManager : MonoBehaviour
     public PlayerData playerData;
     public GameObject[] modules;
     public event Action<bool, GameManager> delete_module;
+    public event Action reset_module_effect_list;
+    public event Action<int, int, int> set_module_effect;
     [SerializeField] private Transform canvas;
     public EnclosureManager enclosureManager;
     private int module_original_id;
@@ -79,12 +82,14 @@ public class ModuleManager : MonoBehaviour
             {
                 module.moduleManager = this;
                 module.dragLayer = canvas;
+                module.moduleData = moduleData;
                 module.this_module_original_id = module_original_id;
                 delete_module += module.DeleteThisModule;
+                reset_module_effect_list += module.ResetEffectList;
+                set_module_effect += module.SetEffect;
                 gameManager.start_battle += module.StartBattle;
                 gameManager.end_battle += module.EndBattle;
                 PlayerModule new_module = new PlayerModule();
-                new_module.module_original_id = module_original_id;
                 new_module.module_id = module_id;
                 new_module.module_type = moduleData.Modules[module_id].moduleType;
                 switch(new_module.module_type)
@@ -105,7 +110,11 @@ public class ModuleManager : MonoBehaviour
                 new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
                 break;
 
-                case ModuleType.Support:
+                case ModuleType.ModuleSupport:
+                new_module.module_support_amount = moduleData.Modules[module_id].support_amount;
+                break;
+
+                case ModuleType.PlayerSupport:
                 new_module.module_support_amount = moduleData.Modules[module_id].support_amount;
                 break;
 
@@ -140,5 +149,18 @@ public class ModuleManager : MonoBehaviour
     public void DeleteAllModule()
     {
         delete_module?.Invoke(true, gameManager);
+    }
+    public void EffectModule()
+    {
+        reset_module_effect_list?.Invoke();
+    }
+    public void SetEffect(List<Vector2> effected_module_positions, int module_unique_id, int module_id)
+    {
+        for(int i = 0; i < effected_module_positions.Count; i++)
+        {
+            int effected_module_unique_id =
+            enclosureManager.enclosure_grid_list.FindIndex(v => v.position == effected_module_positions[i]);
+            set_module_effect?.Invoke(effected_module_unique_id, module_unique_id, module_id);
+        }
     }
 }

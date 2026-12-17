@@ -32,6 +32,8 @@ public class ItemDataEditor : PropertyDrawer
             var cooltimeProp = property.FindPropertyRelative(nameof(MonoModule.cooltime));
             var elementProp = property.FindPropertyRelative(nameof(MonoModule.element));
             var supportProp = property.FindPropertyRelative(nameof(MonoModule.support_amount));
+            var player_supportProp = property.FindPropertyRelative(nameof(MonoModule.player_support_object));
+            var module_supportProp = property.FindPropertyRelative(nameof(MonoModule.module_support_object));
             var supportPositionProp = property.FindPropertyRelative(nameof(MonoModule.support_positions));
             var voteElementProp = property.FindPropertyRelative(nameof(MonoModule.vote_element));
             var elementVoteAmountProp = property.FindPropertyRelative(nameof(MonoModule.element_vote_amount));
@@ -95,8 +97,11 @@ public class ItemDataEditor : PropertyDrawer
                     y += lineHeight + spacing;
                     break;
 
-                case ModuleType.Support:
+                case ModuleType.ModuleSupport:
                     EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), supportProp, new GUIContent("効果量"));
+                    y += lineHeight + spacing;
+
+                    EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), module_supportProp, new GUIContent("強化項目"));
                     y += lineHeight + spacing;
 
                     // ★修正2: Support用の List<Vector2> も高さを動的に取得して描画
@@ -108,6 +113,14 @@ public class ItemDataEditor : PropertyDrawer
                     y += lineHeight + spacing;
 
                     EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), elementVoteAmountProp, new GUIContent("属性投票量"));
+                    y += lineHeight + spacing;
+                    break;
+
+                case ModuleType.PlayerSupport:
+                    EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), player_supportProp, new GUIContent("強化項目"));
+                    y += lineHeight + spacing;
+
+                    EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), supportProp, new GUIContent("効果量"));
                     y += lineHeight + spacing;
                     break;
             }
@@ -158,9 +171,15 @@ public class ItemDataEditor : PropertyDrawer
                     height += (lineHeight + spacing) * 2;
                     break;
 
-                case ModuleType.Support:
+                case ModuleType.ModuleSupport:
                     // 効果量、投票属性、属性投票量 の3行分 ＋ 効果範囲リストの高さ
-                    height += (lineHeight + spacing) * 3;
+                    height += (lineHeight + spacing) * 4;
+                    height += EditorGUI.GetPropertyHeight(supportPositionProp, true) + spacing;
+                    break;
+
+                case ModuleType.PlayerSupport:
+                    // 効果量
+                    height += (lineHeight + spacing) * 2;
                     height += EditorGUI.GetPropertyHeight(supportPositionProp, true) + spacing;
                     break;
             }
