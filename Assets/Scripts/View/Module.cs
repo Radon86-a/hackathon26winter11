@@ -119,14 +119,10 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             rectTransform.anchoredPosition = new Vector2(position.x * 40f + 200f, position.y * 40f- 50f);
             is_putting = true;
             puting_position = position;
-            moduleManager.setting_modules ++;
+            if (!is_putting) { moduleManager.setting_modules++; }
         }
         moduleManager.EffectModule();
-        if(module.module_type == ModuleType.ModuleSupport || module.module_type == ModuleType.PlayerSupport)
-        {
-            Debug.Log("モジュールの影響を与えます");
-            TrySetEffect();
-        }
+        TrySetEffect();
     }
     public void OnDrag(PointerEventData eventData)
     {
@@ -214,12 +210,13 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         for(int i = 0; i < effected_module_positions.Count; i++)
         {
             Vector2Int position_in_enclosure = new Vector2Int(effected_module_positions[i].x, effected_module_positions[i].y);
-            effected_module_positions[i] = position_in_enclosure;
+            effected_module_positions[i] = position_in_enclosure + puting_position;
         }
         moduleManager.SetEffect(effected_module_positions, this_module_original_id, module.module_id);
     }
     public void SetEffect(int effected_module_unique_id, int module_unique_id, int module_id)
     {
+        Debug.Log("影響をセットします");
         if(effected_module_unique_id == this_module_original_id)
         {
             Vector2Int effect_module = new Vector2Int(module_unique_id, module_id);
@@ -228,8 +225,8 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                 effect_list.Add(effect_module);
             }
             moduleManager.enclosureManager.ResetEnclosureStatus();
-            CalculateEffect();
         }
+        CalculateEffect();
     }
     public void CalculateEffect()
     {
@@ -293,7 +290,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                     moduleManager.playerData.player_water_element_magnification = moduleManager.playerData.player_water_element_magnification *moduleData.Modules[effect_list[i].y].support_amount;
                     break;
                     case PlayerSupportObject.WindElementMagnification:
-                    moduleManager.playerData.player_wind_element_magnification = moduleManager.playerData.player_critical_magnification *moduleData.Modules[effect_list[i].y].support_amount;
+                    moduleManager.playerData.player_wind_element_magnification = moduleManager.playerData.player_wind_element_magnification *moduleData.Modules[effect_list[i].y].support_amount;
                     break;
                     default:
                     Debug.Log("未知のModuleSupportObjectです");
@@ -314,18 +311,21 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             if(module.fire_element_vote == maxValue)
             {
                 module.module_element = ElementType.Fire;
-                int nextmaxValue = votes.Max();
+                votes.Sort();
+                int nextmaxValue = votes[1];
                 module.element_vote = maxValue - nextmaxValue;
             }else if(module.water_element_vote == maxValue)
             {
                 module.module_element = ElementType.Water;
-                int nextmaxValue = votes.Max();
+                votes.Sort();
+                int nextmaxValue = votes[1];
                 module.element_vote = maxValue - nextmaxValue;
             }
             else
             {
                 module.module_element = ElementType.Wind;
-                int nextmaxValue = votes.Max();
+                votes.Sort();
+                int nextmaxValue = votes[1];
                 module.element_vote = maxValue - nextmaxValue;
             }
             break;

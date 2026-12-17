@@ -111,6 +111,7 @@ public class ModuleManager : MonoBehaviour
                 new_module.module_effect_amount = moduleData.Modules[module_id].attack_power;
                 new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
                 new_module.module_element = moduleData.Modules[module_id].element;
+                new_module.element_vote = 1;
                 break;
 
                 case ModuleType.Heal:
@@ -143,13 +144,36 @@ public class ModuleManager : MonoBehaviour
     }
     public void AttackFromModule(int module_effect_amount, ElementType module_element, int element_vote)
     {
-        attack.AttackToEnemy(module_effect_amount,
+        switch(module_element)
+        {
+            case ElementType.Fire:
+            attack.AttackToEnemy(module_effect_amount,
+            enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
+            element_vote, 
+            enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
+            playerData.player_critical_rate,
+            playerData.player_critical_magnification,
+            playerData.player_fire_element_magnification);
+            break;
+            case ElementType.Water:
+            attack.AttackToEnemy(module_effect_amount,
         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
         element_vote, 
         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
         playerData.player_critical_rate,
         playerData.player_critical_magnification,
-        playerData.player_fire_element_magnification);
+        playerData.player_water_element_magnification);
+            break;
+            case ElementType.Wind:
+            attack.AttackToEnemy(module_effect_amount,
+        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
+        element_vote, 
+        enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
+        playerData.player_critical_rate,
+        playerData.player_critical_magnification,
+        playerData.player_wind_element_magnification);
+            break;
+        }
     }
     public void HealFromModule(int module_effect_amount)
     {
@@ -171,8 +195,9 @@ public class ModuleManager : MonoBehaviour
     {
         for(int i = 0; i < effected_module_positions.Count; i++)
         {
-            int effected_module_unique_id =
+            int effected_module_position =
             enclosureManager.enclosure_grid_list.FindIndex(v => v.position == effected_module_positions[i]);
+            int effected_module_unique_id = enclosureManager.enclosure_grid_list[effected_module_position].occupy_module_id[0].x;
             set_module_effect?.Invoke(effected_module_unique_id, module_unique_id, module_id);
         }
     }
