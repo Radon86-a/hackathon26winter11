@@ -141,11 +141,11 @@ public class ModuleManager : MonoBehaviour
         }
         
     }
-    public void AttackFromModule(int module_effect_amount, ElementType module_element)
+    public void AttackFromModule(int module_effect_amount, ElementType module_element, int element_vote)
     {
         attack.AttackToEnemy(module_effect_amount,
         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
-        1, //仮に１にするが本番の実装ではmodule.element_vote,
+        element_vote, 
         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
         playerData.player_critical_rate,
         playerData.player_critical_magnification,

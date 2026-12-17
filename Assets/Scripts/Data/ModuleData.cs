@@ -30,7 +30,8 @@ public enum PlayerSupportObject
 public enum ModuleSupportObject
 {
     EffectAmount,
-    Cooltime
+    Cooltime,
+    AddElement
 }
 
 [CreateAssetMenu(fileName = "ModuleData", menuName = "Scriptable Objects/ModuleData")]

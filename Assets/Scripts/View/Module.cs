@@ -63,7 +63,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                 switch(module.module_type)
                 {
                     case ModuleType.Attack:
-                    moduleManager.AttackFromModule(module.module_effect_amount, module.module_element);
+                    moduleManager.AttackFromModule(module.module_effect_amount, module.module_element, module.element_vote);
                     break;
 
                     case ModuleType.Heal:
@@ -245,6 +245,23 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                     float effect_amount_f = module.module_effect_amount *moduleData.Modules[effect_list[i].y].support_amount;
                     module.module_effect_amount = (int)effect_amount_f;
                     break;
+                    case ModuleSupportObject.AddElement:
+                    switch(moduleData.Modules[effect_list[i].y].vote_element)
+                        {
+                            case ElementType.Fire:
+                            module.fire_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
+                            break;
+                            case ElementType.Water:
+                            module.water_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
+                            break;
+                            case ElementType.Wind:
+                            module.wind_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
+                            break;
+                            default:
+                            Debug.Log("投票できない属性です");
+                            break;
+                        }
+                    break;
                     default:
                     Debug.Log("未知のModuleSupportObjectです");
                     break;
@@ -284,6 +301,50 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             {
                 return;
             }
+        }
+        //属性投票システムの計算
+        List<int> votes = new List<int> {module.fire_element_vote, module.water_element_vote, module.wind_element_vote};
+        int maxValue = votes.Max();
+        List<int> allMaxValues = votes.Where(x => x == maxValue).ToList();
+        switch(allMaxValues.Count)
+        {
+            case 1:
+            if(module.fire_element_vote == maxValue)
+            {
+                module.module_element = ElementType.Fire;
+                int nextmaxValue = votes.Max();
+                module.element_vote = maxValue - nextmaxValue;
+            }else if(module.water_element_vote == maxValue)
+            {
+                module.module_element = ElementType.Water;
+                int nextmaxValue = votes.Max();
+                module.element_vote = maxValue - nextmaxValue;
+            }
+            else
+            {
+                module.module_element = ElementType.Wind;
+                int nextmaxValue = votes.Max();
+                module.element_vote = maxValue - nextmaxValue;
+            }
+            break;
+            case 2:
+            module.element_vote = maxValue * 2;
+            module.module_element = ElementType.Null;
+            break;
+            case 3:
+            if(maxValue == 0)
+            {
+                module.element_vote = 1;
+                module.module_element = ElementType.Null;
+            }else
+            {
+                module.element_vote = maxValue * 3;
+                module.module_element = ElementType.Null;
+            }
+            break;
+            default:
+            Debug.Log("異常な数の属性です");
+            break;
         }
     }
 }
