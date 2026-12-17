@@ -41,8 +41,23 @@ public class ModuleManager : MonoBehaviour
     {
         if(is_first)
         {
-            int rnd_module_id = random.Next(moduleData.Modules.Count());
+            List<int> attackIndices = new List<int>();
+
+        for (int i = 0; i < moduleData.Modules.Count(); i++) // 配列なら .Length に変更
+        {
+            if (moduleData.Modules[i].moduleType == ModuleType.Attack)
+            {
+                attackIndices.Add(i);
+            }
+        }
+
+        // 念のため0件のときのエラー防止
+        if (attackIndices.Count > 0)
+        {
+            int rndIndex = UnityEngine.Random.Range(0, attackIndices.Count);
+            int rnd_module_id = attackIndices[rndIndex];
             GenerateModule(rnd_module_id);
+        }
         }
         else
         {
@@ -53,8 +68,6 @@ public class ModuleManager : MonoBehaviour
                 GenerateModule(rnd_module_id);
             }
         }
-        
-        
     }
     public void GenerateModule(int module_id)
     {
