@@ -69,17 +69,17 @@ public class EnemyManager : MonoBehaviour
             {
             case 1:
             position.x = 200;
-            position.y = 100;
+            position.y = 150;
             GenerateMonoEnemy(position, random_enemy_id, i, stage_num);
             break;
             case 2:
             position.x = 150 + 100 * i;
-            position.y = 100;
+            position.y = 150;
             GenerateMonoEnemy(position, random_enemy_id, i, stage_num);
             break;
             case 3:
             position.x = 100 + 100 * i;
-            position.y = 100;
+            position.y = 150;
             GenerateMonoEnemy(position, random_enemy_id, i, stage_num);
             break;
             default:
