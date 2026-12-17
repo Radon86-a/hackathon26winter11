@@ -108,7 +108,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         is_success_to_put_grid = is_success;
         if(is_success)
         {
-            rectTransform.anchoredPosition = new Vector2(position.x * 30f + 200f, position.y * 30f- 50f);
+            rectTransform.anchoredPosition = new Vector2(position.x * 40f + 200f, position.y * 40f- 50f);
             is_putting = true;
             puting_position = position;
             moduleManager.setting_modules ++;
