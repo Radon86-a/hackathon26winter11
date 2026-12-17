@@ -200,6 +200,7 @@ public class ModuleManager : MonoBehaviour
         {
             playerData.player_current_hp = playerData.player_max_hp;
         }
+        gameManager.playerManager.hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
     }
     public void DeleteAllModule()
     {
