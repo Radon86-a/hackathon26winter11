@@ -156,6 +156,7 @@ MonoBehaviour:
   hate_enemy: 0
   boss_id: 0
   hPBerManager: {fileID: 280753371}
+  damageTextManager: {fileID: 1074326932}
   canvas: {fileID: 1871190476}
   enemies_number: 
 --- !u!4 &7434386
