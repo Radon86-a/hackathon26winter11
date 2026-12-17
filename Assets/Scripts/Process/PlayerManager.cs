@@ -11,11 +11,15 @@ public class PlayerManager : MonoBehaviour
     public GameObject hp_ber;
     public HPBer hp_ber_class;
     public event Action player_killed;
+    public bool is_game;
     void Update()
     {
-        if(playerData.player_current_hp <= 0)
+        if(is_game)
         {
-            PlayerKilled();
+            if(playerData.player_current_hp <= 0)
+            {
+                PlayerKilled();
+            }
         }
     }
     public void Initialize(Attack get_attack)
@@ -24,6 +28,10 @@ public class PlayerManager : MonoBehaviour
         RectTransform rectTransform = GetComponent<RectTransform>();
         generate_position.x = rectTransform.position.x;
         generate_position.y = rectTransform.position.y- 80f;
+        if(!(hp_ber_class == null))
+        {
+            hp_ber_class.DeleteThisHpBer();
+        }
         hp_ber = hPBerManager.GenerateHPBer(generate_position);
         hp_ber_class = hp_ber.GetComponent<HPBer>();
         ChangeEnclosure(0);
@@ -31,6 +39,7 @@ public class PlayerManager : MonoBehaviour
         hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
         attack = get_attack;
         attack.attacked_to_player += PlayerDamaged;
+        is_game = true;
     }
     public void PlayerDamaged(AttackPackage attackPackage)
     {
@@ -89,6 +98,7 @@ public class PlayerManager : MonoBehaviour
     public void PlayerKilled()
     {
         //プレイヤーがやられたときの処理を書く
+        is_game = false;
         attack.attacked_to_player -= PlayerDamaged;
         player_killed?.Invoke();
     }

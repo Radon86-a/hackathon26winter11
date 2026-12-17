@@ -16,7 +16,7 @@ public class UIManager : MonoBehaviour
             progress_ber.value = Mathf.Clamp(10, 0f, 10);
         }else
         {
-            float amount = (stage_num % 10) * (1.08f - 0.01f * (stage_num % 10f));
+            float amount = (stage_num % 10) * (1.06f - stage_num * 0.01f) + 0.15f;
             progress_ber.value = Mathf.Clamp(amount , 0f, 10f);
         };
     }
