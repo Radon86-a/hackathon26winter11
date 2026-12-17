@@ -73,7 +73,10 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                     //ここにバリアの処理を書く
                     break;
 
-                    case ModuleType.Support:
+                    case ModuleType.ModuleSupport:
+                    break;
+
+                    case ModuleType.PlayerSupport:
                     break;
 
                     default:
@@ -118,7 +121,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             moduleManager.setting_modules ++;
         }
         moduleManager.EffectModule();
-        if(module.module_type == ModuleType.Support)
+        if(module.module_type == ModuleType.ModuleSupport || module.module_type == ModuleType.PlayerSupport)
         {
             TrySetEffect();
         }
@@ -189,7 +192,11 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             new_module.module_cooltime = moduleData.Modules[module.module_id].cooltime;
             break;
 
-            case ModuleType.Support:
+            case ModuleType.ModuleSupport:
+            new_module.module_support_amount = moduleData.Modules[module.module_id].support_amount;
+            break;
+
+            case ModuleType.PlayerSupport:
             new_module.module_support_amount = moduleData.Modules[module.module_id].support_amount;
             break;
 

@@ -110,7 +110,11 @@ public class ModuleManager : MonoBehaviour
                 new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
                 break;
 
-                case ModuleType.Support:
+                case ModuleType.ModuleSupport:
+                new_module.module_support_amount = moduleData.Modules[module_id].support_amount;
+                break;
+
+                case ModuleType.PlayerSupport:
                 new_module.module_support_amount = moduleData.Modules[module_id].support_amount;
                 break;
 
