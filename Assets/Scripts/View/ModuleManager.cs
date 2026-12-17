@@ -14,6 +14,7 @@ public class ModuleManager : MonoBehaviour
     public event Action<bool, GameManager> delete_module;
     public event Action reset_module_effect_list;
     public event Action<int, int, int> set_module_effect;
+    public event Action try_set_effect;
     [SerializeField] private Transform canvas;
     public EnclosureManager enclosureManager;
     private int module_original_id;
@@ -100,18 +101,19 @@ public class ModuleManager : MonoBehaviour
                 delete_module += module.DeleteThisModule;
                 reset_module_effect_list += module.ResetEffectList;
                 set_module_effect += module.SetEffect;
+                try_set_effect += module.TrySetEffect;
                 gameManager.start_battle += module.StartBattle;
                 gameManager.end_battle += module.EndBattle;
                 PlayerModule new_module = new PlayerModule();
                 new_module.module_id = module_id;
                 new_module.module_type = moduleData.Modules[module_id].moduleType;
+                new_module.element_vote = 1;
                 switch(new_module.module_type)
                 {
                 case ModuleType.Attack:
                 new_module.module_effect_amount = moduleData.Modules[module_id].attack_power;
                 new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
                 new_module.module_element = moduleData.Modules[module_id].element;
-                new_module.element_vote = 1;
                 break;
 
                 case ModuleType.Heal:
@@ -173,6 +175,15 @@ public class ModuleManager : MonoBehaviour
         playerData.player_critical_magnification,
         playerData.player_wind_element_magnification);
             break;
+            case ElementType.Null:
+            attack.AttackToEnemy(module_effect_amount,
+            enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_attack,
+            element_vote, 
+            enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
+            playerData.player_critical_rate,
+            playerData.player_critical_magnification,
+            1);
+            break;
         }
     }
     public void HealFromModule(int module_effect_amount)
@@ -190,15 +201,27 @@ public class ModuleManager : MonoBehaviour
     public void EffectModule()
     {
         reset_module_effect_list?.Invoke();
+        try_set_effect?.Invoke();
     }
     public void SetEffect(List<Vector2Int> effected_module_positions, int module_unique_id, int module_id)
     {
         for(int i = 0; i < effected_module_positions.Count; i++)
         {
-            int effected_module_position =
-            enclosureManager.enclosure_grid_list.FindIndex(v => v.position == effected_module_positions[i]);
-            int effected_module_unique_id = enclosureManager.enclosure_grid_list[effected_module_position].occupy_module_id[0].x;
-            set_module_effect?.Invoke(effected_module_unique_id, module_unique_id, module_id);
+            // 1. 該当するマスのインデックスを探す
+        int gridIndex = enclosureManager.enclosure_grid_list.FindIndex(v => v.position == effected_module_positions[i]);
+
+        // 2. 筐体外（見つからない = -1）ならスキップ
+        if (gridIndex < 0) continue;
+
+        var targetGrid = enclosureManager.enclosure_grid_list[gridIndex];
+
+        // 3. そのマスにモジュールが置かれていなければスキップ
+        if (targetGrid.occupy_module_id == null || targetGrid.occupy_module_id.Count == 0) continue;
+
+            // 4. そのマスに置かれているモジュールのユニークID（x）を取り出してイベントを発火
+        int effected_module_unique_id = (int)targetGrid.occupy_module_id[0].x;
+        Debug.Log($"[SetEffect] 対象マス={effected_module_positions[i]} / 対象ID={effected_module_unique_id} / 付与元ID={module_unique_id} (module_id={module_id})");
+        set_module_effect?.Invoke(effected_module_unique_id, module_unique_id, module_id);
         }
     }
 }

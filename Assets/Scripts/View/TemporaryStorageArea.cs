@@ -23,6 +23,7 @@ public class TemporaryStorageArea : MonoBehaviour, IDropHandler
                 module.is_putting = false;
                 moduleManager.setting_modules --;
                 enclosureManager.RemoveModule(module, module.puting_position, module.module_size, module.lotation);
+                moduleManager.EffectModule();
             }
         }
     }

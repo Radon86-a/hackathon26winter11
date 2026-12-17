@@ -94,7 +94,7 @@ MonoBehaviour:
     - {x: -1, y: 1}
     vote_element: 1
     player_support_object: 3
-    module_support_object: 0
+    module_support_object: 2
     element_vote_amount: 1
     description: "\u706B\u3092\u3068\u3082\u3059\u30B3\u30A2"
   - moduleType: 3
@@ -121,7 +121,7 @@ MonoBehaviour:
     - {x: -1, y: 1}
     vote_element: 2
     player_support_object: 3
-    module_support_object: 0
+    module_support_object: 2
     element_vote_amount: 1
     description: "\u6C34\u306E\u529B\u3092\u4E0E\u3048\u308B\u30B3\u30A2"
   - moduleType: 3
@@ -148,6 +148,6 @@ MonoBehaviour:
     - {x: -1, y: 1}
     vote_element: 3
     player_support_object: 3
-    module_support_object: 0
+    module_support_object: 2
     element_vote_amount: 1
     description: "\u98A8\u3092\u304A\u3053\u3059\u30B3\u30A2"
