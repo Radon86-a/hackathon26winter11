@@ -1,5 +1,4 @@
 using System;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +14,7 @@ public class GameManager : MonoBehaviour
     public ModuleManager moduleManager;
     public EnemyManager enemyManager;
     public GameObject battle_start_button;
-    public TextMeshProUGUI stage_number_text;
+    public UIManager uiManager;
     public GameObject result;
     public Attack attack;
     public event Action start_battle;
@@ -44,7 +43,7 @@ public class GameManager : MonoBehaviour
         end_battle += moduleManager.EndBattle;
         enclosureManager.Initialize();
         stage_num = 1; 
-        stage_number_text.text = stage_num.ToString();
+        uiManager.ShowStageNumber(stage_num);
         result.SetActive(false);
         moduleManager.DeleteAllModule();
 
@@ -82,7 +81,7 @@ public class GameManager : MonoBehaviour
             }
             enemyManager.GenerateEnemy(stage_num);
         }
-        stage_number_text.text = stage_num.ToString();
+        uiManager.ShowStageNumber(stage_num);
         end_battle?.Invoke();
         //戦闘が終わったときの処理を書く(例：次の敵を抽選する、モジュールを抽選する)
         moduleManager.GenerateRandomModule(false);
