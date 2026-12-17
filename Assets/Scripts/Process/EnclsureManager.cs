@@ -49,15 +49,19 @@ using UnityEngine.UIElements;
     public void ChangeEnclosure(int enclosure_id)
     {
         DeleteAllEnclosureGrid();
-        playerData.player_max_hp = enclosureData.Enclosures[enclosure_id].enclosure_hp;
-        playerData.player_critical_rate = enclosureData.Enclosures[enclosure_id].enclosure_critical_rate;
-        playerData.player_critical_magnification = enclosureData.Enclosures[enclosure_id].enclosure_critical_magnification;
-        playerData.player_element = enclosureData.Enclosures[enclosure_id].enclosure_element;
-        playerData.player_water_element_magnification = enclosureData.Enclosures[enclosure_id].enclosure_water_element_magnification;
-        playerData.player_fire_element_magnification = enclosureData.Enclosures[enclosure_id].enclosure_fire_element_magnification;
-        playerData.player_wind_element_magnification = enclosureData.Enclosures[enclosure_id].enclosure_wind_element_magnification;
-        playerData.player_module_cooltime_reduction = enclosureData.Enclosures[enclosure_id].enclosure_cooltime_reduction;
+        ResetEnclosureStatus();
         GenerateEnclosure(enclosureData.Enclosures[enclosure_id].positions);
+    }
+    public void ResetEnclosureStatus()
+    {
+        playerData.player_max_hp = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_hp;
+        playerData.player_critical_rate = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_critical_rate;
+        playerData.player_critical_magnification = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_critical_magnification;
+        playerData.player_element = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element;
+        playerData.player_water_element_magnification = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_water_element_magnification;
+        playerData.player_fire_element_magnification = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_fire_element_magnification;
+        playerData.player_wind_element_magnification = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_wind_element_magnification;
+        playerData.player_module_cooltime_reduction = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_cooltime_reduction;
     }
     public void DroppedModule(Module module, Vector2 dropped_position)
     {

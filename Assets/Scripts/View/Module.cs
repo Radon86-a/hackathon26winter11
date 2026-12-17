@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using Unity.VisualScripting;
 using System.Linq;
+using System.Data.Common;
 
 public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -24,7 +25,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     public PlayerModule module;
     public ModuleData moduleData;
     public bool is_battling;
-    public List<Vector2> effect_list;
+    public List<Vector2Int> effect_list;
     private void Awake()
     {
         _canvasGroup = GetComponent<CanvasGroup>();
@@ -170,7 +171,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void ResetEffectList()
     {
-        effect_list = new List<Vector2>();
+        effect_list = new List<Vector2Int>();
         PlayerModule new_module = new PlayerModule();
         new_module.module_id = module.module_id;
         new_module.module_type = moduleData.Modules[module.module_id].moduleType;
@@ -220,18 +221,70 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     {
         if(effected_module_unique_id == this_module_original_id)
         {
-            Vector2 effect_module = new Vector2(module_unique_id, module_id);
+            Vector2Int effect_module = new Vector2Int(module_unique_id, module_id);
             if(!effect_list.Contains(effect_module))
             {
                 effect_list.Add(effect_module);
             }
+            moduleManager.enclosureManager.ResetEnclosureStatus();
             CalculateEffect();
         }
     }
     public void CalculateEffect()
     {
         for(int i = 0; i < effect_list.Count; i++)
-        {}
+        {
+            if(moduleData.Modules[effect_list[i].y].moduleType == ModuleType.ModuleSupport)
+            {
+                switch(moduleData.Modules[effect_list[i].y].module_support_object)
+                {
+                    case ModuleSupportObject.Cooltime:
+                    module.module_cooltime = module.module_cooltime *moduleData.Modules[effect_list[i].y].support_amount;
+                    break;
+                    case ModuleSupportObject.EffectAmount:
+                    float effect_amount_f = module.module_effect_amount *moduleData.Modules[effect_list[i].y].support_amount;
+                    module.module_effect_amount = (int)effect_amount_f;
+                    break;
+                    default:
+                    Debug.Log("未知のModuleSupportObjectです");
+                    break;
+                }
+            }
+            else if(moduleData.Modules[effect_list[i].y].moduleType == ModuleType.PlayerSupport)
+            {switch(moduleData.Modules[effect_list[i].y].player_support_object)
+                {
+                    case PlayerSupportObject.HP:
+                    float player_max_hp_f = moduleManager.playerData.player_max_hp *moduleData.Modules[effect_list[i].y].support_amount;
+                    moduleManager.playerData.player_max_hp = (int)player_max_hp_f;
+                    break;
+                    case PlayerSupportObject.CriticalRate:
+                    float player_critical_rate_f = moduleManager.playerData.player_critical_rate *moduleData.Modules[effect_list[i].y].support_amount;
+                    moduleManager.playerData.player_critical_rate = (int)player_critical_rate_f;
+                    break;
+                    case PlayerSupportObject.CriticalMagnification:
+                    moduleManager.playerData.player_critical_magnification = moduleManager.playerData.player_critical_magnification *moduleData.Modules[effect_list[i].y].support_amount;
+                    break;
+                    case PlayerSupportObject.CooltimeReduction:
+                    moduleManager.playerData.player_module_cooltime_reduction = moduleManager.playerData.player_module_cooltime_reduction *moduleData.Modules[effect_list[i].y].support_amount;
+                    break;
+                    case PlayerSupportObject.FireElementMagnification:
+                    moduleManager.playerData.player_fire_element_magnification = moduleManager.playerData.player_fire_element_magnification *moduleData.Modules[effect_list[i].y].support_amount;
+                    break;
+                    case PlayerSupportObject.WaterElementMagnification:
+                    moduleManager.playerData.player_water_element_magnification = moduleManager.playerData.player_water_element_magnification *moduleData.Modules[effect_list[i].y].support_amount;
+                    break;
+                    case PlayerSupportObject.WindElementMagnification:
+                    moduleManager.playerData.player_wind_element_magnification = moduleManager.playerData.player_critical_magnification *moduleData.Modules[effect_list[i].y].support_amount;
+                    break;
+                    default:
+                    Debug.Log("未知のModuleSupportObjectです");
+                    break;
+                }}
+            else
+            {
+                return;
+            }
+        }
     }
 }
 
