@@ -35,7 +35,7 @@ using UnityEngine.UIElements;
             {
                 enclosure_grid new_enclosure_grid = new enclosure_grid();
                 new_enclosure_grid.position = enclosure_position[i];
-                new_enclosure_grid.occupy_module_id = new List<int>();
+                new_enclosure_grid.occupy_module_id = new List<Vector2>();
                 enclosure_grid_list.Add(new_enclosure_grid);
                 generate_enclosure_grid?.Invoke(enclosure_position[i]);
             }
@@ -77,9 +77,11 @@ using UnityEngine.UIElements;
             {
                 // 空いているか、あるいは「移動中の自分自身」が占めているマスならOK
                 bool is_empty = enclosure_grid_list[j].occupy_module_id.Count == 0;
+                Vector2 module_ids = new Vector2(module.this_module_original_id, module.module.module_id);
+                enclosure_grid_list[j].occupy_module_id.Add(module_ids);
                 bool is_self = module.is_putting &&
                                enclosure_grid_list[j].occupy_module_id.Count == 1 &&
-                               enclosure_grid_list[j].occupy_module_id.Contains(module.this_module_original_id);
+                               enclosure_grid_list[j].occupy_module_id.Contains(module_ids);
 
                 if (is_empty || is_self)
                 {
@@ -116,7 +118,8 @@ using UnityEngine.UIElements;
             {
                 if(enclosure_grid_list[j].position == add_position)
                 {
-                    enclosure_grid_list[j].occupy_module_id.Add(module.this_module_original_id);
+                    Vector2 module_ids = new Vector2(module.this_module_original_id, module.module.module_id);
+                    enclosure_grid_list[j].occupy_module_id.Add(module_ids);
                 }
             }
         }
@@ -131,9 +134,11 @@ using UnityEngine.UIElements;
             {
                 if(enclosure_grid_list[j].position == delete_position)
                 {
-                    if(enclosure_grid_list[j].occupy_module_id.Contains(module.this_module_original_id))
+                    Vector2 module_ids = new Vector2(module.this_module_original_id, module.module.module_id);
+                    enclosure_grid_list[j].occupy_module_id.Add(module_ids);
+                    if(enclosure_grid_list[j].occupy_module_id.Contains(module_ids))
                     {
-                        enclosure_grid_list[j].occupy_module_id.Remove(module.this_module_original_id);
+                        enclosure_grid_list[j].occupy_module_id.Remove(module_ids);
                     }else
                     {
                         Debug.Log("元の位置の情報がありません");
@@ -147,5 +152,5 @@ using UnityEngine.UIElements;
 [Serializable]public struct enclosure_grid
 {
     public Vector2 position;
-    public List<int> occupy_module_id;
+    public List<Vector2> occupy_module_id;
 }

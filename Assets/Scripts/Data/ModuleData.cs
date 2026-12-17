@@ -38,7 +38,7 @@ public class ModuleData : ScriptableObject
     public int heal_amount;
     public float support_amount;
     public List<Vector2> support_positions; 
-    public string vote_element;
+    public ElementType vote_element;
     public int element_vote_amount;
     [TextArea]
     public string description;

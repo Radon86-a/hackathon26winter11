@@ -3,6 +3,8 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using Unity.VisualScripting;
+using System.Linq;
 
 public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -20,7 +22,9 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     private Canvas _canvas;
     public  ModuleManager moduleManager;
     public PlayerModule module;
+    public ModuleData moduleData;
     public bool is_battling;
+    public List<Vector2> effect_list;
     private void Awake()
     {
         _canvasGroup = GetComponent<CanvasGroup>();
@@ -113,6 +117,11 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             puting_position = position;
             moduleManager.setting_modules ++;
         }
+        moduleManager.EffectModule();
+        if(module.module_type == ModuleType.Support)
+        {
+            TrySetEffect();
+        }
     }
     public void OnDrag(PointerEventData eventData)
     {
@@ -156,12 +165,72 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         }
         
     }
+    public void ResetEffectList()
+    {
+        effect_list = new List<Vector2>();
+        PlayerModule new_module = new PlayerModule();
+        new_module.module_id = module.module_id;
+        new_module.module_type = moduleData.Modules[module.module_id].moduleType;
+        switch(new_module.module_type)
+        {
+            case ModuleType.Attack:
+            new_module.module_effect_amount = moduleData.Modules[module.module_id].attack_power;
+            new_module.module_cooltime = moduleData.Modules[module.module_id].cooltime;
+            new_module.module_element = moduleData.Modules[module.module_id].element;
+            break;
+
+            case ModuleType.Heal:
+            new_module.module_effect_amount = moduleData.Modules[module.module_id].heal_amount;
+            new_module.module_cooltime = moduleData.Modules[module.module_id].cooltime;
+            break;
+
+            case ModuleType.Defense:
+            new_module.module_effect_amount = moduleData.Modules[module.module_id].defense_power;
+            new_module.module_cooltime = moduleData.Modules[module.module_id].cooltime;
+            break;
+
+            case ModuleType.Support:
+            new_module.module_support_amount = moduleData.Modules[module.module_id].support_amount;
+            break;
+
+            default:
+            Debug.Log("未知のmodule_typeです");
+            break;
+        }
+        module = new_module;
+    }
+    public void TrySetEffect()
+    {
+        List<Vector2> effected_module_positions = new List<Vector2>(moduleData.Modules[module.module_id].support_positions);
+        for(int i = 0; i < effected_module_positions.Count; i++)
+        {
+            Vector2 position_in_enclosure = new Vector2(effected_module_positions[i].x, effected_module_positions[i].y);
+            effected_module_positions[i] = position_in_enclosure;
+        }
+        moduleManager.SetEffect(effected_module_positions, this_module_original_id, module.module_id);
+    }
+    public void SetEffect(int effected_module_unique_id, int module_unique_id, int module_id)
+    {
+        if(effected_module_unique_id == this_module_original_id)
+        {
+            Vector2 effect_module = new Vector2(module_unique_id, module_id);
+            if(!effect_list.Contains(effect_module))
+            {
+                effect_list.Add(effect_module);
+            }
+            CalculateEffect();
+        }
+    }
+    public void CalculateEffect()
+    {
+        for(int i = 0; i < effect_list.Count; i++)
+        {}
+    }
 }
 
 [Serializable]public struct PlayerModule
 {
     public int module_id;
-    public int module_original_id;
     public ModuleType module_type;
     public bool is_mono_attack;
     public int module_effect_amount;
