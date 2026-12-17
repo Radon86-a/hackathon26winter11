@@ -53,6 +53,7 @@ public class GameManager : MonoBehaviour
         moduleManager.GenerateRandomModule(true);
         enemyManager.GenerateEnemy(stage_num);
         battle_start_button.SetActive(true);
+        uiManager.ShowPlayerStatus(playerData);
     }
     public void StartBattle()
     {

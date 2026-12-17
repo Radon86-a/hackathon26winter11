@@ -68,7 +68,7 @@ public class ModuleManager : MonoBehaviour
             if (rectTransform != null)
             {
                 mono_module.transform.SetAsLastSibling();
-                rectTransform.anchoredPosition = new Vector2(-200f, -30f);//ここの座標はいい感じにしておく
+                rectTransform.anchoredPosition = new Vector2(-200f, -80f);//ここの座標はいい感じにしておく
                 rectTransform.localScale = Vector3.one;
             }
             if(image != null)
