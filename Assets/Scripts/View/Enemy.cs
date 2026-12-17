@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Enemy : MonoBehaviour
 {
@@ -19,11 +20,25 @@ public class Enemy : MonoBehaviour
     public GameObject hp_ber;
     public HPBer hp_ber_class;
     public bool is_battling;
+    private Image shadow_image;
+    void Awake()
+    {
+        Transform childTransform = transform.Find("Shadow");
+        if (childTransform != null)
+        {
+            shadow_image = childTransform.GetComponent<Image>();
+        }
+        shadow_image.fillAmount = 0f;
+    }
     void Update()
     {
         if(is_battling)
         {
             timer -= Time.deltaTime;
+            if (shadow_image != null)
+            {
+                shadow_image.fillAmount = timer/ enemy_attack_cooltime;
+            }
         if(timer <= 0)
         {
             attack.AttackToPlayer(enemy_attack, enemy_element,
