@@ -10,7 +10,7 @@ using System.Data.Common;
 public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     public List<Vector2Int> module_size;
-    public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
+    public List<Vector2Int> module_past_size;
     public int this_module_original_id;
     public Transform dragLayer;
     [SerializeField] private Image shadow_image;
@@ -33,7 +33,6 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         _canvasGroup = GetComponent<CanvasGroup>();
         _canvas = GetComponentInParent<Canvas>();
         rectTransform = GetComponent<RectTransform>();
-        lotation = 0;
         if (dragLayer == null && _canvas != null)
         {
             dragLayer = _canvas.transform;
@@ -148,32 +147,15 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     private void Rotate()
     {
         // Z軸を基準に回転（時計回りに回す場合はマイナスをつける）
+        module_past_size = new List<Vector2Int>(module_size);
         rectTransform.Rotate(0f, 0f, -rotateAngle);
-        lotation ++;
-        switch(lotation % 4)
+        for (int i = 0; i < module_size.Count; i++)
         {
-            case 0:
-            lotation = 0;
-            break;
-            case 1:
-            for(int i = 0; i < module_size.Count; i++)
-            {
-                module_size[i] = new Vector2Int(module_size[i].y, module_size[i].x * -1);
-            }
-            break;
-            case 2:
-            for(int i = 0; i < module_size.Count; i++)
-            {
-                module_size[i] = new Vector2Int(module_size[i].x * -1, module_size[i].y * -1);
-            }
-            break;
-            case 3:
-            for(int i = 0; i < module_size.Count; i++)
-            {
-                module_size[i] = new Vector2Int(module_size[i].y * -1, module_size[i].x);
-            }
-            break;
+            Vector2Int p = module_size[i];
+            module_size[i] = new Vector2Int(p.y, -p.x);
         }
+        if (!is_putting) return;
+        moduleManager.enclosureManager.RotatedModule(this, puting_position);
     }
     public void DeleteThisModule(bool is_all, GameManager gameManager)
     {
