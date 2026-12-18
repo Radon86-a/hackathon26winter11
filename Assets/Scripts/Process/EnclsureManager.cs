@@ -67,6 +67,7 @@ using UnityEngine.UIElements;
     {
         List<Vector2Int> module_position = new List<Vector2Int>(module.module_size);
         // モジュールが回転しているときにmodule_positionを回転した後の形になるようにする
+        
         for(int i = 0; i < module_position.Count; i++)
         {
             module_position[i] += dropped_position;
@@ -78,23 +79,21 @@ using UnityEngine.UIElements;
             for(int j = 0; j < enclosure_grid_list.Count; j++)
             {
                 if (module_position[i] == enclosure_grid_list[j].position)
-            {
-                // 空いているか、あるいは「移動中の自分自身」が占めているマスならOK
-                bool is_empty = enclosure_grid_list[j].occupy_module_id.Count == 0;
-                Vector2Int module_ids = new Vector2Int(module.this_module_original_id, module.module.module_id);
-                bool is_self = module.is_putting &&
-                               enclosure_grid_list[j].occupy_module_id.Count == 1 &&
-                               enclosure_grid_list[j].occupy_module_id.Contains(module_ids);
-
-                if (is_empty || is_self)
                 {
-                    is_this_cell_ok = true;
+                    // 空いているか、あるいは「移動中の自分自身」が占めているマスならOK
+                    bool is_empty = enclosure_grid_list[j].occupy_module_id.Count == 0;
+                    Vector2Int module_ids = new Vector2Int(module.this_module_original_id, module.module.module_id);
+                    bool is_self = module.is_putting &&
+                    enclosure_grid_list[j].occupy_module_id.Count == 1 &&
+                    enclosure_grid_list[j].occupy_module_id.Contains(module_ids);
+                    if (is_empty || is_self)
+                    {
+                        is_this_cell_ok = true;
+                    }else
+                    {
+                        Debug.Log("すでにほかのモジュールが存在しています");
+                    }
                 }
-                else
-                {
-                    Debug.Log("すでにほかのモジュールが存在しています");
-                }
-            }
             } 
             if (!is_this_cell_ok)
             {

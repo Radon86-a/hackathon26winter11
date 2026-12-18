@@ -7,7 +7,7 @@ using Unity.VisualScripting;
 using System.Linq;
 using System.Data.Common;
 
-public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     public List<Vector2Int> module_size;
     public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
@@ -26,7 +26,8 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     public PlayerModule module;
     public ModuleData moduleData;
     public bool is_battling;
-    public List<Vector2Int> effect_list;
+    private List<Vector2Int> effect_list;
+    [SerializeField] private float rotateAngle = 90f; // 1回のダブルクリックで回転する角度（度数）
     private void Awake()
     {
         _canvasGroup = GetComponent<CanvasGroup>();
@@ -133,6 +134,45 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         if(!is_success_to_put_grid)
         {
             rectTransform.position = original_position;
+        }
+    }
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        // 左クリック、かつクリック回数が2回（ダブルクリック）のとき
+        if (eventData.button == PointerEventData.InputButton.Left && eventData.clickCount == 2)
+        {
+            Rotate();
+        }
+    }
+
+    private void Rotate()
+    {
+        // Z軸を基準に回転（時計回りに回す場合はマイナスをつける）
+        rectTransform.Rotate(0f, 0f, -rotateAngle);
+        lotation ++;
+        switch(lotation % 4)
+        {
+            case 0:
+            lotation = 0;
+            break;
+            case 1:
+            for(int i = 0; i < module_size.Count; i++)
+            {
+                module_size[i] = new Vector2Int(module_size[i].y, module_size[i].x * -1);
+            }
+            break;
+            case 2:
+            for(int i = 0; i < module_size.Count; i++)
+            {
+                module_size[i] = new Vector2Int(module_size[i].x * -1, module_size[i].y * -1);
+            }
+            break;
+            case 3:
+            for(int i = 0; i < module_size.Count; i++)
+            {
+                module_size[i] = new Vector2Int(module_size[i].y * -1, module_size[i].x);
+            }
+            break;
         }
     }
     public void DeleteThisModule(bool is_all, GameManager gameManager)

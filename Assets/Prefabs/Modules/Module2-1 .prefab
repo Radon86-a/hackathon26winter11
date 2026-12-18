@@ -257,6 +257,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Module
   module_size:
   - {x: 0, y: 0}
+  - {x: 0, y: 1}
   lotation: 0
   this_module_original_id: 0
   dragLayer: {fileID: 0}
@@ -281,7 +282,7 @@ MonoBehaviour:
     element_vote: 0
   moduleData: {fileID: 0}
   is_battling: 0
-  effect_list: []
+  rotateAngle: 90
 --- !u!225 &628837241456554020
 CanvasGroup:
   m_ObjectHideFlags: 0
