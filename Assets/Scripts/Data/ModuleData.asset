@@ -186,3 +186,29 @@ MonoBehaviour:
     module_support_object: 2
     element_vote_amount: 1
     description: "\u518D\u751F\u3092\u4FC3\u3059\u30AE\u30A2"
+  - moduleType: 0
+    module_name: "\u5927\u578B\u6B6F\u8ECA"
+    module_image: {fileID: -3578595596092146956, guid: 376a2f6e289635641be7273fd33c2a89, type: 3}
+    module_positions:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 1, y: 0}
+    module_model_id: 9
+    module_tia: 0
+    attack_power: 100
+    cooltime: 1.5
+    element: 0
+    defense_power: 0
+    heal_amount: 5
+    support_amount: 0
+    support_positions:
+    - {x: 1, y: 0}
+    - {x: -1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: -1}
+    vote_element: 3
+    player_support_object: 3
+    module_support_object: 2
+    element_vote_amount: 1
+    description: "\u5927\u578B\u306E\u30AE\u30A2"
