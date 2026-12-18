@@ -13,7 +13,8 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
     public int this_module_original_id;
     public Transform dragLayer;
-    private Image shadow_image;
+    [SerializeField] private Image shadow_image;
+    public Image module_image;
     public bool is_success_to_put_grid;
     public bool is_putting;
     public Vector2Int puting_position;
@@ -31,16 +32,6 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         _canvasGroup = GetComponent<CanvasGroup>();
         _canvas = GetComponentInParent<Canvas>();
         rectTransform = GetComponent<RectTransform>();
-        Transform childTransform = transform.Find("Shadow");
-
-        if (childTransform != null)
-        {
-            shadow_image = childTransform.GetComponent<Image>();
-        }
-        else
-        {
-            Debug.LogError("子オブジェクトの影が見つかりませんでした");
-        }
         lotation = 0;
         if (dragLayer == null && _canvas != null)
         {

@@ -85,7 +85,6 @@ public class ModuleManager : MonoBehaviour
         {
             GameObject mono_module = Instantiate(modules[moduleData.Modules[module_id].module_model_id], canvas);
             RectTransform rectTransform = mono_module.GetComponent<RectTransform>();
-            Image image = mono_module.GetComponent<Image>();
             Module module = mono_module.GetComponent<Module>();
             if (rectTransform != null)
             {
@@ -95,12 +94,9 @@ public class ModuleManager : MonoBehaviour
                 rectTransform.anchoredPosition = new Vector2(-250f + r1, -160f + r2);//ここの座標はいい感じにしておく
                 rectTransform.localScale = Vector3.one;
             }
-            if(image != null)
-            {
-                image.sprite = moduleData.Modules[module_id].module_image;
-            }
             if(module != null)
             {
+                module.module_image.sprite = moduleData.Modules[module_id].module_image;
                 module.moduleManager = this;
                 module.dragLayer = canvas;
                 module.moduleData = moduleData;
