@@ -66,7 +66,6 @@ using UnityEngine.UIElements;
     public void DroppedModule(Module module, Vector2Int dropped_position)
     {
         List<Vector2Int> module_position = new List<Vector2Int>(module.module_size);
-        // モジュールが回転しているときにmodule_positionを回転した後の形になるようにする
         for(int i = 0; i < module_position.Count; i++)
         {
             module_position[i] += dropped_position;
@@ -78,23 +77,21 @@ using UnityEngine.UIElements;
             for(int j = 0; j < enclosure_grid_list.Count; j++)
             {
                 if (module_position[i] == enclosure_grid_list[j].position)
-            {
-                // 空いているか、あるいは「移動中の自分自身」が占めているマスならOK
-                bool is_empty = enclosure_grid_list[j].occupy_module_id.Count == 0;
-                Vector2Int module_ids = new Vector2Int(module.this_module_original_id, module.module.module_id);
-                bool is_self = module.is_putting &&
-                               enclosure_grid_list[j].occupy_module_id.Count == 1 &&
-                               enclosure_grid_list[j].occupy_module_id.Contains(module_ids);
-
-                if (is_empty || is_self)
                 {
-                    is_this_cell_ok = true;
+                    // 空いているか、あるいは「移動中の自分自身」が占めているマスならOK
+                    bool is_empty = enclosure_grid_list[j].occupy_module_id.Count == 0;
+                    Vector2Int module_ids = new Vector2Int(module.this_module_original_id, module.module.module_id);
+                    bool is_self = module.is_putting &&
+                    enclosure_grid_list[j].occupy_module_id.Count == 1 &&
+                    enclosure_grid_list[j].occupy_module_id.Contains(module_ids);
+                    if (is_empty || is_self)
+                    {
+                        is_this_cell_ok = true;
+                    }else
+                    {
+                        Debug.Log("すでにほかのモジュールが存在しています");
+                    }
                 }
-                else
-                {
-                    Debug.Log("すでにほかのモジュールが存在しています");
-                }
-            }
             } 
             if (!is_this_cell_ok)
             {
@@ -105,15 +102,59 @@ using UnityEngine.UIElements;
         {
             if(module.is_putting)
             {
-                RemoveModule(module, module.puting_position, module.module_size, module.lotation);
+                RemoveModule(module, module.puting_position, module.module_size);
             }
-            AddModule(module, dropped_position, module.module_size, module.lotation);
+            AddModule(module, dropped_position, module.module_size);
         }
         module.ModulePlased(can_place, dropped_position);
     }
-    public void AddModule(Module module, Vector2Int puting_position, List<Vector2Int> size, int lotation)
+    public void RotatedModule(Module module, Vector2Int dropped_position)
     {
-        //モジュールの回転を加味した位置に修正するコードを書く
+        List<Vector2Int> module_position = new List<Vector2Int>(module.module_size);
+        for(int i = 0; i < module_position.Count; i++)
+        {
+            module_position[i] += dropped_position;
+        }
+        bool can_place = true;
+        for(int i = 0; i < module_position.Count; i++)
+        {
+            bool is_this_cell_ok = false;
+            for(int j = 0; j < enclosure_grid_list.Count; j++)
+            {
+                if (module_position[i] == enclosure_grid_list[j].position)
+                {
+                    // 空いているか、あるいは「移動中の自分自身」が占めているマスならOK
+                    bool is_empty = enclosure_grid_list[j].occupy_module_id.Count == 0;
+                    Vector2Int module_ids = new Vector2Int(module.this_module_original_id, module.module.module_id);
+                    bool is_self = module.is_putting &&
+                    enclosure_grid_list[j].occupy_module_id.Count == 1 &&
+                    enclosure_grid_list[j].occupy_module_id.Contains(module_ids);
+                    if (is_empty || is_self)
+                    {
+                        is_this_cell_ok = true;
+                    }else
+                    {
+                        Debug.Log("すでにほかのモジュールが存在しています");
+                    }
+                }
+            } 
+            if (!is_this_cell_ok)
+            {
+                can_place = false;
+            }
+        }
+        if(can_place)
+        {
+            if(module.is_putting)
+            {
+                RemoveModule(module, module.puting_position, module.module_past_size);
+            }
+            AddModule(module, dropped_position, module.module_size);
+        }
+        module.ModulePlased(can_place, dropped_position);
+    }
+    public void AddModule(Module module, Vector2Int puting_position, List<Vector2Int> size)
+    {
         for(int i = 0; i < size.Count; i++)
         {
             Vector2Int add_position = puting_position + size[i];
@@ -127,9 +168,8 @@ using UnityEngine.UIElements;
             }
         }
     }
-    public void RemoveModule(Module module, Vector2Int puting_position, List<Vector2Int> size, int lotation)
+    public void RemoveModule(Module module, Vector2Int puting_position, List<Vector2Int> size)
     {
-        //モジュールの回転を加味した位置に修正するコードを書く
         for(int i = 0; i < size.Count; i++)
         {
             Vector2Int delete_position = puting_position + size[i];

@@ -96,13 +96,14 @@ MonoBehaviour:
   lotation: 0
   this_module_original_id: 0
   dragLayer: {fileID: 0}
+  shadow_image: {fileID: 7882212073776244097}
+  module_image: {fileID: 914609619422784362}
   is_success_to_put_grid: 0
   is_putting: 0
   puting_position: {x: 0, y: 0}
   moduleManager: {fileID: 0}
   module:
     module_id: 0
-    module_original_id: 0
     module_type: 0
     is_mono_attack: 0
     module_effect_amount: 0
@@ -114,7 +115,9 @@ MonoBehaviour:
     fire_element_vote: 0
     wind_element_vote: 0
     element_vote: 0
+  moduleData: {fileID: 0}
   is_battling: 0
+  effect_list: []
 --- !u!225 &5501254157425050008
 CanvasGroup:
   m_ObjectHideFlags: 0
