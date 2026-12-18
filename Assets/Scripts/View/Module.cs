@@ -244,6 +244,14 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             CalculateEffect();
         }
     }
+    public void RevertRotation()
+    {
+        if (module_past_size != null && module_past_size.Count > 0)
+        {
+            module_size = new List<Vector2Int>(module_past_size);
+        }
+        rectTransform.Rotate(0f, 0f, rotateAngle); // 時計回りの逆で戻す
+    }
     public void CalculateEffect()
     {
         Debug.Log("影響を計算します");
