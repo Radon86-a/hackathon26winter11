@@ -66,7 +66,7 @@ public class UIManager : MonoBehaviour
     }
     public void ShowPlayerStatus(PlayerData playerData)
     {
-        player_hp_text.text = playerData.player_max_hp.ToString();
+        player_hp_text.text = playerData.player_current_hp.ToString() + " / "+ playerData.player_max_hp.ToString();
         player_critical_rate_text.text = playerData.player_critical_rate.ToString();
         player_critical_magnification_text.text = playerData.player_critical_magnification.ToString();
         player_element_text.text = playerData.player_element.ToString();

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BossData
   m_EditorClassIdentifier: Assembly-CSharp::BossData
   bosses:
-  - enemy_image: {fileID: 0}
+  - enemy_image: {fileID: 21300000, guid: fca2f395853f73b46a8f4fbe08aa0ea5, type: 3}
     enemy_name: "\u30B9\u30E9\u30A4\u30E0\u30AD\u30F3\u30B0"
     enemy_element: 0
     enemy_hp: 300

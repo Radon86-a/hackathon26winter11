@@ -1801,6 +1801,7 @@ MonoBehaviour:
   gameManager: {fileID: 270539786}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
+  playerManager: {fileID: 950152035}
   modules:
   - {fileID: 3036622320088902715, guid: ec994eacaae05674881e89c3b592e33c, type: 3}
   - {fileID: 9058621490683197000, guid: 96c61b1b0a0add64593938d5e93e5fe0, type: 3}
@@ -2540,6 +2541,7 @@ MonoBehaviour:
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   hPBerManager: {fileID: 280753371}
   damageTextManager: {fileID: 1074326932}
+  uiManager: {fileID: 1706554178}
   hp_ber: {fileID: 0}
   hp_ber_class: {fileID: 0}
   is_game: 0
