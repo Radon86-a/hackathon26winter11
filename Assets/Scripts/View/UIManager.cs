@@ -16,7 +16,7 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI player_wind_magnification_text;
     public void ShowStageNumber(int stage_num)
     {
-        stage_number_text.text = stage_num.ToString();
+        stage_number_text.text = "phase:" + stage_num.ToString();
         if (progress_ber == null) return;
         progress_ber.maxValue = Mathf.Max(1f, 10);
         

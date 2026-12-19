@@ -16,8 +16,8 @@ public class EnclosureGridManager : MonoBehaviour
         RectTransform rectTransform = mono_grid.GetComponent<RectTransform>();
         if (rectTransform != null)
         {
-            mono_grid.transform.SetAsFirstSibling();
-            rectTransform.anchoredPosition = new Vector2(position.x * 40f + 200f, position.y * 40f- 50f);
+            mono_grid.transform.SetSiblingIndex(2);
+            rectTransform.anchoredPosition = new Vector2(position.x * 40f + 200f, position.y * 40f- 100f);
             rectTransform.localScale = Vector3.one;
         }
         EnclosureGrid enclosureGrid = mono_grid.GetComponent<EnclosureGrid>();
