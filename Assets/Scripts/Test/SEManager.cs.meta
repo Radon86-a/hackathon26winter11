@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: d1e1de82067b85a46b4ac2d4cceacd2e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - SE: {instanceID: 0}
+  - attackSE: {fileID: 8300000, guid: b2eb59cb953858a46b736e4a7ed6057c, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
