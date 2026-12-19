@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
     public event Action end_battle;
     public int stage_num;
     public int next_boss_id;
+    public int enemy_num;
     [SerializeField] private TMP_InputField inputField;
 
     // ボタンのOnClickやInputFieldのOnEndEditから呼ぶ
@@ -89,7 +90,7 @@ public class GameManager : MonoBehaviour
         Debug.Log("初期筐体を生成させます");
         playerData.player_enclosure_id = 0;
         enclosureManager.ChangeEnclosure(0);
-        moduleManager.GenerateRandomModule(true);
+        moduleManager.GenerateRandomModule(true, 3);
         enemyManager.GenerateEnemy(stage_num);
         battle_start_button.SetActive(true);
         uiManager.ShowPlayerStatus(playerData);
@@ -128,7 +129,7 @@ public class GameManager : MonoBehaviour
         uiManager.ShowStageNumber(stage_num);
         end_battle?.Invoke();
         //戦闘が終わったときの処理を書く(例：次の敵を抽選する、モジュールを抽選する)
-        moduleManager.GenerateRandomModule(false);
+        moduleManager.GenerateRandomModule(false, enemy_num);
         battle_start_button.SetActive(true);
     }
     public void EndGame()

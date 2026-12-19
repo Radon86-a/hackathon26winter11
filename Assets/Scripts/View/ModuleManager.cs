@@ -40,7 +40,7 @@ public class ModuleManager : MonoBehaviour
     {
         is_battle = false;
     }
-    public void GenerateRandomModule(bool is_first)
+    public void GenerateRandomModule(bool is_first , int generate_num)
     {
         if(is_first)
         {
@@ -61,7 +61,7 @@ public class ModuleManager : MonoBehaviour
             int rnd_module_id = attackIndices[rndIndex];
             GenerateModule(rnd_module_id);
         }
-        for(int i = 0; i < 2; i++)
+        for(int i = 0; i < generate_num - 1; i++)
             {
                 int rnd_module_id = random.Next(moduleData.Modules.Count());
                 GenerateModule(rnd_module_id);
@@ -69,8 +69,7 @@ public class ModuleManager : MonoBehaviour
         }
         else
         {
-            int rnd = random.Next(0, 3);//いったん1~3個をランダムに生成するようにする
-            for(int i = 0; i <= rnd; i++)
+            for(int i = 0; i < generate_num; i++)
             {
                 int rnd_module_id = random.Next(moduleData.Modules.Count());
                 GenerateModule(rnd_module_id);

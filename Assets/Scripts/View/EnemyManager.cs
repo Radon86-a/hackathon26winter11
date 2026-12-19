@@ -22,6 +22,7 @@ public class EnemyManager : MonoBehaviour
     private bool is_battling;
     private System.Random random = new System.Random();
     public List<int> enemies_number;
+    public int generated_enemy_num;
     public void Initialize(Attack get_attack)
     {
         attack = get_attack;
@@ -41,6 +42,7 @@ public class EnemyManager : MonoBehaviour
             {
                 //敵が全滅したことによる戦闘終了処理
                 is_battling = false;
+                gameManager.enemy_num = generated_enemy_num;
                 gameManager.EndBattle();
                 return;
             }
@@ -60,6 +62,7 @@ public class EnemyManager : MonoBehaviour
         delete_all_enemy?.Invoke();
         enemies_number = new List<int>();
         int rnd = random.Next(1, 4);//いったん1~3体を一様ランダムに生成するようにする
+        generated_enemy_num = rnd;
         Debug.Log(rnd + "体の敵を生成します");
         for(int i = 0; i < rnd; i++)
         {
