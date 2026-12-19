@@ -2541,6 +2541,7 @@ MonoBehaviour:
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   hPBerManager: {fileID: 280753371}
   damageTextManager: {fileID: 1074326932}
+  uiManager: {fileID: 1706554178}
   hp_ber: {fileID: 0}
   hp_ber_class: {fileID: 0}
   is_game: 0

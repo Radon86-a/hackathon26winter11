@@ -8,6 +8,7 @@ public class PlayerManager : MonoBehaviour
     public PlayerData playerData;
     public HPBerManager hPBerManager;
     public DamageTextManager damageTextManager;
+    public UIManager uiManager;
     public Attack attack;
     public GameObject hp_ber;
     public HPBer hp_ber_class;
@@ -95,6 +96,7 @@ public class PlayerManager : MonoBehaviour
         }
         playerData.player_current_hp -= damage;
         hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
+        uiManager.ShowPlayerStatus(playerData);
         Vector2 generate_position = new Vector2();
         RectTransform rectTransform = GetComponent<RectTransform>();
         generate_position.x = rectTransform.position.x;

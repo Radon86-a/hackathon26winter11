@@ -285,18 +285,23 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             break;
             case PlayerSupportObject.CriticalMagnification:
             moduleManager.playerData.player_critical_magnification = moduleManager.playerData.player_critical_magnification *moduleData.Modules[module.module_id].support_amount;
+            moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
             break;
             case PlayerSupportObject.CooltimeReduction:
             moduleManager.playerData.player_module_cooltime_reduction = moduleManager.playerData.player_module_cooltime_reduction *moduleData.Modules[module.module_id].support_amount;
+            moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
             break;
             case PlayerSupportObject.FireElementMagnification:
             moduleManager.playerData.player_fire_element_magnification = moduleManager.playerData.player_fire_element_magnification *moduleData.Modules[module.module_id].support_amount;
+            moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
             break;
             case PlayerSupportObject.WaterElementMagnification:
             moduleManager.playerData.player_water_element_magnification = moduleManager.playerData.player_water_element_magnification *moduleData.Modules[module.module_id].support_amount;
+            moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
             break;
             case PlayerSupportObject.WindElementMagnification:
             moduleManager.playerData.player_wind_element_magnification = moduleManager.playerData.player_wind_element_magnification *moduleData.Modules[module.module_id].support_amount;
+            moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
             break;
             default:
             Debug.Log("未知のModuleSupportObjectです");
