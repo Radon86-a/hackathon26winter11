@@ -2257,6 +2257,7 @@ GameObject:
   - component: {fileID: 845118158}
   - component: {fileID: 845118160}
   - component: {fileID: 845118159}
+  - component: {fileID: 845118161}
   m_Layer: 5
   m_Name: ResultBackGround
   m_TagString: Untagged
@@ -2323,6 +2324,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 845118157}
   m_CullTransparentMesh: 1
+--- !u!114 &845118161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845118157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3335774986a766149bc85a91899e8e66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  playerData: {fileID: 0}
+  playerManager: {fileID: 0}
+  enclosureData: {fileID: 0}
+  moduleData: {fileID: 0}
+  enclosureManager:
+    enclosure_grid_list: []
+    enclosureData: {fileID: 0}
+    playerData: {fileID: 0}
+    playerManager: {fileID: 0}
+  enclosureGridManager: {fileID: 0}
+  temporaryStorageArea: {fileID: 0}
+  moduleManager: {fileID: 0}
+  enemyManager: {fileID: 0}
+  battle_start_button: {fileID: 0}
+  uiManager: {fileID: 0}
+  result: {fileID: 0}
+  stage_num: 0
+  next_boss_id: 0
 --- !u!1 &912884295
 GameObject:
   m_ObjectHideFlags: 0
@@ -4284,7 +4315,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1839258487}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 845118161}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: BackToTitle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1839258487
 MonoBehaviour:
   m_ObjectHideFlags: 0
