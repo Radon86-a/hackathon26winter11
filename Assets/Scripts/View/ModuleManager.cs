@@ -10,6 +10,7 @@ public class ModuleManager : MonoBehaviour
     public GameManager gameManager;
     public EnclosureData enclosureData;
     public PlayerData playerData;
+    public PlayerManager playerManager;
     public GameObject[] modules;
     public event Action<bool, GameManager> delete_module;
     public event Action reset_module_effect_list;
