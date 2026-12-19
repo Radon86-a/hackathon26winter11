@@ -279,8 +279,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             moduleManager.playerManager.hp_ber_class.UpdateHPBer(moduleManager.playerData.player_current_hp, moduleManager.playerData.player_max_hp);
             break;
             case PlayerSupportObject.CriticalRate:
-            float player_critical_rate_f = moduleManager.playerData.player_critical_rate *moduleData.Modules[module.module_id].support_amount;
-            moduleManager.playerData.player_critical_rate = (int)player_critical_rate_f;
+            moduleManager.playerData.player_critical_rate += (int)moduleData.Modules[module.module_id].support_amount;
             moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
             break;
             case PlayerSupportObject.CriticalMagnification:
