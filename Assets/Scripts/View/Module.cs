@@ -247,7 +247,6 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void SetEffect(int effected_module_unique_id, int module_unique_id, int module_id)
     {
-        Debug.Log("影響をセットします");
         if(effected_module_unique_id == this_module_original_id)
         {
             Vector2Int effect_module = new Vector2Int(module_unique_id, module_id);
@@ -279,8 +278,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             moduleManager.playerManager.hp_ber_class.UpdateHPBer(moduleManager.playerData.player_current_hp, moduleManager.playerData.player_max_hp);
             break;
             case PlayerSupportObject.CriticalRate:
-            float player_critical_rate_f = moduleManager.playerData.player_critical_rate *moduleData.Modules[module.module_id].support_amount;
-            moduleManager.playerData.player_critical_rate = (int)player_critical_rate_f;
+            moduleManager.playerData.player_critical_rate += (int)moduleData.Modules[module.module_id].support_amount;
             moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
             break;
             case PlayerSupportObject.CriticalMagnification:
@@ -310,7 +308,6 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void CalculateEffect()
     {
-        Debug.Log("影響を計算します");
         module.fire_element_vote = 0;
         module.water_element_vote = 0;
         module.wind_element_vote = 0;
@@ -326,7 +323,6 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             module.module_effect_amount = (int)effect_amount_f;
             break;
             case ModuleSupportObject.AddElement:
-            Debug.Log($"[AddElement] 自分のID={this_module_original_id} / 付与属性={moduleData.Modules[effect_list[i].y].vote_element} / 票数={moduleData.Modules[effect_list[i].y].element_vote_amount}");
             switch(moduleData.Modules[effect_list[i].y].vote_element)
             {
                 case ElementType.Fire:

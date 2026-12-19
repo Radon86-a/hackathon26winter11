@@ -60,6 +60,7 @@ public class Enemy : MonoBehaviour
         damageTextManager = Manager3;
         enemyManager.delete_all_enemy += KilledEnemy;
         gameManager.start_battle += StartBattle;
+        gameManager.end_battle += EndBattle;
         attack = get_attack;
         attack.attacked_to_enemy += DamagedThisEnemy;
         Vector2 generate_position = new Vector2();
@@ -76,10 +77,16 @@ public class Enemy : MonoBehaviour
         is_battling = true;
         timer = enemy_attack_cooltime;
     }
+    public void EndBattle()
+    {
+        is_battling = false;
+        shadow_image.fillAmount = 0f;
+    }
     void KilledEnemy()
     {
         enemyManager.delete_all_enemy -= KilledEnemy;
         attack.attacked_to_enemy -= DamagedThisEnemy;
+        gameManager.end_battle -= EndBattle;
         //敵がやられたときの演出などをここで入れる
         hp_ber_class.DeleteThisHpBer();
         enemyManager.enemies_number.Remove(enemy_number);
