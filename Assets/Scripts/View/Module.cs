@@ -309,8 +309,8 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             {switch(moduleData.Modules[effect_list[i].y].player_support_object)
                 {
                     case PlayerSupportObject.HP:
-                    float player_max_hp_f = moduleManager.playerData.player_max_hp *moduleData.Modules[effect_list[i].y].support_amount;
-                    moduleManager.playerData.player_max_hp = (int)player_max_hp_f;
+                    moduleManager.playerData.player_max_hp += (int)moduleData.Modules[effect_list[i].y].support_amount;
+                    moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
                     break;
                     case PlayerSupportObject.CriticalRate:
                     float player_critical_rate_f = moduleManager.playerData.player_critical_rate *moduleData.Modules[effect_list[i].y].support_amount;
