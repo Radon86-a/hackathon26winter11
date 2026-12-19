@@ -66,6 +66,10 @@ public class GameManager : MonoBehaviour
             start_battle?.Invoke();
             battle_start_button.SetActive(false);
             //戦闘が始まった瞬間の処理を書く(例：選ばれなかったモジュールを消す)
+            if(playerData.player_current_hp > playerData.player_max_hp)
+        {
+            playerData.player_current_hp = playerData.player_max_hp;
+        }
         }
     }
     public void EndBattle()
