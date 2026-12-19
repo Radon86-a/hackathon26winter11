@@ -125,7 +125,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         }
         if(module.module_type == ModuleType.PlayerSupport)
         {
-            CalculatePlayerStatus();
+            moduleManager.CalculatePlayerStatus();
         }
         moduleManager.EffectModule();
     }
@@ -269,6 +269,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     }
     public void CalculatePlayerStatus()
     {
+        moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
         if(!is_putting) return;
         switch(moduleData.Modules[module.module_id].player_support_object)
         {
@@ -280,6 +281,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             case PlayerSupportObject.CriticalRate:
             float player_critical_rate_f = moduleManager.playerData.player_critical_rate *moduleData.Modules[module.module_id].support_amount;
             moduleManager.playerData.player_critical_rate = (int)player_critical_rate_f;
+            moduleManager.gameManager.uiManager.ShowPlayerStatus(moduleManager.playerData);
             break;
             case PlayerSupportObject.CriticalMagnification:
             moduleManager.playerData.player_critical_magnification = moduleManager.playerData.player_critical_magnification *moduleData.Modules[module.module_id].support_amount;
@@ -309,46 +311,37 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         module.wind_element_vote = 0;
         for(int i = 0; i < effect_list.Count; i++)
         {
-            if(moduleData.Modules[effect_list[i].y].moduleType == ModuleType.ModuleSupport)
+         switch(moduleData.Modules[effect_list[i].y].module_support_object)
+        {
+            case ModuleSupportObject.Cooltime:
+            module.module_cooltime = module.module_cooltime *moduleData.Modules[effect_list[i].y].support_amount;
+            break;
+            case ModuleSupportObject.EffectAmount:
+            float effect_amount_f = module.module_effect_amount *moduleData.Modules[effect_list[i].y].support_amount;
+            module.module_effect_amount = (int)effect_amount_f;
+            break;
+            case ModuleSupportObject.AddElement:
+            Debug.Log($"[AddElement] 自分のID={this_module_original_id} / 付与属性={moduleData.Modules[effect_list[i].y].vote_element} / 票数={moduleData.Modules[effect_list[i].y].element_vote_amount}");
+            switch(moduleData.Modules[effect_list[i].y].vote_element)
             {
-                switch(moduleData.Modules[effect_list[i].y].module_support_object)
-                {
-                    case ModuleSupportObject.Cooltime:
-                    module.module_cooltime = module.module_cooltime *moduleData.Modules[effect_list[i].y].support_amount;
-                    break;
-                    case ModuleSupportObject.EffectAmount:
-                    float effect_amount_f = module.module_effect_amount *moduleData.Modules[effect_list[i].y].support_amount;
-                    module.module_effect_amount = (int)effect_amount_f;
-                    break;
-                    case ModuleSupportObject.AddElement:
-                    Debug.Log($"[AddElement] 自分のID={this_module_original_id} / 付与属性={moduleData.Modules[effect_list[i].y].vote_element} / 票数={moduleData.Modules[effect_list[i].y].element_vote_amount}");
-                    switch(moduleData.Modules[effect_list[i].y].vote_element)
-                        {
-                            case ElementType.Fire:
-                            module.fire_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
-                            break;
-                            case ElementType.Water:
-                            module.water_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
-                            break;
-                            case ElementType.Wind:
-                            module.wind_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
-                            break;
-                            default:
-                            Debug.Log("投票できない属性です");
-                            break;
-                        }
-                    break;
-                    default:
-                    Debug.Log("未知のModuleSupportObjectです");
-                    break;
-                }
+                case ElementType.Fire:
+                module.fire_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
+                break;
+                case ElementType.Water:
+                module.water_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
+                break;
+                case ElementType.Wind:
+                module.wind_element_vote += moduleData.Modules[effect_list[i].y].element_vote_amount;
+                break;
+                default:
+                Debug.Log("投票できない属性です");
+                break;
             }
-            else if(moduleData.Modules[effect_list[i].y].moduleType == ModuleType.PlayerSupport)
-            {}
-            else
-            {
-                return;
-            }
+            break;
+            default:
+            Debug.Log("未知のModuleSupportObjectです");
+            break;
+        }
         }
         //属性投票システムの計算
         List<int> votes = new List<int> {module.fire_element_vote, module.water_element_vote, module.wind_element_vote};

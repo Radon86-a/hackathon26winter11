@@ -24,6 +24,7 @@ public class TemporaryStorageArea : MonoBehaviour, IDropHandler
                 moduleManager.setting_modules --;
                 enclosureManager.RemoveModule(module, module.puting_position, module.module_size);
                 moduleManager.EffectModule();
+                moduleManager.CalculatePlayerStatus();
             }
         }
     }

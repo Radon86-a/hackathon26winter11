@@ -139,4 +139,16 @@ public class PlayerManager : MonoBehaviour
         playerData.player_module_cooltime_reduction = enclosureData.Enclosures[enclosure_id].enclosure_cooltime_reduction;
         hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
     }
+    public void ResetStatus()
+    { 
+        playerData.player_max_hp = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_hp;
+        playerData.player_critical_rate = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_critical_rate;
+        playerData.player_critical_magnification = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_critical_magnification;
+        playerData.player_element = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element;
+        playerData.player_water_element_magnification = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_water_element_magnification;
+        playerData.player_fire_element_magnification = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_fire_element_magnification;
+        playerData.player_wind_element_magnification = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_wind_element_magnification;
+        playerData.player_module_cooltime_reduction = enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_cooltime_reduction;
+        hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
+    }
 }

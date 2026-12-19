@@ -15,6 +15,7 @@ public class ModuleManager : MonoBehaviour
     public event Action<bool, GameManager> delete_module;
     public event Action reset_module_effect_list;
     public event Action<int, int, int> set_module_effect;
+    public event Action calculate_player_status;
     public event Action try_set_effect;
     [SerializeField] private Transform canvas;
     public EnclosureManager enclosureManager;
@@ -136,6 +137,7 @@ public class ModuleManager : MonoBehaviour
 
                 case ModuleType.PlayerSupport:
                 new_module.module_support_amount = moduleData.Modules[module_id].support_amount;
+                calculate_player_status += module.CalculatePlayerStatus;
                 break;
 
                 default:
@@ -203,6 +205,11 @@ public class ModuleManager : MonoBehaviour
     public void DeleteAllModule()
     {
         delete_module?.Invoke(true, gameManager);
+    }
+    public void CalculatePlayerStatus()
+    {
+        playerManager.ResetStatus();
+        calculate_player_status?.Invoke();
     }
     public void EffectModule()
     {
