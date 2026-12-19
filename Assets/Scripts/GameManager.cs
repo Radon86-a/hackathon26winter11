@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
@@ -99,4 +100,10 @@ public class GameManager : MonoBehaviour
         enclosureManager.DeleteAllEnclosureGrid();
         InitializeGame();
     }
+
+    public void BackToTitle()
+    {
+        SceneManager.LoadScene("TitleScene");
+    }
+
 }
