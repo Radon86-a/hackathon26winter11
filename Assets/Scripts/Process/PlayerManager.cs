@@ -99,7 +99,21 @@ public class PlayerManager : MonoBehaviour
         RectTransform rectTransform = GetComponent<RectTransform>();
         generate_position.x = rectTransform.position.x;
         generate_position.y = rectTransform.position.y;
-        damageTextManager.GenerateDamageText(generate_position, damage, attackPackage.is_critical);
+        if(attackPackage.is_critical)
+        {
+            damageTextManager.GenerateDamageText(generate_position, damage, Color.red);
+        }else
+        {
+            damageTextManager.GenerateDamageText(generate_position, damage, Color.black);
+        }
+    }
+    public void PlayerHealed(int heal_amount)
+    {
+        Vector2 generate_position = new Vector2();
+        RectTransform rectTransform = GetComponent<RectTransform>();
+        generate_position.x = rectTransform.position.x;
+        generate_position.y = rectTransform.position.y;
+        damageTextManager.GenerateDamageText(generate_position, heal_amount, Color.green);
     }
     public void PlayerKilled()
     {

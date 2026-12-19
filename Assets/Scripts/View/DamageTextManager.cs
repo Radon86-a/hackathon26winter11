@@ -6,7 +6,7 @@ public class DamageTextManager : MonoBehaviour
 {
     public GameObject damage;
     [SerializeField] private Transform canvas;
-    public void GenerateDamageText(Vector2 position, int damage_amount, bool is_critical)
+    public void GenerateDamageText(Vector2 position, int damage_amount, Color color)
     {
         float r1 = Random.Range(0f, 100f);
         GameObject mono_damage_text = Instantiate(damage, canvas);
@@ -22,10 +22,7 @@ public class DamageTextManager : MonoBehaviour
         if(damage_text != null)
         {
             damage_text.text = damage_amount.ToString();
-            if(is_critical)
-            {
-                damage_text.color = Color.red;
-            }
+            damage_text.color = color;
         }
     }
 }
