@@ -7,13 +7,14 @@ using Unity.VisualScripting;
 using System.Linq;
 using System.Data.Common;
 
-public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     public List<Vector2Int> module_size;
-    public int lotation;//mod4を取って右=0上=1左=2下=3で分類する
+    public List<Vector2Int> module_past_size;
     public int this_module_original_id;
     public Transform dragLayer;
-    private Image shadow_image;
+    [SerializeField] private Image shadow_image;
+    public Image module_image;
     public bool is_success_to_put_grid;
     public bool is_putting;
     public Vector2Int puting_position;
@@ -25,23 +26,13 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     public PlayerModule module;
     public ModuleData moduleData;
     public bool is_battling;
-    public List<Vector2Int> effect_list;
+    private List<Vector2Int> effect_list;
+    [SerializeField] private float rotateAngle = 90f; // 1回のダブルクリックで回転する角度（度数）
     private void Awake()
     {
         _canvasGroup = GetComponent<CanvasGroup>();
         _canvas = GetComponentInParent<Canvas>();
         rectTransform = GetComponent<RectTransform>();
-        Transform childTransform = transform.Find("Shadow");
-
-        if (childTransform != null)
-        {
-            shadow_image = childTransform.GetComponent<Image>();
-        }
-        else
-        {
-            Debug.LogError("子オブジェクトの影が見つかりませんでした");
-        }
-        lotation = 0;
         if (dragLayer == null && _canvas != null)
         {
             dragLayer = _canvas.transform;
@@ -144,6 +135,28 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             rectTransform.position = original_position;
         }
     }
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        // 左クリック、かつクリック回数が2回（ダブルクリック）のとき
+        if (eventData.button == PointerEventData.InputButton.Left && eventData.clickCount == 2)
+        {
+            Rotate();
+        }
+    }
+
+    private void Rotate()
+    {
+        // Z軸を基準に回転（時計回りに回す場合はマイナスをつける）
+        module_past_size = new List<Vector2Int>(module_size);
+        rectTransform.Rotate(0f, 0f, -rotateAngle);
+        for (int i = 0; i < module_size.Count; i++)
+        {
+            Vector2Int p = module_size[i];
+            module_size[i] = new Vector2Int(p.y, -p.x);
+        }
+        if (!is_putting) return;
+        moduleManager.enclosureManager.RotatedModule(this, puting_position);
+    }
     public void DeleteThisModule(bool is_all, GameManager gameManager)
     {
         if(is_all)
@@ -230,6 +243,14 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             moduleManager.enclosureManager.ResetEnclosureStatus();
             CalculateEffect();
         }
+    }
+    public void RevertRotation()
+    {
+        if (module_past_size != null && module_past_size.Count > 0)
+        {
+            module_size = new List<Vector2Int>(module_past_size);
+        }
+        rectTransform.Rotate(0f, 0f, rotateAngle); // 時計回りの逆で戻す
     }
     public void CalculateEffect()
     {

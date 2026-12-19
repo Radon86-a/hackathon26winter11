@@ -19,6 +19,7 @@ public class Enemy : MonoBehaviour
     public Attack attack;
     public GameObject hp_ber;
     public HPBer hp_ber_class;
+    public DamageTextManager damageTextManager;
     public bool is_battling;
     private Image shadow_image;
     void Awake()
@@ -51,10 +52,12 @@ public class Enemy : MonoBehaviour
         }
         }
     }
-    public void Initialize(EnemyManager Manager, GameManager Manager2, Attack get_attack, HPBerManager hPBerManager)
+    public void Initialize(EnemyManager Manager, GameManager Manager2, Attack get_attack,
+    HPBerManager hPBerManager, DamageTextManager Manager3)
     {
         enemyManager = Manager;
         gameManager = Manager2;
+        damageTextManager = Manager3;
         enemyManager.delete_all_enemy += KilledEnemy;
         gameManager.start_battle += StartBattle;
         attack = get_attack;
@@ -137,6 +140,11 @@ public class Enemy : MonoBehaviour
         {
             enemy_current_hp -= damage;
             hp_ber_class.UpdateHPBer(enemy_current_hp, enemy_max_hp);
+            Vector2 generate_position = new Vector2();
+            RectTransform rectTransform = GetComponent<RectTransform>();
+            generate_position.x = rectTransform.position.x;
+            generate_position.y = rectTransform.position.y;
+            damageTextManager.GenerateDamageText(generate_position, damage, attackPackage.is_critical);
         }
     }
     public void OnClicked()

@@ -59,7 +59,7 @@ public class ModuleManager : MonoBehaviour
             int rnd_module_id = attackIndices[rndIndex];
             GenerateModule(rnd_module_id);
         }
-        for(int i = 0; i <= 2; i++)
+        for(int i = 0; i < 2; i++)
             {
                 int rnd_module_id = random.Next(moduleData.Modules.Count());
                 GenerateModule(rnd_module_id);
@@ -85,20 +85,18 @@ public class ModuleManager : MonoBehaviour
         {
             GameObject mono_module = Instantiate(modules[moduleData.Modules[module_id].module_model_id], canvas);
             RectTransform rectTransform = mono_module.GetComponent<RectTransform>();
-            Image image = mono_module.GetComponent<Image>();
             Module module = mono_module.GetComponent<Module>();
             if (rectTransform != null)
             {
                 mono_module.transform.SetAsLastSibling();
-                rectTransform.anchoredPosition = new Vector2(-200f, -80f);//ここの座標はいい感じにしておく
+                float r1 = (float)random.NextDouble() * 100; 
+                float r2 = (float)random.NextDouble() * 100; 
+                rectTransform.anchoredPosition = new Vector2(-250f + r1, -160f + r2);//ここの座標はいい感じにしておく
                 rectTransform.localScale = Vector3.one;
-            }
-            if(image != null)
-            {
-                image.sprite = moduleData.Modules[module_id].module_image;
             }
             if(module != null)
             {
+                module.module_image.sprite = moduleData.Modules[module_id].module_image;
                 module.moduleManager = this;
                 module.dragLayer = canvas;
                 module.moduleData = moduleData;
@@ -198,6 +196,7 @@ public class ModuleManager : MonoBehaviour
         {
             playerData.player_current_hp = playerData.player_max_hp;
         }
+        gameManager.playerManager.hp_ber_class.UpdateHPBer(playerData.player_current_hp, playerData.player_max_hp);
     }
     public void DeleteAllModule()
     {

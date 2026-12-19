@@ -11,18 +11,20 @@ using System.Dynamic;
     ElementType enclodure_element, ElementType attack_element,
     float critical_rate, float critical_magnification, float element_magnification)
     {
+        AttackPackage attackPackage = new AttackPackage();
+        attackPackage.is_critical = false;
         int attack_power = (module_attack + enclosure_correction) * element_vote_correction;
         if(enclodure_element == attack_element)
         {
             attack_power = attack_power * 2;
         }
-        float rnd = (float)random.NextDouble() * 10;
+        float rnd = (float)random.NextDouble() * 100;
         if(rnd < critical_rate)
         {
             float attack_power_f = attack_power * critical_magnification;
             attack_power = (int)attack_power_f;
+            attackPackage.is_critical = true;
         }
-        AttackPackage attackPackage = new AttackPackage();
         attackPackage.damage = attack_power;
         attackPackage.element = attack_element;
         attackPackage.element_magnification = element_magnification;
@@ -34,11 +36,13 @@ using System.Dynamic;
     {
         AttackPackage attackPackage = new AttackPackage();
         int attack_power = enemy_attack;
-        float rnd = (float)random.NextDouble() * 10;
+        attackPackage.is_critical = false;
+        float rnd = (float)random.NextDouble() * 100;
         if(rnd < critical_rate)
         {
             float attack_power_f = attack_power * critical_magnification;
             attack_power = (int)attack_power_f;
+            attackPackage.is_critical = true;
         }
         attackPackage.damage = attack_power;
         attackPackage.element = enemy_element;
@@ -52,4 +56,5 @@ using System.Dynamic;
     public int damage;
     public ElementType element;
     public float element_magnification;
+    public bool is_critical;
 }

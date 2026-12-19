@@ -156,6 +156,7 @@ MonoBehaviour:
   hate_enemy: 0
   boss_id: 0
   hPBerManager: {fileID: 280753371}
+  damageTextManager: {fileID: 1074326932}
   canvas: {fileID: 1871190476}
   enemies_number: 
 --- !u!4 &7434386
@@ -1727,6 +1728,15 @@ MonoBehaviour:
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   modules:
   - {fileID: 3036622320088902715, guid: ec994eacaae05674881e89c3b592e33c, type: 3}
+  - {fileID: 9058621490683197000, guid: 96c61b1b0a0add64593938d5e93e5fe0, type: 3}
+  - {fileID: 5557347657137325655, guid: f6533d2439966b244b1c65ca6a8837d0, type: 3}
+  - {fileID: 897096384292940135, guid: 0577a1116f78aea42895f933baeb53ea, type: 3}
+  - {fileID: 897096384292940135, guid: 0577a1116f78aea42895f933baeb53ea, type: 3}
+  - {fileID: 897096384292940135, guid: 0577a1116f78aea42895f933baeb53ea, type: 3}
+  - {fileID: 897096384292940135, guid: 0577a1116f78aea42895f933baeb53ea, type: 3}
+  - {fileID: 897096384292940135, guid: 0577a1116f78aea42895f933baeb53ea, type: 3}
+  - {fileID: 897096384292940135, guid: 0577a1116f78aea42895f933baeb53ea, type: 3}
+  - {fileID: 4552265071552151519, guid: 5b22ff900676d5042a494fae0d159233, type: 3}
   canvas: {fileID: 1871190476}
   enclosureManager:
     enclosure_grid_list: []
@@ -2423,6 +2433,7 @@ MonoBehaviour:
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   hPBerManager: {fileID: 280753371}
+  damageTextManager: {fileID: 1074326932}
   hp_ber: {fileID: 0}
   hp_ber_class: {fileID: 0}
   is_game: 0
@@ -2462,6 +2473,52 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1074326931
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1074326933}
+  - component: {fileID: 1074326932}
+  m_Layer: 0
+  m_Name: DamageTextManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1074326932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074326931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a92d402b1d7adbd42a55d511f55083ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageTextManager
+  damage: {fileID: 380990681287944267, guid: 3b8dc65130b14de488a4fa95c3934125, type: 3}
+  canvas: {fileID: 1871190476}
+--- !u!4 &1074326933
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074326931}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 383.8009, y: 202.8208, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1143062660
 GameObject:
   m_ObjectHideFlags: 0
@@ -3944,6 +4001,7 @@ GameObject:
   - component: {fileID: 1837143266}
   - component: {fileID: 1837143265}
   - component: {fileID: 1837143264}
+  - component: {fileID: 1837143267}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -4025,6 +4083,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1837143267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1837143263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1839258484
 GameObject:
   m_ObjectHideFlags: 0
@@ -4573,3 +4675,4 @@ SceneRoots:
   - {fileID: 7434386}
   - {fileID: 280753372}
   - {fileID: 1706554179}
+  - {fileID: 1074326933}
