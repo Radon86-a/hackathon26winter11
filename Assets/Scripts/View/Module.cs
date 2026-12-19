@@ -55,6 +55,17 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                 {
                     case ModuleType.Attack:
                     moduleManager.AttackFromModule(module.module_effect_amount, module.module_element, module.element_vote);
+                    SEManager.Instance?.Attack();
+                    if (SEManager.Instance == null)
+                    {
+                        Debug.LogWarning("SEManager.Instance が null");
+                    }
+                    else
+                    {
+                        Debug.Log("Attack 呼び出し成功");
+                        SEManager.Instance.Attack();
+                    }
+
                     break;
 
                     case ModuleType.Heal:

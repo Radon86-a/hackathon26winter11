@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 
+[RequireComponent(typeof(AudioSource))]
 public class SEManager : MonoBehaviour
 {
     public static SEManager Instance{get;private set;}

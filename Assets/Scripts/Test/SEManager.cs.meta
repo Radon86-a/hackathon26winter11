@@ -4,7 +4,7 @@ MonoImporter:
   externalObjects: {}
   serializedVersion: 2
   defaultReferences:
-  - SE: {instanceID: 0}
+  - SE: {fileID: 8300000, guid: b2eb59cb953858a46b736e4a7ed6057c, type: 3}
   - attackSE: {fileID: 8300000, guid: b2eb59cb953858a46b736e4a7ed6057c, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
