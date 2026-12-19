@@ -69,17 +69,17 @@ public class EnemyManager : MonoBehaviour
             switch(rnd)
             {
             case 1:
-            position.x = 200;
+            position.x = 250;
             position.y = 150;
             GenerateMonoEnemy(position, random_enemy_id, i, stage_num);
             break;
             case 2:
-            position.x = 150 + 100 * i;
+            position.x = 175 + 150 * i;
             position.y = 150;
             GenerateMonoEnemy(position, random_enemy_id, i, stage_num);
             break;
             case 3:
-            position.x = 100 + 100 * i;
+            position.x = 100 + 150 * i;
             position.y = 150;
             GenerateMonoEnemy(position, random_enemy_id, i, stage_num);
             break;
@@ -138,7 +138,7 @@ public class EnemyManager : MonoBehaviour
         {
             boss.transform.SetAsLastSibling();
             Vector2 position = new Vector2();
-            position.x = 200;
+            position.x = 250;
             position.y = 135;
             rectTransform.anchoredPosition = position;
             rectTransform.localScale = Vector3.one;

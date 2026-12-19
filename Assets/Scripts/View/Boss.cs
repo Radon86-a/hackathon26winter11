@@ -123,10 +123,16 @@ public class Boss : MonoBehaviour
         boss_current_hp -= damage;
         hp_ber_class.UpdateHPBer(boss_current_hp, boss_max_hp);
         Vector2 generate_position = new Vector2();
-            RectTransform rectTransform = GetComponent<RectTransform>();
-            generate_position.x = rectTransform.position.x;
-            generate_position.y = rectTransform.position.y;
-            damageTextManager.GenerateDamageText(generate_position, damage, attackPackage.is_critical);
+        RectTransform rectTransform = GetComponent<RectTransform>();
+        generate_position.x = rectTransform.position.x;
+        generate_position.y = rectTransform.position.y;
+        if(attackPackage.is_critical)
+        {
+            damageTextManager.GenerateDamageText(generate_position, damage, Color.red);
+        }else
+        {
+            damageTextManager.GenerateDamageText(generate_position, damage, Color.black);
+        }
     }
     public void OnClicked()
     {
