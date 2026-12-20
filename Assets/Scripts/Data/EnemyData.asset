@@ -15,6 +15,7 @@ MonoBehaviour:
   enemies:
   - enemy_image: {fileID: 21300000, guid: 6033fc63c4d804e48a30f142395763af, type: 3}
     enemy_name: "\u30B9\u30E9\u30A4\u30E0"
+    enemy_boss: 00000000i
     enemy_element: 0
     enemy_hp: 50
     enemy_attack: 10
@@ -24,6 +25,7 @@ MonoBehaviour:
     enemy_critical_magnification: 0
   - enemy_image: {fileID: 21300000, guid: 919c3259f40106a4182fe4f4b9416be7, type: 3}
     enemy_name: "\u706B\u30B9\u30E9\u30A4\u30E0"
+    enemy_boss: 00000000i
     enemy_element: 1
     enemy_hp: 50
     enemy_attack: 15
@@ -33,6 +35,7 @@ MonoBehaviour:
     enemy_critical_magnification: 1.5
   - enemy_image: {fileID: 21300000, guid: 2e5af77abba33294992b03621006c3ae, type: 3}
     enemy_name: "\u6C34\u30B9\u30E9\u30A4\u30E0"
+    enemy_boss: 00000000i
     enemy_element: 2
     enemy_hp: 50
     enemy_attack: 15
@@ -42,10 +45,21 @@ MonoBehaviour:
     enemy_critical_magnification: 1.5
   - enemy_image: {fileID: 21300000, guid: c3dc31ab6b271a94ca8d61e915456886, type: 3}
     enemy_name: "\u98A8\u30B9\u30E9\u30A4\u30E0"
+    enemy_boss: 00000000i
     enemy_element: 0
     enemy_hp: 50
     enemy_attack: 15
     enemy_attack_cooltime: 2
+    enemy_element_magnification: 12
+    enemy_critical_rate: 20
+    enemy_critical_magnification: 1.5
+  - enemy_image: {fileID: 0}
+    enemy_name: "\u30DF\u30A4\u30E9"
+    enemy_boss: 01000000i
+    enemy_element: 0
+    enemy_hp: 100
+    enemy_attack: 15
+    enemy_attack_cooltime: 1
     enemy_element_magnification: 12
     enemy_critical_rate: 20
     enemy_critical_magnification: 1.5
