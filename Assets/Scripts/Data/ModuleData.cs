@@ -6,7 +6,6 @@ public enum ModuleType
 {
     Attack,
     Heal,
-    Defense,
     ModuleSupport,
     PlayerSupport
 }

@@ -72,10 +72,6 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                     moduleManager.HealFromModule(module.module_effect_amount);
                     break;
 
-                    case ModuleType.Defense:
-                    //ここにバリアの処理を書く
-                    break;
-
                     case ModuleType.ModuleSupport:
                     break;
 
@@ -185,21 +181,26 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         if(is_all)
         {
             moduleManager.delete_module -= DeleteThisModule;
+            moduleManager.reset_module_effect_list -= ResetEffectList;
+            moduleManager.set_module_effect -= SetEffect;
+            moduleManager.try_set_effect -= TrySetEffect;
+            moduleManager.gameManager.start_battle -= StartBattle;
+            moduleManager.gameManager.end_battle -= EndBattle;
             gameManager.start_battle -= StartBattle;
             gameManager.end_battle -= EndBattle;
-            moduleManager.try_set_effect -= TrySetEffect;
             Destroy(this.gameObject);
         }
-        else
+        if(!is_putting)
         {
-            if(!is_putting)
-            {
-                moduleManager.delete_module -= DeleteThisModule;
-                gameManager.start_battle -= StartBattle;
-                gameManager.end_battle -= EndBattle;
-                moduleManager.try_set_effect -= TrySetEffect;
-                Destroy(this.gameObject);
-            }
+            moduleManager.delete_module -= DeleteThisModule;
+            moduleManager.reset_module_effect_list -= ResetEffectList;
+            moduleManager.set_module_effect -= SetEffect;
+            moduleManager.try_set_effect -= TrySetEffect;
+            moduleManager.gameManager.start_battle -= StartBattle;
+            moduleManager.gameManager.end_battle -= EndBattle;
+            gameManager.start_battle -= StartBattle;
+            gameManager.end_battle -= EndBattle;
+            Destroy(this.gameObject);
         }
         
     }
@@ -220,11 +221,6 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
 
             case ModuleType.Heal:
             new_module.module_effect_amount = moduleData.Modules[module.module_id].heal_amount;
-            new_module.module_cooltime = moduleData.Modules[module.module_id].cooltime;
-            break;
-
-            case ModuleType.Defense:
-            new_module.module_effect_amount = moduleData.Modules[module.module_id].defense_power;
             new_module.module_cooltime = moduleData.Modules[module.module_id].cooltime;
             break;
 
