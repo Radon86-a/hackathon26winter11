@@ -18,6 +18,7 @@ public class ModuleManager : MonoBehaviour
     public event Action calculate_player_status;
     public event Action try_set_effect;
     [SerializeField] private Transform canvas;
+    [SerializeField] private GameObject tooltipPanel;
     public EnclosureManager enclosureManager;
     private int module_original_id;
     private System.Random random = new System.Random();
@@ -30,6 +31,10 @@ public class ModuleManager : MonoBehaviour
         attack = attackManager;
         module_original_id = 0;
         setting_modules = 0;
+        if (tooltipPanel != null)
+        {
+            tooltipPanel.SetActive(false);
+        }
     }
     public void StartBattle()
     {
@@ -210,6 +215,21 @@ public class ModuleManager : MonoBehaviour
     {
         playerManager.ResetStatus();
         calculate_player_status?.Invoke();
+    }
+    public void ShowModuleStatus(PlayerModule module)
+    {
+        if (tooltipPanel != null)
+        {
+            gameManager.uiManager.SetModuleStatus(module);
+            tooltipPanel.SetActive(true);
+        }
+    }
+    public void HideModuleStatus()
+    {
+        if (tooltipPanel != null)
+        {
+            tooltipPanel.SetActive(false);
+        }
     }
     public void EffectModule()
     {

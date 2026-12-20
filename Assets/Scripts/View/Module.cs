@@ -7,7 +7,7 @@ using Unity.VisualScripting;
 using System.Linq;
 using System.Data.Common;
 
-public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
+public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public List<Vector2Int> module_size;
     public List<Vector2Int> module_past_size;
@@ -157,6 +157,17 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         {
             Rotate();
         }
+    }
+    // カーソルが Image の上に入ったときに自動で呼ばれる
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        moduleManager.ShowModuleStatus(module);
+    }
+
+    // カーソルが Image から離れたときに自動で呼ばれる
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        moduleManager.HideModuleStatus();
     }
 
     private void Rotate()
