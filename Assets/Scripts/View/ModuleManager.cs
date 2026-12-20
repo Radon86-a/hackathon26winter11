@@ -216,10 +216,11 @@ public class ModuleManager : MonoBehaviour
         playerManager.ResetStatus();
         calculate_player_status?.Invoke();
     }
-    public void ShowModuleStatus()
+    public void ShowModuleStatus(PlayerModule module)
     {
         if (tooltipPanel != null)
         {
+            gameManager.uiManager.SetModuleStatus(module);
             tooltipPanel.SetActive(true);
         }
     }

@@ -161,7 +161,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
     // カーソルが Image の上に入ったときに自動で呼ばれる
     public void OnPointerEnter(PointerEventData eventData)
     {
-        moduleManager.ShowModuleStatus();
+        moduleManager.ShowModuleStatus(module);
     }
 
     // カーソルが Image から離れたときに自動で呼ばれる
