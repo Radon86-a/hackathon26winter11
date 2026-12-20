@@ -1270,6 +1270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3335774986a766149bc85a91899e8e66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  gamemode: 0
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   playerManager: {fileID: 950152035}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
@@ -3080,6 +3081,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3335774986a766149bc85a91899e8e66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  gamemode: 0
   playerData: {fileID: 0}
   playerManager: {fileID: 0}
   enclosureData: {fileID: 0}
@@ -4135,7 +4137,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -10, y: -90}
-  m_SizeDelta: {x: 200, y: 30}
+  m_SizeDelta: {x: 210, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1160043068
 MonoBehaviour:
@@ -5564,7 +5566,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1574476475
 RectTransform:
   m_ObjectHideFlags: 0
