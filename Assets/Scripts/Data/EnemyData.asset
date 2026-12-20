@@ -53,3 +53,13 @@ MonoBehaviour:
     enemy_element_magnification: 12
     enemy_critical_rate: 20
     enemy_critical_magnification: 1.5
+  - enemy_image: {fileID: 0}
+    enemy_name: "\u30DF\u30A4\u30E9"
+    enemy_boss: 01000000i
+    enemy_element: 0
+    enemy_hp: 100
+    enemy_attack: 15
+    enemy_attack_cooltime: 1
+    enemy_element_magnification: 12
+    enemy_critical_rate: 20
+    enemy_critical_magnification: 1.5
