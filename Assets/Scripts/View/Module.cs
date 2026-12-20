@@ -184,6 +184,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             moduleManager.reset_module_effect_list -= ResetEffectList;
             moduleManager.set_module_effect -= SetEffect;
             moduleManager.try_set_effect -= TrySetEffect;
+            moduleManager.calculate_player_status -= CalculatePlayerStatus;
             moduleManager.gameManager.start_battle -= StartBattle;
             moduleManager.gameManager.end_battle -= EndBattle;
             gameManager.start_battle -= StartBattle;
@@ -196,6 +197,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
             moduleManager.reset_module_effect_list -= ResetEffectList;
             moduleManager.set_module_effect -= SetEffect;
             moduleManager.try_set_effect -= TrySetEffect;
+            moduleManager.calculate_player_status -= CalculatePlayerStatus;
             moduleManager.gameManager.start_battle -= StartBattle;
             moduleManager.gameManager.end_battle -= EndBattle;
             gameManager.start_battle -= StartBattle;
