@@ -159,6 +159,7 @@ MonoBehaviour:
   damageTextManager: {fileID: 1074326932}
   canvas: {fileID: 1871190476}
   enemies_number: 
+  generated_enemy_num: 0
 --- !u!4 &7434386
 Transform:
   m_ObjectHideFlags: 0
@@ -876,6 +877,7 @@ MonoBehaviour:
   result: {fileID: 845118157}
   stage_num: 0
   next_boss_id: 0
+  enemy_num: 0
   inputField: {fileID: 1046221039}
 --- !u!4 &270539787
 Transform:
@@ -2408,6 +2410,7 @@ MonoBehaviour:
   result: {fileID: 0}
   stage_num: 0
   next_boss_id: 0
+  enemy_num: 0
   inputField: {fileID: 0}
 --- !u!1 &912884295
 GameObject:
@@ -2653,7 +2656,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1046221038
 RectTransform:
   m_ObjectHideFlags: 0
