@@ -69,9 +69,20 @@ public class EnemyManager : MonoBehaviour
         int rnd = random.Next(1, 4);//いったん1~3体を一様ランダムに生成するようにする
         generated_enemy_num = rnd;
         Debug.Log(rnd + "体の敵を生成します");
+
+        List<int> enemyIndices = new List<int>();
+
+        for (int i = 0; i < enemyData.enemies.Count(); i++) // 配列なら .Length に変更
+        {
+            if (enemyData.enemies[i].enemy_boss.Contains(gameManager.next_boss_id))
+            {
+                enemyIndices.Add(i);
+            }
+        }
         for(int i = 0; i < rnd; i++)
         {
-            int random_enemy_id = random.Next(enemyData.enemies.Count());
+            int rndIndex = UnityEngine.Random.Range(0, enemyIndices.Count);
+            int random_enemy_id = enemyIndices[rndIndex];
             Vector2 position = new Vector2();//ここの位置はいい感じに調整する
             enemies_number.Add(i);
             switch(rnd)
