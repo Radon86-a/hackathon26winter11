@@ -81,14 +81,6 @@ public class ItemDataEditor : PropertyDrawer
                     y += lineHeight + spacing;
                     break;
 
-                case ModuleType.Defense:
-                    EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), defProp, new GUIContent("防御力"));
-                    y += lineHeight + spacing;
-
-                    EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), cooltimeProp, new GUIContent("クールタイム[s]"));
-                    y += lineHeight + spacing;
-                    break;
-
                 case ModuleType.Heal:
                     EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), healProp, new GUIContent("回復量"));
                     y += lineHeight + spacing;
@@ -164,8 +156,7 @@ public class ItemDataEditor : PropertyDrawer
                     // 攻撃力、クールタイム、属性 の3行分
                     height += (lineHeight + spacing) * 3;
                     break;
-
-                case ModuleType.Defense:
+                
                 case ModuleType.Heal:
                     // 防御力(or回復量)、クールタイム の2行分
                     height += (lineHeight + spacing) * 2;

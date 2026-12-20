@@ -130,11 +130,6 @@ public class ModuleManager : MonoBehaviour
                 new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
                 break;
 
-                case ModuleType.Defense:
-                new_module.module_effect_amount = moduleData.Modules[module_id].defense_power;
-                new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
-                break;
-
                 case ModuleType.ModuleSupport:
                 new_module.module_support_amount = moduleData.Modules[module_id].support_amount;
                 break;
