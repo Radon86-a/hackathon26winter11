@@ -213,8 +213,10 @@ public class ModuleManager : MonoBehaviour
     }
     public void EffectModule()
     {
+        playerManager.ResetStatus();
         reset_module_effect_list?.Invoke();
         try_set_effect?.Invoke();
+        calculate_player_status?.Invoke();
     }
     public void SetEffect(List<Vector2Int> effected_module_positions, int module_unique_id, int module_id)
     {
