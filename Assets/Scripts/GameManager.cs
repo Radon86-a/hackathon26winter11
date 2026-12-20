@@ -137,6 +137,7 @@ public class GameManager : MonoBehaviour
         Debug.Log($"EndBattle called. stage={stage_num}\n{Environment.StackTrace}");
 
         stage_num ++;
+        if(gamemode == GameMode.Battle)
         if(stage_num % 10 == 0)
         {
             enemyManager.GenerateBoss(next_boss_id, stage_num);
@@ -147,6 +148,7 @@ public class GameManager : MonoBehaviour
             {
                 next_boss_id = enemyManager.LotteryBoss();
             }
+            enemyManager.GenerateEnemy(stage_num);
             
         }
         uiManager.ShowStageNumber(stage_num);
@@ -161,16 +163,61 @@ public class GameManager : MonoBehaviour
                     Vector2 position = new Vector2();
                     for(int i = 0 ; i < 2 ; i ++)
                     {
+                        enemyManager.enemies_number.Add(i);
                         position.x = 175 + 150 * i;
                         position.y = 150;
                         enemyManager.GenerateMonoEnemy(position,0 ,i ,2);
                     }
                 break;
+
+                case 3:
+                    moduleManager.GenerateModule(6);
+                    moduleManager.GenerateModule(9);
+                    for(int i = 0 ; i < 3 ; i ++)
+                    {
+                        enemyManager.enemies_number.Add(i);
+                        position.x = 100 + 150 * i;
+                        position.y = 150;
+                        enemyManager.GenerateMonoEnemy(position,0 ,i ,3);
+                    }
+                break;
+
+                case 4:
+                    moduleManager.GenerateModule(3);
+                    moduleManager.GenerateModule(4);
+                    moduleManager.GenerateModule(5);
+                    for(int i = 0 ; i < 3 ; i ++) 
+                    {
+                        enemyManager.enemies_number.Add(i);
+                        position.x = 100 + 150 * i;
+                        position.y = 150;
+                        enemyManager.GenerateMonoEnemy(position,1+i ,i ,3);
+                    }
+                break;
+
+                case 5:
+                    enemyManager.GenerateEnemy(stage_num);
+                    moduleManager.GenerateRandomModule(false, 3);
+                break;
+
+                case 11:
+                    EndGame();
+                break;
+
+                case 10:
+                    enemyManager.GenerateBoss(0 , 10);
+                    moduleManager.GenerateRandomModule(false, enemy_num);
+                break;
+
+                default:
+                    enemyManager.GenerateEnemy(stage_num);
+                    moduleManager.GenerateRandomModule(false, enemy_num);
+                break;
             }
         }
         else
         {
-            enemyManager.GenerateEnemy(stage_num);
+            
             moduleManager.GenerateRandomModule(false, enemy_num);
             
         }
