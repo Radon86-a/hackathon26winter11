@@ -23,7 +23,7 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI module_element;
     public void ShowStageNumber(int stage_num)
     {
-        stage_number_text.text = "phase:" + stage_num.ToString();
+        stage_number_text.text = stage_num.ToString() + "階層";
         if (progress_ber == null) return;
         progress_ber.maxValue = Mathf.Max(1f, 10);
         
@@ -76,7 +76,21 @@ public class UIManager : MonoBehaviour
         player_hp_text.text = playerData.player_current_hp.ToString() + " / "+ playerData.player_max_hp.ToString();
         player_critical_rate_text.text = playerData.player_critical_rate.ToString();
         player_critical_magnification_text.text = playerData.player_critical_magnification.ToString();
-        player_element_text.text = playerData.player_element.ToString();
+        switch(playerData.player_element)
+                {
+                    case ElementType.Fire:
+                    player_element_text.text = "火属性";
+                    break;
+                    case ElementType.Water:
+                    player_element_text.text = "水属性";
+                    break;
+                    case ElementType.Wind:
+                    player_element_text.text = "草属性";
+                    break;
+                    case ElementType.Null:
+                    player_element_text.text = "無属性";
+                    break;
+                }
         player_cooltime_reduction_text.text = playerData.player_module_cooltime_reduction.ToString();
         player_fire_magnfication_text.text = playerData.player_fire_element_magnification.ToString();
         player_water_magnification_text.text = playerData.player_water_element_magnification.ToString();
