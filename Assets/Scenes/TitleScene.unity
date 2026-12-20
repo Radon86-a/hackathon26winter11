@@ -315,7 +315,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u30DF\u30FC\u30EA\u30C6\u30A3\u30A2"
+  m_text: Militia
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e31e8c883548dce45a3dd9706a929ca3, type: 2}
   m_sharedMaterial: {fileID: 8681650897533928232, guid: e31e8c883548dce45a3dd9706a929ca3, type: 2}
