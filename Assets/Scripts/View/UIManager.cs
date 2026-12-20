@@ -75,4 +75,6 @@ public class UIManager : MonoBehaviour
         player_water_magnification_text.text = playerData.player_water_element_magnification.ToString();
         player_wind_magnification_text.text = playerData.player_wind_element_magnification.ToString();
     }
+    public void SetModuleStatus(PlayerModule playerModule)
+    {}
 }
