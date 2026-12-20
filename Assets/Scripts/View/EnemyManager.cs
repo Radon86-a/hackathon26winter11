@@ -32,11 +32,16 @@ public class EnemyManager : MonoBehaviour
     }
     public void StartBattle()
     {
+        if(enemies_number == null || enemies_number.Count == 0)
+        {
+            Debug.LogWarning("敵がいないため戦闘を開始できません");
+            return;
+        }
         is_battling = true;
     }
     void Update()
     {
-        if(is_battling)
+        if(!is_battling)return;
         {
             if(enemies_number.Count == 0)
             {

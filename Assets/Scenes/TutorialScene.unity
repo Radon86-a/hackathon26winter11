@@ -159,6 +159,7 @@ MonoBehaviour:
   damageTextManager: {fileID: 1074326932}
   canvas: {fileID: 1871190476}
   enemies_number: 
+  generated_enemy_num: 0
 --- !u!4 &7434386
 Transform:
   m_ObjectHideFlags: 0
@@ -845,7 +846,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &270539786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -858,6 +859,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3335774986a766149bc85a91899e8e66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  gamemode: 1
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   playerManager: {fileID: 950152035}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
@@ -876,6 +878,8 @@ MonoBehaviour:
   result: {fileID: 845118157}
   stage_num: 0
   next_boss_id: 0
+  enemy_num: 0
+  inputField: {fileID: 0}
 --- !u!4 &270539787
 Transform:
   m_ObjectHideFlags: 0
@@ -884,7 +888,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 270539785}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 409.33337, y: 230.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1801,6 +1805,7 @@ MonoBehaviour:
   gameManager: {fileID: 270539786}
   enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
+  playerManager: {fileID: 0}
   modules:
   - {fileID: 3036622320088902715, guid: ec994eacaae05674881e89c3b592e33c, type: 3}
   - {fileID: 9058621490683197000, guid: 96c61b1b0a0add64593938d5e93e5fe0, type: 3}
@@ -2336,6 +2341,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3335774986a766149bc85a91899e8e66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  gamemode: 0
   playerData: {fileID: 0}
   playerManager: {fileID: 0}
   enclosureData: {fileID: 0}
@@ -2354,6 +2360,8 @@ MonoBehaviour:
   result: {fileID: 0}
   stage_num: 0
   next_boss_id: 0
+  enemy_num: 0
+  inputField: {fileID: 0}
 --- !u!1 &912884295
 GameObject:
   m_ObjectHideFlags: 0
@@ -2540,6 +2548,7 @@ MonoBehaviour:
   playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
   hPBerManager: {fileID: 280753371}
   damageTextManager: {fileID: 1074326932}
+  uiManager: {fileID: 0}
   hp_ber: {fileID: 0}
   hp_ber_class: {fileID: 0}
   is_game: 0
@@ -3176,68 +3185,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1233512610}
   m_CullTransparentMesh: 1
---- !u!1 &1269162928
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1269162930}
-  - component: {fileID: 1269162929}
-  m_Layer: 0
-  m_Name: TutorialManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1269162929
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1269162928}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c32a6a49b220ef544a522110f9361117, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TutorialManager
-  playerData: {fileID: 11400000, guid: 564e49641c7a6974a89eff2ca30e7cd8, type: 2}
-  playerManager: {fileID: 950152035}
-  enclosureData: {fileID: 11400000, guid: ce00f19ddc3b5d54694ed0988d4bab3c, type: 2}
-  moduleData: {fileID: 11400000, guid: 4797dc3be1ba8c244a9e526fd95d3d60, type: 2}
-  enclosureManager:
-    enclosure_grid_list: []
-    enclosureData: {fileID: 0}
-    playerData: {fileID: 0}
-    playerManager: {fileID: 0}
-  enclosureGridManager: {fileID: 1368227447}
-  temporaryStorageArea: {fileID: 912884299}
-  moduleManager: {fileID: 603795204}
-  enemyManager: {fileID: 7434385}
-  battle_start_button: {fileID: 400404961}
-  uiManager: {fileID: 1706554178}
-  result: {fileID: 845118157}
-  stage_num: 0
-  next_boss_id: 0
---- !u!4 &1269162930
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1269162928}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 528.8319, y: 235.37285, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1337365221
 GameObject:
   m_ObjectHideFlags: 0
@@ -4994,7 +4941,7 @@ SceneRoots:
   - {fileID: 1837143266}
   - {fileID: 1871190476}
   - {fileID: 107454475}
-  - {fileID: 1269162930}
+  - {fileID: 270539787}
   - {fileID: 1368227448}
   - {fileID: 603795205}
   - {fileID: 7434386}
@@ -5002,4 +4949,3 @@ SceneRoots:
   - {fileID: 1706554179}
   - {fileID: 1074326933}
   - {fileID: 1218191844}
-  - {fileID: 270539787}
