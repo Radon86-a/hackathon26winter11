@@ -372,7 +372,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                 int nextmaxValue = votes[1];
                 module.element_vote = maxValue - nextmaxValue;
             }
-            else
+            else if(module.wind_element_vote == maxValue)
             {
                 module.module_element = ElementType.Wind;
                 votes.Sort();
