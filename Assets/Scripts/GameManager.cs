@@ -5,9 +5,17 @@ using UnityEngine.InputSystem;
 using TMPro;
 using System.Linq;
 using Unity.VisualScripting;
+using System.Collections.Generic;
 
+public enum GameMode
+{
+    Battle,
+    Tutorial,
+}
 public class GameManager : MonoBehaviour
 {
+    [Header("Mode")]
+    [SerializeField]private GameMode gamemode = GameMode.Battle;
     public PlayerData playerData;
     public PlayerManager playerManager;
     public EnclosureData enclosureData;
@@ -79,7 +87,9 @@ public class GameManager : MonoBehaviour
         enclosureGridManager.Initialize(enclosureManager);
         temporaryStorageArea.Initialize(enclosureManager);
         moduleManager.Initialize(enclosureManager, attack);
+       
         start_battle += moduleManager.StartBattle;
+       
         end_battle += moduleManager.EndBattle;
         enclosureManager.Initialize();
         stage_num = 1; 
@@ -90,8 +100,19 @@ public class GameManager : MonoBehaviour
         Debug.Log("初期筐体を生成させます");
         playerData.player_enclosure_id = 0;
         enclosureManager.ChangeEnclosure(0);
-        moduleManager.GenerateRandomModule(true, 3);
-        enemyManager.GenerateEnemy(stage_num);
+        if (gamemode == GameMode.Tutorial)
+        {
+            enemyManager.enemies_number = new List<int>{0};
+            moduleManager.GenerateModule(0);
+            moduleManager.GenerateModule(1);
+            moduleManager.GenerateModule(2);
+            enemyManager.GenerateMonoEnemy(new Vector2(250, 150),0 ,0 ,1); 
+        }
+        else
+        {
+            moduleManager.GenerateRandomModule(true, 3);
+            enemyManager.GenerateEnemy(stage_num);
+        }
         battle_start_button.SetActive(true);
         uiManager.ShowPlayerStatus(playerData);
     }
@@ -113,6 +134,8 @@ public class GameManager : MonoBehaviour
     }
     public void EndBattle()
     {
+        Debug.Log($"EndBattle called. stage={stage_num}\n{Environment.StackTrace}");
+
         stage_num ++;
         if(stage_num % 10 == 0)
         {
@@ -124,12 +147,33 @@ public class GameManager : MonoBehaviour
             {
                 next_boss_id = enemyManager.LotteryBoss();
             }
-            enemyManager.GenerateEnemy(stage_num);
+            
         }
         uiManager.ShowStageNumber(stage_num);
         end_battle?.Invoke();
         //戦闘が終わったときの処理を書く(例：次の敵を抽選する、モジュールを抽選する)
-        moduleManager.GenerateRandomModule(false, enemy_num);
+        if(gamemode == GameMode.Tutorial)
+        {
+            switch(stage_num)
+            {
+                case 2:
+                    moduleManager.GenerateModule(7);
+                    Vector2 position = new Vector2();
+                    for(int i = 0 ; i < 2 ; i ++)
+                    {
+                        position.x = 175 + 150 * i;
+                        position.y = 150;
+                        enemyManager.GenerateMonoEnemy(position,0 ,i ,2);
+                    }
+                break;
+            }
+        }
+        else
+        {
+            enemyManager.GenerateEnemy(stage_num);
+            moduleManager.GenerateRandomModule(false, enemy_num);
+            
+        }
         battle_start_button.SetActive(true);
     }
     public void EndGame()
