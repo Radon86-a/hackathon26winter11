@@ -263,8 +263,8 @@ MonoBehaviour:
     module_image: {fileID: -3491081378280999805, guid: a87cd25b586dc7f489a6683e149652b3, type: 3}
     module_positions:
     - {x: 0, y: 0}
-    - {x: 0, y: 0}
-    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
     module_model_id: 2
     module_tia: 0
     attack_power: 30
@@ -288,8 +288,8 @@ MonoBehaviour:
     module_image: {fileID: 6976986185278612377, guid: 046917e1cec41b14c88cdcbe84969637, type: 3}
     module_positions:
     - {x: 0, y: 0}
-    - {x: 0, y: 0}
-    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
     module_model_id: 2
     module_tia: 0
     attack_power: 100
