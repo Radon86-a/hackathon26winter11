@@ -120,6 +120,7 @@ public class ModuleManager : MonoBehaviour
                 switch(new_module.module_type)
                 {
                 case ModuleType.Attack:
+                new_module.is_all_attack = moduleData.Modules[module_id].is_all_attack;
                 new_module.module_effect_amount = moduleData.Modules[module_id].attack_power;
                 new_module.module_cooltime = moduleData.Modules[module_id].cooltime;
                 new_module.module_element = moduleData.Modules[module_id].element;
@@ -149,7 +150,7 @@ public class ModuleManager : MonoBehaviour
         }
         
     }
-    public void AttackFromModule(int module_effect_amount, ElementType module_element, int element_vote)
+    public void AttackFromModule(int module_effect_amount, ElementType module_element, int element_vote, bool is_all_attack)
     {
         switch(module_element)
         {
@@ -160,7 +161,8 @@ public class ModuleManager : MonoBehaviour
             enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
             playerData.player_critical_rate,
             playerData.player_critical_magnification,
-            playerData.player_fire_element_magnification);
+            playerData.player_fire_element_magnification,
+            is_all_attack);
             break;
             case ElementType.Water:
             attack.AttackToEnemy(module_effect_amount,
@@ -169,7 +171,8 @@ public class ModuleManager : MonoBehaviour
         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
         playerData.player_critical_rate,
         playerData.player_critical_magnification,
-        playerData.player_water_element_magnification);
+        playerData.player_water_element_magnification,
+        is_all_attack);
             break;
             case ElementType.Wind:
             attack.AttackToEnemy(module_effect_amount,
@@ -178,7 +181,8 @@ public class ModuleManager : MonoBehaviour
         enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
         playerData.player_critical_rate,
         playerData.player_critical_magnification,
-        playerData.player_wind_element_magnification);
+        playerData.player_wind_element_magnification,
+        is_all_attack);
             break;
             case ElementType.Null:
             attack.AttackToEnemy(module_effect_amount,
@@ -187,7 +191,8 @@ public class ModuleManager : MonoBehaviour
             enclosureData.Enclosures[playerData.player_enclosure_id].enclosure_element, module_element,
             playerData.player_critical_rate,
             playerData.player_critical_magnification,
-            1);
+            1,
+            is_all_attack);
             break;
         }
     }

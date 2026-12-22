@@ -54,7 +54,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                 switch(module.module_type)
                 {
                     case ModuleType.Attack:
-                    moduleManager.AttackFromModule(module.module_effect_amount, module.module_element, module.element_vote);
+                    moduleManager.AttackFromModule(module.module_effect_amount, module.module_element, module.element_vote, module.is_all_attack);
                     SEManager.Instance?.Attack();
                     if (SEManager.Instance == null)
                     {
@@ -404,7 +404,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
 {
     public int module_id;
     public ModuleType module_type;
-    public bool is_mono_attack;
+    public bool is_all_attack;
     public int module_effect_amount;
     public float module_support_amount;
     public float module_cooltime;

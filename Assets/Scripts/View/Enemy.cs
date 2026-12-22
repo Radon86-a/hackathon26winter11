@@ -143,7 +143,7 @@ public class Enemy : MonoBehaviour
             Debug.Log("この敵は未知の属性です");
             break;
         }
-        if(enemyManager.hate_enemy == enemy_number)
+        if(enemyManager.hate_enemy == enemy_number || attackPackage.is_all_attack)
         {
             enemy_current_hp -= damage;
             hp_ber_class.UpdateHPBer(enemy_current_hp, enemy_max_hp);

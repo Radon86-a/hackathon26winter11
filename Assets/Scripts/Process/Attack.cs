@@ -9,7 +9,7 @@ using System.Dynamic;
     public void AttackToEnemy
     (int module_attack, int enclosure_correction, int element_vote_correction,
     ElementType enclodure_element, ElementType attack_element,
-    float critical_rate, float critical_magnification, float element_magnification)
+    float critical_rate, float critical_magnification, float element_magnification, bool is_all_attack)
     {
         AttackPackage attackPackage = new AttackPackage();
         attackPackage.is_critical = false;
@@ -28,6 +28,7 @@ using System.Dynamic;
         attackPackage.damage = attack_power;
         attackPackage.element = attack_element;
         attackPackage.element_magnification = element_magnification;
+        attackPackage.is_all_attack = is_all_attack;
         attacked_to_enemy?.Invoke(attackPackage);
     }
 
@@ -57,4 +58,5 @@ using System.Dynamic;
     public ElementType element;
     public float element_magnification;
     public bool is_critical;
+    public bool is_all_attack;
 }
