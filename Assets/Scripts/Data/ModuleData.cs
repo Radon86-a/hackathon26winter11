@@ -47,10 +47,10 @@ public class ModuleData : ScriptableObject
     public List<Vector2Int> module_positions;
     public int module_model_id; 
     public int module_tia;
+    public bool is_all_attack;
     public int attack_power;
     public float cooltime;
     public ElementType element;
-    public int defense_power; 
     public int heal_amount;
     public float support_amount;
     public List<Vector2Int> support_positions; 
