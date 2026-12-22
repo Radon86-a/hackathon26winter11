@@ -20,10 +20,10 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 0
+    is_all_attack: 0
     attack_power: 8
     cooltime: 0.5
     element: 0
-    defense_power: 0
     heal_amount: 0
     support_amount: 0
     support_positions: []
@@ -39,10 +39,10 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 1
+    is_all_attack: 0
     attack_power: 30
     cooltime: 1.5
     element: 0
-    defense_power: 0
     heal_amount: 0
     support_amount: 0
     support_positions: []
@@ -58,10 +58,10 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 2
+    is_all_attack: 0
     attack_power: 100
     cooltime: 2
     element: 0
-    defense_power: 0
     heal_amount: 0
     support_amount: 0
     support_positions: []
@@ -77,10 +77,10 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 1
+    is_all_attack: 0
     attack_power: 40
     cooltime: 2
     element: 0
-    defense_power: 0
     heal_amount: 0
     support_amount: 0
     support_positions:
@@ -100,10 +100,10 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 1
+    is_all_attack: 0
     attack_power: 40
     cooltime: 2
     element: 0
-    defense_power: 0
     heal_amount: 0
     support_amount: 0
     support_positions:
@@ -123,10 +123,10 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 1
+    is_all_attack: 0
     attack_power: 40
     cooltime: 2
     element: 0
-    defense_power: 0
     heal_amount: 0
     support_amount: 0
     support_positions:
@@ -146,10 +146,10 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 0
+    is_all_attack: 0
     attack_power: 40
     cooltime: 0.5
     element: 0
-    defense_power: 0
     heal_amount: 5
     support_amount: 0
     support_positions:
@@ -170,10 +170,10 @@ MonoBehaviour:
     - {x: 0, y: 1}
     module_model_id: 1
     module_tia: 0
+    is_all_attack: 0
     attack_power: 40
     cooltime: 1
     element: 0
-    defense_power: 0
     heal_amount: 5
     support_amount: 0
     support_positions:
@@ -196,10 +196,10 @@ MonoBehaviour:
     - {x: 1, y: 0}
     module_model_id: 9
     module_tia: 0
+    is_all_attack: 0
     attack_power: 120
     cooltime: 1
     element: 0
-    defense_power: 0
     heal_amount: 5
     support_amount: 0
     support_positions:
@@ -219,10 +219,10 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 0
+    is_all_attack: 0
     attack_power: 100
     cooltime: 1.5
     element: 0
-    defense_power: 0
     heal_amount: 5
     support_amount: 50
     support_positions:
@@ -242,10 +242,10 @@ MonoBehaviour:
     - {x: 0, y: 0}
     module_model_id: 0
     module_tia: 0
+    is_all_attack: 0
     attack_power: 100
     cooltime: 1.5
     element: 0
-    defense_power: 0
     heal_amount: 5
     support_amount: 10
     support_positions:
@@ -267,10 +267,10 @@ MonoBehaviour:
     - {x: 0, y: 2}
     module_model_id: 2
     module_tia: 0
+    is_all_attack: 0
     attack_power: 30
     cooltime: 0.5
     element: 0
-    defense_power: 0
     heal_amount: 5
     support_amount: 10
     support_positions:
@@ -292,10 +292,10 @@ MonoBehaviour:
     - {x: 0, y: 2}
     module_model_id: 2
     module_tia: 0
+    is_all_attack: 0
     attack_power: 100
     cooltime: 1.5
     element: 0
-    defense_power: 0
     heal_amount: 5
     support_amount: 10
     support_positions:
@@ -308,3 +308,26 @@ MonoBehaviour:
     module_support_object: 2
     element_vote_amount: 1
     description: "\u304B\u3089\u304F\u308A\u306E\u529B\u3067\u5927\u304D\u306A\u529B\u3092\u751F\u307F\u51FA\u3059\u5263"
+  - moduleType: 0
+    module_name: "\u4EEE"
+    module_image: {fileID: 0}
+    module_positions:
+    - {x: 0, y: 0}
+    module_model_id: 0
+    module_tia: 0
+    is_all_attack: 1
+    attack_power: 100
+    cooltime: 2
+    element: 0
+    heal_amount: 5
+    support_amount: 10
+    support_positions:
+    - {x: 1, y: 0}
+    - {x: -1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: -1}
+    vote_element: 3
+    player_support_object: 1
+    module_support_object: 2
+    element_vote_amount: 1
+    description: "\u4EEE\u3067\u304A\u3044\u3066\u3044\u307E\u3059"
