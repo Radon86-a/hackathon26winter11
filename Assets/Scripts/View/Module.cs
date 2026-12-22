@@ -39,6 +39,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         }
         is_putting = false;
         shadow_image.fillAmount = 0f;
+        Debug.Log(module.is_all_attack);
     }
     void Update()
     {
@@ -54,6 +55,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
                 switch(module.module_type)
                 {
                     case ModuleType.Attack:
+                    Debug.Log(module.is_all_attack);
                     moduleManager.AttackFromModule(module.module_effect_amount, module.module_element, module.element_vote, module.is_all_attack);
                     SEManager.Instance?.Attack();
                     if (SEManager.Instance == null)
@@ -216,6 +218,7 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         switch(new_module.module_type)
         {
             case ModuleType.Attack:
+            new_module.is_all_attack = moduleData.Modules[module.module_id].is_all_attack;
             new_module.module_effect_amount = moduleData.Modules[module.module_id].attack_power;
             new_module.module_cooltime = moduleData.Modules[module.module_id].cooltime;
             new_module.module_element = moduleData.Modules[module.module_id].element;

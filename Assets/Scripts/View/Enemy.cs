@@ -152,12 +152,12 @@ public class Enemy : MonoBehaviour
             generate_position.x = rectTransform.position.x;
             generate_position.y = rectTransform.position.y;
             if(attackPackage.is_critical)
-        {
-            damageTextManager.GenerateDamageText(generate_position, damage, Color.red);
-        }else
-        {
-            damageTextManager.GenerateDamageText(generate_position, damage, Color.black);
-        }
+            {
+                damageTextManager.GenerateDamageText(generate_position, damage, Color.red);
+            }else
+            {
+                damageTextManager.GenerateDamageText(generate_position, damage, Color.black);
+            }
         }
     }
     public void OnClicked()
