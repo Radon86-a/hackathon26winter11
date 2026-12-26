@@ -27,7 +27,7 @@ public class ItemDataEditor : PropertyDrawer
             var imageProp = property.FindPropertyRelative(nameof(MonoModule.module_image));
             var tiaProp = property.FindPropertyRelative(nameof(MonoModule.module_tia));
             var atkProp = property.FindPropertyRelative(nameof(MonoModule.attack_power));
-            var defProp = property.FindPropertyRelative(nameof(MonoModule.defense_power));
+            var rangeProp = property.FindPropertyRelative(nameof(MonoModule.is_all_attack));
             var healProp = property.FindPropertyRelative(nameof(MonoModule.heal_amount));
             var cooltimeProp = property.FindPropertyRelative(nameof(MonoModule.cooltime));
             var elementProp = property.FindPropertyRelative(nameof(MonoModule.element));
@@ -71,6 +71,9 @@ public class ItemDataEditor : PropertyDrawer
             switch (currentType)
             {
                 case ModuleType.Attack:
+                    EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), rangeProp, new GUIContent("全体攻撃か"));
+                    y += lineHeight + spacing;
+
                     EditorGUI.PropertyField(new Rect(position.x, y, position.width, lineHeight), atkProp, new GUIContent("攻撃力"));
                     y += lineHeight + spacing;
 
@@ -154,7 +157,7 @@ public class ItemDataEditor : PropertyDrawer
             {
                 case ModuleType.Attack:
                     // 攻撃力、クールタイム、属性 の3行分
-                    height += (lineHeight + spacing) * 3;
+                    height += (lineHeight + spacing) * 4;
                     break;
                 
                 case ModuleType.Heal:
