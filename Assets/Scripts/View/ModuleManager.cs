@@ -255,7 +255,6 @@ public class ModuleManager : MonoBehaviour
 
             // 4. そのマスに置かれているモジュールのユニークID（x）を取り出してイベントを発火
         int effected_module_unique_id = (int)targetGrid.occupy_module_id[0].x;
-        Debug.Log($"[SetEffect] 対象マス={effected_module_positions[i]} / 対象ID={effected_module_unique_id} / 付与元ID={module_unique_id} (module_id={module_id})");
         set_module_effect?.Invoke(effected_module_unique_id, module_unique_id, module_id);
         }
     }

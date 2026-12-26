@@ -39,7 +39,6 @@ public class Module : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHa
         }
         is_putting = false;
         shadow_image.fillAmount = 0f;
-        Debug.Log(module.is_all_attack);
     }
     void Update()
     {
