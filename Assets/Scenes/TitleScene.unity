@@ -677,6 +677,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SEManager
   SE: {fileID: 8300000, guid: b2eb59cb953858a46b736e4a7ed6057c, type: 3}
   attackSE: {fileID: 8300000, guid: b2eb59cb953858a46b736e4a7ed6057c, type: 3}
+  heal_SE: {fileID: 8300000, guid: 7074cff2c46d00e42befdbfd4a690d75, type: 3}
+  enemy_attack_se:
+  - {fileID: 8300000, guid: f98d748afecb7544b9941245e3909ceb, type: 3}
+  - {fileID: 8300000, guid: f98d748afecb7544b9941245e3909ceb, type: 3}
+  - {fileID: 8300000, guid: f98d748afecb7544b9941245e3909ceb, type: 3}
+  - {fileID: 8300000, guid: f98d748afecb7544b9941245e3909ceb, type: 3}
+  - {fileID: 8300000, guid: f98d748afecb7544b9941245e3909ceb, type: 3}
 --- !u!82 &534375845
 AudioSource:
   m_ObjectHideFlags: 0
