@@ -42,6 +42,7 @@ public class Enemy : MonoBehaviour
             }
         if(timer <= 0)
         {
+            SEManager.Instance?.AttackFromEnemySE(enemy_id);
             attack.AttackToPlayer(enemy_attack, enemy_element,
             enemy_critical_rate, enemy_critical_magnification, enemy_element_magnification);
             timer = enemy_attack_cooltime;
