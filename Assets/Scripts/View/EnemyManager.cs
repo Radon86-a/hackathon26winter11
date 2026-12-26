@@ -128,10 +128,10 @@ public class EnemyManager : MonoBehaviour
         {
             enemy.enemy_id = enemy_id;
             enemy.enemy_number = enemy_number;
-            float enemy_max_hp_f = enemyData.enemies[enemy_id].enemy_hp * (1 + 0.1f * (stage_num -1));
+            float enemy_max_hp_f = enemyData.enemies[enemy_id].enemy_hp * (0.45f + 0.05f * stage_num * ((stage_num - (stage_num % 50)) / 50 + 1));
             enemy.enemy_max_hp = (int)enemy_max_hp_f;
             enemy.enemy_current_hp = enemy.enemy_max_hp;
-            float enemy_attack_f = enemyData.enemies[enemy_id].enemy_attack * (1 + 0.1f * (stage_num -1));
+            float enemy_attack_f = enemyData.enemies[enemy_id].enemy_attack * (0.45f + 0.05f * stage_num * ((stage_num - (stage_num % 50)) / 50 + 1));
             enemy.enemy_attack = (int)enemy_attack_f;
             enemy.enemy_element = enemyData.enemies[enemy_id].enemy_element;
             enemy.enemy_element_magnification = enemyData.enemies[enemy_id].enemy_element_magnification;
@@ -169,10 +169,10 @@ public class EnemyManager : MonoBehaviour
         if(boss_class != null)
         {
             boss_class.boss_id = boss_id;
-            float enemy_max_hp_f = bossData.bosses[boss_id].enemy_hp * (1 + 0.1f * (stage_num -1));
+            float enemy_max_hp_f = bossData.bosses[boss_id].enemy_hp * (0.45f + 0.05f * stage_num * ((stage_num - (stage_num % 50)) / 50 + 1));
             boss_class.boss_max_hp = (int)enemy_max_hp_f;
             boss_class.boss_current_hp = boss_class.boss_max_hp;
-            float enemy_attack_f = bossData.bosses[boss_id].enemy_attack * (1 + 0.1f * (stage_num -1));
+            float enemy_attack_f = bossData.bosses[boss_id].enemy_attack * (0.45f + 0.05f * stage_num * ((stage_num - (stage_num % 50)) / 50 + 1));
             boss_class.boss_attack = (int)enemy_attack_f;
             boss_class.boss_element = bossData.bosses[boss_id].enemy_element;
             boss_class.boss_element_magnification = bossData.bosses[boss_id].enemy_element_magnification;
